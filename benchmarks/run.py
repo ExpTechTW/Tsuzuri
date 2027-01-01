@@ -56,13 +56,22 @@ def score_against_expected(expected_field: str, actual: str) -> tuple[bool, int,
     best = None
     for exp in variants:
         exact = actual == exp
-        dist = edit_distance(exp, actual)
-        clamped = min(dist, len(exp))
-        cmr = 1.0 if not exp and not actual else (0.0 if not exp else max(0.0, 1.0 - clamped / len(exp)))
-        rank = (not exact, -cmr, clamped, len(exp))
+        if not exp:
+            if not actual:
+                clamped, denom, cmr = 0, 0, 1.0
+            else:
+                # Non-zero weight so spurious output on empty expected penalizes micro char_pct too.
+                clamped = denom = max(1, len(actual))
+                cmr = 0.0
+        else:
+            dist = edit_distance(exp, actual)
+            clamped = min(dist, len(exp))
+            denom = len(exp)
+            cmr = max(0.0, 1.0 - clamped / denom)
+        rank = (not exact, -cmr, clamped, denom)
         if best_rank is None or rank < best_rank:
             best_rank = rank
-            best = (exact, clamped, len(exp), cmr)
+            best = (exact, clamped, denom, cmr)
     assert best is not None
     return best
 
@@ -86,18 +95,39 @@ def check_inputs(binary: pathlib.Path, model: pathlib.Path) -> None:
 
 
 def load_suite(path: pathlib.Path) -> list[dict]:
+    expected_hdr = ["id", "category", "mode", "context", "keys", "expected", "note"]
     rows = []
-    with path.open(encoding="utf-8") as f:
-        header = f.readline().rstrip("\n").split("\t")
-        assert header == ["id", "category", "mode", "context", "keys", "expected", "note"], f"unexpected header: {header}"
-        for line in f:
-            line = line.rstrip("\n")
-            if not line or line.startswith("#"):
-                continue
-            parts = line.split("\t")
-            assert len(parts) == 7, f"bad row ({len(parts)} cols): {line}"
-            rows.append(dict(zip(header, parts)))
+    try:
+        with path.open(encoding="utf-8") as f:
+            raw_hdr = f.readline()
+            if not raw_hdr:
+                sys.exit(f"error: benchmark suite is empty: {path}")
+            header = raw_hdr.rstrip("\r\n").split("\t")
+            if header != expected_hdr:
+                sys.exit(f"error: unexpected TSV header in {path}: {header!r}")
+            for lineno, line in enumerate(f, 2):
+                line = line.rstrip("\r\n")
+                if not line or line.startswith("#"):
+                    continue
+                parts = line.split("\t")
+                if len(parts) != 7:
+                    sys.exit(f"error: {path}:{lineno}: expected 7 tab-separated columns, got {len(parts)}")
+                rows.append(dict(zip(header, parts)))
+    except (OSError, UnicodeDecodeError) as e:
+        sys.exit(f"error: failed to read suite {path}: {e}")
     return rows
+
+
+def _cold_separator(ctx: str) -> str:
+    """Pick a 1-char separator context guaranteed not to match any trimmed tail character of `ctx`."""
+    tail = ctx.rstrip()[-32:]
+    if not tail:
+        return "Z\t-"
+    used = set(tail)
+    for ch in ("-", "=", "Z", "Q", "X", "J", "V", "K", "0", "9", "~", "!"):
+        if ch not in used:
+            return f"{ch}\t-"
+    return "-\t-"
 
 
 def run_mode(binary: pathlib.Path, model: pathlib.Path, mode: str, items: list[dict], timeout: int = 300) -> list[tuple[str, float]]:
@@ -107,14 +137,9 @@ def run_mode(binary: pathlib.Path, model: pathlib.Path, mode: str, items: list[d
     keep_mask: list[bool] = []
     for i, it in enumerate(items):
         # Flush KV-cache prefix between every two cases so timing is strictly cold-start
-        # regardless of key rewrites, leaked() fallbacks, or shared empty-context tokens.
+        # regardless of key rewrites, leaked() fallbacks, or truncated >32-char contexts.
         if i > 0:
-            ctx = it["context"]
-            if ctx:
-                sep = "-\t-" if ctx[0] != "-" else "=\t-"
-            else:
-                sep = "Z\t-"
-            stdin_lines.append(sep)
+            stdin_lines.append(_cold_separator(it["context"]))
             keep_mask.append(False)
         ctx, keys = it["context"], it["keys"]
         stdin_lines.append(f"{ctx}\t{keys}" if ctx else keys)
@@ -130,11 +155,13 @@ def run_mode(binary: pathlib.Path, model: pathlib.Path, mode: str, items: list[d
             timeout=timeout,
             check=True,
         )
-    except subprocess.TimeoutExpired as e:
+    except subprocess.TimeoutExpired:
         sys.exit(f"error: `{binary} {mode} {model}` timed out after {timeout}s")
     except subprocess.CalledProcessError as e:
         err = (e.stderr or "").strip()
         sys.exit(f"error: `{binary} {mode} {model}` failed (exit {e.returncode})" + (f":\n{err}" if err else ""))
+    except OSError as e:
+        sys.exit(f"error: could not execute `{binary}`: {e}")
 
     out_lines = p.stdout.splitlines()
     if len(out_lines) != len(stdin_lines):
@@ -183,6 +210,8 @@ def evaluate(binary: pathlib.Path, model: pathlib.Path, suite_path: pathlib.Path
     except subprocess.CalledProcessError as e:
         err = (e.stderr or "").strip()
         sys.exit(f"error: `{binary} info {model}` failed (exit {e.returncode})" + (f":\n{err}" if err else ""))
+    except OSError as e:
+        sys.exit(f"error: could not execute `{binary}`: {e}")
     model_info = json.loads(info_proc.stdout)
 
     cat_stats: collections.OrderedDict[str, dict] = collections.OrderedDict()
@@ -246,8 +275,8 @@ def evaluate(binary: pathlib.Path, model: pathlib.Path, suite_path: pathlib.Path
     summary_cats = []
     for cat, cs in cat_stats.items():
         exact_pct = 100.0 * cs["exact"] / cs["count"]
-        char_pct = 100.0 * max(0.0, 1.0 - cs["dist"] / cs["chars"]) if cs["chars"] else 100.0
         macro_char_pct = 100.0 * sum(cs["cmr"]) / len(cs["cmr"]) if cs["cmr"] else 100.0
+        char_pct = 100.0 * max(0.0, 1.0 - cs["dist"] / cs["chars"]) if cs["chars"] else macro_char_pct
         summary_cats.append({
             "category": cat,
             "count": cs["count"],
@@ -261,12 +290,13 @@ def evaluate(binary: pathlib.Path, model: pathlib.Path, suite_path: pathlib.Path
             "type_median_ms": round(statistics.median(cs["type_ms"]), 1) if cs["type_ms"] else None,
         })
 
+    macro_all = 100.0 * sum(cmr_list) / len(cmr_list) if cmr_list else 100.0
     overall = {
         "total": len(rows),
         "exact": total_exact,
         "exact_pct": round(100.0 * total_exact / len(rows), 1) if rows else 0.0,
-        "char_pct": round(100.0 * max(0.0, 1.0 - total_dist / total_chars), 1) if total_chars else 100.0,
-        "macro_char_pct": round(100.0 * sum(cmr_list) / len(cmr_list), 1) if cmr_list else 100.0,
+        "char_pct": round(100.0 * max(0.0, 1.0 - total_dist / total_chars), 1) if total_chars else round(macro_all, 1),
+        "macro_char_pct": round(macro_all, 1),
         "convert_count": len(conv_ms),
         "convert_median_ms": round(statistics.median(conv_ms), 1) if conv_ms else None,
         "convert_min_ms": round(min(conv_ms), 1) if conv_ms else None,
@@ -327,8 +357,13 @@ def print_report(data: dict) -> None:
 
 
 def compare_reports(base_path: pathlib.Path, cand_path: pathlib.Path) -> None:
-    base = json.loads(base_path.read_text(encoding="utf-8"))
-    cand = json.loads(cand_path.read_text(encoding="utf-8"))
+    try:
+        base = json.loads(base_path.read_text(encoding="utf-8"))
+        cand = json.loads(cand_path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as e:
+        sys.exit(f"error: failed to load comparison JSON: {e}")
+    if "overall" not in base or "overall" not in cand or "categories" not in base or "categories" not in cand:
+        sys.exit("error: comparison JSON is missing required 'overall' or 'categories' fields")
     if base.get("suite") != cand.get("suite"):
         print(f"warning: suite names differ ({base.get('suite')} vs {cand.get('suite')})", file=sys.stderr)
     b_ids = [r["id"] for r in base.get("details", [])]
@@ -351,7 +386,7 @@ def compare_reports(base_path: pathlib.Path, cand_path: pathlib.Path) -> None:
     bmap = {c["category"]: c for c in base["categories"]}
     cmap = {c["category"]: c for c in cand["categories"]}
     all_cats = list(dict.fromkeys([c["category"] for c in cand["categories"]] + [c["category"] for c in base["categories"]]))
-    col_w = max(24, max(display_width(cat) for cat in all_cats) + 2)
+    col_w = max(24, max((display_width(cat) for cat in all_cats), default=0) + 2)
     hdr = f"{pad_left('Category', col_w)} {'Base Ex':>8} {'New Ex':>8} {'Delta':>7} {'Base Ch':>8} {'New Ch':>8} {'Delta':>7}"
     print(hdr)
     print("-" * len(hdr))

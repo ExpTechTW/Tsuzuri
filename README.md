@@ -75,7 +75,7 @@
 > **建置與安裝補充**：
 > - **macOS**：需先安裝 Xcode Command Line Tools。預設建置 Universal 二進位（先執行 `rustup target add aarch64-apple-darwin x86_64-apple-darwin`，或改用 `ARCHS=$(uname -m) platform/macos/build.sh` 只編本機架構）；覆蓋重裝請加 `platform/macos/install.sh --replace`。若由他機傳入未簽章 `.pkg` 被 Gatekeeper 擋下，請右鍵「打開」或於 macOS 15+ 至「系統設定 › 隱私權與安全性」允許執行；安裝後至「系統設定 › 鍵盤 › **輸入方式** › 繁體中文」加入 **Tsuzuri**。
 > - **Linux**：需先安裝 `cmake`（3.16+）、C++20 編譯器、`extra-cmake-modules`、`fcitx5` 開發套件與 `gettext`（`msgfmt`）；安裝後重啟 `fcitx5`，並於 fcitx5 設定工具加入 **Tsuzuri**。
-> - **Windows**：需先安裝 `cmake`（3.20+）與 Visual Studio（MSVC C++ 工具組）。上列手動指令僅編 `x64`（ARM64 Windows 請改 `-A ARM64` 或明確加 `--target x86_64-pc-windows-msvc`；32 位元 App 另需 `i686-pc-windows-msvc` 與 `-A Win32` 並以 `SysWOW64\regsvr32` 註冊）。編出 `build\windows\Release\Tsuzuri.dll` 後，須以**系統管理員身分**執行 `regsvr32`（或執行 `platform\windows\installer\register.bat`），並將 `models\tsuzuri-v1.tsz` 複製為 `model.tsz` 放到 `Tsuzuri.dll` 同層／上層目錄或 `%ProgramFiles%\Tsuzuri\`（UWP App 須讓 DLL 與模型位於系統可讀路徑如 `Program Files`），再到「設定 › 時間與語言 › 語言與地區 › 中文（台灣）› 語言選項 › 鍵盤」加入。
+> - **Windows**：需先安裝 `cmake`（3.20+）與 Visual Studio（MSVC C++ 工具組）。上列手動指令僅編 `x64`（ARM64 Windows 請改用 `--target aarch64-pc-windows-msvc` 搭配 `-A ARM64`，原生 ARM64 Rust 環境可省略 `--target`；32 位元 App 另需 `i686-pc-windows-msvc` 與 `-A Win32` 並以 `SysWOW64\regsvr32` 註冊）。編出 `build\windows\Release\Tsuzuri.dll` 後，須以**系統管理員身分**執行 `regsvr32 build\windows\Release\Tsuzuri.dll`（或將 `platform\windows\installer\register.bat` 複製至 `Tsuzuri.dll` 同層目錄後以系統管理員執行），並將 `models\tsuzuri-v1.tsz` 複製為 `model.tsz` 放到 `Tsuzuri.dll` 同層／上層目錄或 `%ProgramFiles%\Tsuzuri\`（UWP App 須讓 DLL 與模型位於系統可讀路徑如 `Program Files`），再到「設定 › 時間與語言 › 語言與地區 › 中文（台灣）› 語言選項 › 鍵盤」加入。
 >
 > **常用按鍵**：`Enter` 送出、`↓` 開候選（整句候選最後一格固定為「原字」）、`Backspace` 一次刪整個字（音節／假名）、`Shift`＋標點輸入全形（英文後自動半形；終端機自動半形支援 **macOS／Windows**，Linux 僅英文後半形）、`Caps Lock` 預設直出英文（macOS 可於設定切換）；`←`/`→` 句中移動修改與句中候選目前僅支援 **macOS**（Windows／Linux 組字時按 `←`/`→`/`↑` 會直接送出）；未組字時不搶 `Tab`／`Enter`／`Esc`／方向鍵。
 
@@ -91,9 +91,9 @@ python3 benchmarks/run.py target/release/tsuzuri models/tsuzuri-v1.tsz
 以下皆為規劃中的方向，**目前尚未實作**：
 
 - **正式版 `Tsuzuri v1`**：優先把目前 `v1 preview` 最容易打到不舒服的多音字、常見符號與無空白混打問題修順。
-- **依焦點程式自動切換／疊加 Engram 場景記憶包**：因為 **綴（Tsuzuri）** 把「8 層語意主幹」與「`mmap` 條件記憶查表（Engram）」拆開存放，未來希望讓各平台前端直接讀取當前焦點應用程式（例如 **VS Code**、終端機、**Discord**、瀏覽器等），在不更換主幹、不切換輸入模式的前提下，依場景即時掛載或疊加輕量級的 **Residual Engram** 記憶包：
+- **依焦點程式自動切換／疊加 Engram 情境記憶包**：因為 **綴（Tsuzuri）** 把「8 層語意主幹」與「`mmap` 條件記憶查表（Engram）」拆成獨立模組，未來希望讓各平台前端直接讀取目前焦點應用程式（例如 **VS Code**、終端機、**Discord**、瀏覽器等），在不更換主幹、不切換輸入模式的前提下，依情境即時掛載或疊加輕量級的 **Residual Engram** 記憶包：
   - **寫程式／終端機（VS Code、Terminal 等）**：疊加偏向程式碼、指令、套件名與技術中英混打的記憶包，同時保留通用底層能力，寫中文註解或 commit 訊息也不會退化。
-  - **通訊聊天（Discord、Line 等）**：疊加偏向台灣日常口語、輕聲與流行語的記憶包。
+  - **通訊聊天（Discord、LINE 等）**：疊加偏向台灣日常口語、輕聲與流行語的記憶包。
   - **本機個人記憶包（延伸構想）**：沿用同一套疊加介面，留一層只存在本機的個人小記憶表，記住自己常用的專有名詞、人名與習慣詞彙，完全離線不離開你的電腦。
 
 ## 授權

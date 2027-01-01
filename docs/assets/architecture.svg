@@ -22,9 +22,9 @@
       --blue: #2454C8;
       --blue-bg: rgba(36, 84, 200, 0.09);
       --blue-ring: rgba(36, 84, 200, 0.45);
-      --orange: #B45309;
-      --orange-bg: rgba(180, 83, 9, 0.09);
-      --orange-ring: rgba(180, 83, 9, 0.45);
+      --orange: #AD4E08;
+      --orange-bg: rgba(173, 78, 8, 0.08);
+      --orange-ring: rgba(173, 78, 8, 0.45);
       --grp-b: rgba(52, 104, 224, 0.045);
       --grp-p: rgba(109, 74, 255, 0.04);
     }
@@ -36,9 +36,9 @@
         --muted: #9AA3B8;
         --border: #2E3448;
         --dot: rgba(242, 244, 250, 0.12);
-        --purple: #967BFF;
-        --purple-bg: rgba(150, 123, 255, 0.16);
-        --purple-ring: rgba(150, 123, 255, 0.55);
+        --purple: #B09AFF;
+        --purple-bg: rgba(150, 123, 255, 0.14);
+        --purple-ring: rgba(176, 154, 255, 0.55);
         --green: #34D399;
         --green-bg: rgba(52, 211, 153, 0.16);
         --green-ring: rgba(52, 211, 153, 0.52);
@@ -158,7 +158,7 @@
   </g>
   <text x="554" y="208" class="title">1. Suffix N-gram 多頭雜湊</text>
   <text x="554" y="226" class="mono sub">orders = [2, 3, 4] × 4 heads = 12 張子表</text>
-  <text x="554" y="243" class="sub">取往回 2/3/4 個 token，奇數乘、XOR 並以質數表長取模</text>
+  <text x="554" y="243" class="sub">取往回 2/3/4 個 token，奇數乘、XOR 並以質數表長取餘數</text>
 
   <path d="M710 254 V270" class="edge" stroke="var(--blue)" />
   <polygon points="710,276 705.5,267 714.5,267" fill="var(--blue)" />
