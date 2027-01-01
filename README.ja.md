@@ -48,9 +48,9 @@
 | シーン | キーボード入力 | 出力 |
 | :--- | :--- | :--- |
 | 繁体字中国語（大千注音） | `rup wu0 wu0 fu4cp3cl3` | `今天天氣很好` |
-| 中国語＋英語（切替なし） | `ji3m/4 python vu,3tk6g4` | `我用 python 寫程式` |
+| 中国語＋英語（切替なし） | `ji3m/4 python vu,3t/6g4` | `我用 python 寫程式` |
 | 日本語（切替なし） | `toukyouniikitai` | `東京に行きたい` |
-| 3 言語を 1 文に混在 | `ji3m/4` `Shift+m` `ac vu,3` `Shift+r` `ust` `Shift+,` `arigatou` | `我用 Mac 寫 Rust，ありがとう` |
+| 3 言語を 1 文に混在 | `ji3m/4` `Space` `Shift+m` `ac` `Space` `vu,3` `Space` `Shift+r` `ust` `Shift+,` `arigatou` | `我用 Mac 寫 Rust，ありがとう` |
 
 ## もっと詳しく見る
 
@@ -69,16 +69,16 @@ Engram 記憶テーブルの仕組み、KV キャッシュ再利用で CPU で�
 | :--- | :--- | :--- |
 | **macOS**（13 以降、Universal） | InputMethodKit＋SwiftUI 設定アプリ | `platform/macos/build.sh && platform/macos/install.sh` |
 | **Linux**（fcitx5 5.0 以降） | fcitx5 アドオン | `cmake -S platform/linux -B build/linux && cmake --build build/linux -j` |
-| **Windows**（10 / 11） | TSF テキストサービス（`x64`/`x86`/`ARM64`） | `cargo build --release -p tsuzuri-ffi && cmake -S platform/windows -B build/windows -A x64` |
+| **Windows**（10 / 11） | TSF テキストサービス（`x64`/`x86`/`ARM64`） | `cargo build --release -p tsuzuri-ffi && cmake -S platform/windows -B build/windows -A x64 && cmake --build build/windows --config Release` |
 
 > macOS 向けインストーラは現在 Developer ID 署名がされていないため、ブロックされた場合は右クリックから「開く」で実行し、「システム設定 › キーボード › 入力ソース」から **Tsuzuri** を追加してください。
 >
-> **基本操作**：`Enter` で確定、`↓` で候補表示（末尾は常に「原文」）、`←`/`→` で途中編集、`Backspace` で 1 文字（1 音節／1 かな）削除、`Shift`＋記号で全角記号（ターミナルや英文の直後は自動で半角）、`Caps Lock` はデフォルトで英字直接入力。未入力時は `Tab`・`Enter`・`Esc`・矢印キーをそのままアプリへ渡します。
+> **基本操作**：`Enter` で確定、`↓` で候補表示（末尾は常に「原文」）、`Backspace` で 1 文字（1 音節／1 かな）削除、`Shift`＋記号で全角記号（英文の直後は自動で半角；ターミナル自動半角は **macOS／Windows** 対応、Linux fcitx5 は英文直後のみ半角）、`Caps Lock` はデフォルトで英字直接入力。`←`/`→` による途中移動・編集および途中候補は現在 **macOS 限定**（Windows／Linux では入力中の矢印キーで確定）です。未入力時は `Tab`・`Enter`・`Esc`・矢印キーをそのままアプリへ渡します。
 
 インストールせずにターミナルから試す／120 問の自己ベンチマークを回す：
 
 ```sh
-cargo run --release -p tsuzuri-cli -- convert models/tsuzuri-v1.tsz "ji3m/4 python vu,3tk6g4"
+cargo run --release -p tsuzuri-cli -- convert models/tsuzuri-v1.tsz "ji3m/4 python vu,3t/6g4"
 python3 benchmarks/run.py target/release/tsuzuri models/tsuzuri-v1.tsz
 ```
 

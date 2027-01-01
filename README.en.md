@@ -48,9 +48,9 @@ Stay in one mode the entire time and type naturally on a US layout (Dachen Zhuyi
 | Scenario | Keys typed | Output |
 | :--- | :--- | :--- |
 | Traditional Chinese (Dachen Zhuyin) | `rup wu0 wu0 fu4cp3cl3` | `今天天氣很好` |
-| Mixed Chinese & English (no switch) | `ji3m/4 python vu,3tk6g4` | `我用 python 寫程式` |
+| Mixed Chinese & English (no switch) | `ji3m/4 python vu,3t/6g4` | `我用 python 寫程式` |
 | Japanese (no switch) | `toukyouniikitai` | `東京に行きたい` |
-| All three in one sentence | `ji3m/4` `Shift+m` `ac vu,3` `Shift+r` `ust` `Shift+,` `arigatou` | `我用 Mac 寫 Rust，ありがとう` |
+| All three in one sentence | `ji3m/4` `Space` `Shift+m` `ac` `Space` `vu,3` `Space` `Shift+r` `ust` `Shift+,` `arigatou` | `我用 Mac 寫 Rust，ありがとう` |
 
 ## Dive deeper
 
@@ -69,16 +69,16 @@ Check [GitHub Releases](https://github.com/ExpTechTW/Tsuzuri/releases) for prebu
 | :--- | :--- | :--- |
 | **macOS** (13+, Universal) | InputMethodKit + SwiftUI settings app | `platform/macos/build.sh && platform/macos/install.sh` |
 | **Linux** (fcitx5 5.0+) | fcitx5 addon | `cmake -S platform/linux -B build/linux && cmake --build build/linux -j` |
-| **Windows** (10 / 11) | TSF text service (`x64`/`x86`/`ARM64`) | `cargo build --release -p tsuzuri-ffi && cmake -S platform/windows -B build/windows -A x64` |
+| **Windows** (10 / 11) | TSF text service (`x64`/`x86`/`ARM64`) | `cargo build --release -p tsuzuri-ffi && cmake -S platform/windows -B build/windows -A x64 && cmake --build build/windows --config Release` |
 
 > macOS packages are not currently signed with a Developer ID. If Gatekeeper blocks the installer, right-click and choose **Open**, then add **Tsuzuri** under **System Settings › Keyboard › Input Sources**.
 >
-> **Basic keys**: `Enter` commits, `↓` opens candidates (the last slot is always "as typed"), `←`/`→` move inside the composition, `Backspace` deletes a whole character (syllable/kana), `Shift` + punctuation types full-width (automatically half-width in terminals and after English), and `Caps Lock` types raw English by default. When not composing, `Tab`, `Enter`, `Esc`, and arrow keys pass straight to the app.
+> **Basic keys**: `Enter` commits, `↓` opens candidates (the last slot is always "as typed"), `Backspace` deletes a whole character (syllable/kana), `Shift` + punctuation types full-width (automatically half-width after English; automatic half-width in terminals is supported on **macOS & Windows**, while Linux fcitx5 only switches after English), and `Caps Lock` types raw English by default. Moving the cursor inside a composition with `←`/`→` (and mid-composition candidates) is currently **macOS-only** (on Windows and Linux, arrow keys commit while composing). When not composing, `Tab`, `Enter`, `Esc`, and arrow keys pass straight to the app.
 
 Try conversion or run the 120-case self-benchmark straight from your terminal:
 
 ```sh
-cargo run --release -p tsuzuri-cli -- convert models/tsuzuri-v1.tsz "ji3m/4 python vu,3tk6g4"
+cargo run --release -p tsuzuri-cli -- convert models/tsuzuri-v1.tsz "ji3m/4 python vu,3t/6g4"
 python3 benchmarks/run.py target/release/tsuzuri models/tsuzuri-v1.tsz
 ```
 

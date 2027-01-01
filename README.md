@@ -48,9 +48,9 @@
 | 情境 | 鍵盤實際輸入 | 直接輸出 |
 | :--- | :--- | :--- |
 | 繁體中文（大千注音） | `rup wu0 wu0 fu4cp3cl3` | `今天天氣很好` |
-| 中英混打（免切英文） | `ji3m/4 python vu,3tk6g4` | `我用 python 寫程式` |
+| 中英混打（免切英文） | `ji3m/4 python vu,3t/6g4` | `我用 python 寫程式` |
 | 日文（免切日文） | `toukyouniikitai` | `東京に行きたい` |
-| 中英日同句混打 | `ji3m/4` `Shift+m` `ac vu,3` `Shift+r` `ust` `Shift+,` `arigatou` | `我用 Mac 寫 Rust，ありがとう` |
+| 中英日同句混打 | `ji3m/4` `Space` `Shift+m` `ac` `Space` `vu,3` `Space` `Shift+r` `ust` `Shift+,` `arigatou` | `我用 Mac 寫 Rust，ありがとう` |
 
 ## 深入閱讀
 
@@ -69,16 +69,16 @@
 | :--- | :--- | :--- |
 | **macOS**（13+，Universal） | InputMethodKit + SwiftUI 設定 App | `platform/macos/build.sh && platform/macos/install.sh` |
 | **Linux**（fcitx5 5.0+） | fcitx5 addon | `cmake -S platform/linux -B build/linux && cmake --build build/linux -j` |
-| **Windows**（10 / 11） | TSF text service（`x64`/`x86`/`ARM64`） | `cargo build --release -p tsuzuri-ffi && cmake -S platform/windows -B build/windows -A x64` |
+| **Windows**（10 / 11） | TSF text service（`x64`/`x86`/`ARM64`） | `cargo build --release -p tsuzuri-ffi && cmake -S platform/windows -B build/windows -A x64 && cmake --build build/windows --config Release` |
 
 > macOS 安裝檔目前沒有 Developer ID 簽章，若被系統擋下請用滑鼠右鍵點選「打開」，安裝後在「系統設定 › 鍵盤 › 輸入法」加入 **Tsuzuri**。
 >
-> **常用按鍵**：`Enter` 送出、`↓` 開候選（最後一格固定為「原字」）、`←`/`→` 句中移動修改、`Backspace` 一次刪整個字（音節／假名）、`Shift`＋標點輸入全形（終端機與英文後自動半形）、`Caps Lock` 預設直出英文；未組字時不搶 `Tab`／`Enter`／`Esc`／方向鍵。
+> **常用按鍵**：`Enter` 送出、`↓` 開候選（最後一格固定為「原字」）、`Backspace` 一次刪整個字（音節／假名）、`Shift`＋標點輸入全形（英文後自動半形；終端機自動半形支援 **macOS／Windows**，Linux 僅英文後半形）、`Caps Lock` 預設直出英文；`←`/`→` 句中移動修改與句中候選目前僅支援 **macOS**（Windows／Linux 組字時按方向鍵會直接送出）；未組字時不搶 `Tab`／`Enter`／`Esc`／方向鍵。
 
 不想裝輸入法、只想在終端機直接試打或跑一次 120 題自我基準：
 
 ```sh
-cargo run --release -p tsuzuri-cli -- convert models/tsuzuri-v1.tsz "ji3m/4 python vu,3tk6g4"
+cargo run --release -p tsuzuri-cli -- convert models/tsuzuri-v1.tsz "ji3m/4 python vu,3t/6g4"
 python3 benchmarks/run.py target/release/tsuzuri models/tsuzuri-v1.tsz
 ```
 

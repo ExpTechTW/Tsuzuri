@@ -165,7 +165,7 @@
   <rect x="732" y="42" width="208" height="106" rx="9" class="card-green" />
   <text x="746" y="66" class="title-green">即時底線預覽</text>
   <text x="746" y="88" class="sub">每敲一鍵即時更新組字</text>
-  <text x="746" y="108" class="sub">支援游標左移就地插入</text>
+  <text x="746" y="108" class="sub">macOS 支援游標左移插入</text>
   <text x="746" y="128" class="sub">與選字鎖定前綴</text>
 
   <rect x="732" y="168" width="208" height="134" rx="9" class="card-orange" />
@@ -177,7 +177,7 @@
 
   <rect x="732" y="322" width="208" height="104" rx="9" class="card-rose" />
   <text x="746" y="346" class="title-rose">候選選單與原字保留</text>
-  <text x="746" y="368" class="sub">句尾整句 / 句中單字候選</text>
+  <text x="746" y="368" class="sub">整句候選（macOS 含句中）</text>
   <text x="746" y="388" class="sub">最後一格固定「原字」</text>
   <text x="746" y="408" class="sub">不怕專有名詞被改壞</text>
 </svg>

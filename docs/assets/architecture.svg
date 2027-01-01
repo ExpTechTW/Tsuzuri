@@ -171,8 +171,8 @@
     <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5M3 12c0 1.66 4 3 9 3s9-1.34 9-3" />
   </g>
   <text x="554" y="300" class="title">2. mmap 隨機查表（O(1) 讀取）</text>
-  <text x="554" y="318" class="mono sub">1,470,726 列 × dim 32（int8，約 47.7 MB）</text>
-  <text x="554" y="335" class="sub">由作業系統按需映射分頁，只把熱詞載入實體記憶體</text>
+  <text x="554" y="318" class="mono sub">1,470,726 列 × dim 32（int8，47.7 MiB）</text>
+  <text x="554" y="335" class="sub">mmap 映射唯讀檔頁，不複製進私有記憶體、壓力時可回收</text>
 
   <path d="M710 346 V362" class="edge" stroke="var(--blue)" />
   <polygon points="710,368 705.5,359 714.5,359" fill="var(--blue)" />

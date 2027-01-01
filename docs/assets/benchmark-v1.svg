@@ -83,8 +83,8 @@
   <text x="755" y="76" text-anchor="middle" class="axis">字元一致率</text>
 
   <rect x="816" y="34" width="104" height="54" rx="8" fill="var(--orange-bg)" />
-  <text x="868" y="57" text-anchor="middle" style="font-size:16px;font-weight:800;fill:var(--orange)">31.2 ms</text>
-  <text x="868" y="76" text-anchor="middle" class="axis">中位單題耗時</text>
+  <text x="868" y="57" text-anchor="middle" style="font-size:16px;font-weight:800;fill:var(--orange)">29.4 ms</text>
+  <text x="868" y="76" text-anchor="middle" class="axis">整句轉換中位</text>
 
   <!-- Chart Container (x=24..936, y=116..446, h=330) -->
   <rect x="24" y="116" width="912" height="330" rx="10" class="card" />

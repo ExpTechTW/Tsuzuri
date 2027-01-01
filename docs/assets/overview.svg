@@ -143,7 +143,7 @@
 
     <!-- Bottom pills inside card -->
     <rect x="332" y="220" width="123" height="28" rx="14" class="pill" />
-    <text x="393.5" y="238" text-anchor="middle" class="pill-txt">約 83 MB 單檔</text>
+    <text x="393.5" y="238" text-anchor="middle" class="pill-txt">79.4 MiB 單檔</text>
     <rect x="467" y="220" width="123" height="28" rx="14" class="pill" />
     <text x="528.5" y="238" text-anchor="middle" class="pill-txt">純 Rust 零相依</text>
   </g>
