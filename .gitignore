@@ -1,0 +1,11 @@
+/target/
+**/target/
+/models/*
+!/models/tsuzuri-v1.tsz
+/out/
+.DS_Store
+/platform/*/build/
+*.xcuserstate
+xcuserdata/
+.claude/
+CLAUDE.local.md

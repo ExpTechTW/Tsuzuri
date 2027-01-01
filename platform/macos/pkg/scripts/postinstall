@@ -1,0 +1,8 @@
+#!/bin/sh
+# Runs after the package is installed for the current user. $2 is the install location
+# (~/Library/Input Methods). Stops an old Tsuzuri process (the system starts the new one) and registers the
+# input source so that it shows in System Settings without logging out. Other input methods are not touched.
+APP="$2/Tsuzuri.app"
+pkill -x Tsuzuri 2>/dev/null || true
+"$APP/Contents/MacOS/Tsuzuri" --register || true
+exit 0

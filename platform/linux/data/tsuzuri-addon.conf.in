@@ -1,0 +1,10 @@
+[Addon]
+Name=Tsuzuri
+Name[zh_TW]=Tsuzuri 綴
+Name[ja]=Tsuzuri 綴
+Category=InputMethod
+Version=@PROJECT_VERSION@
+Library=libtsuzuri
+Type=SharedLibrary
+OnDemand=True
+Configurable=True

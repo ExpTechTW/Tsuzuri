@@ -1,0 +1,87 @@
+<div align="center">
+
+<img src=".github/assets/banner.png" width="100%" alt="綴（つづり）— Tsuzuri" />
+
+# 綴（つづり）
+
+**Tsuzuri —— モード切替なし・外部辞書なし、小型 int8 ニューラルネットワーク単体で中国語・英語・日本語を混ぜて打つ実験的なデスクトップ入力メソッド。**
+
+[繁體中文](README.md) • [English](README.en.md) • **日本語**
+
+[![Releases](https://img.shields.io/github/v/tag/ExpTechTW/Tsuzuri?sort=date&label=%E3%83%90%E3%83%BC%E3%82%B8%E3%83%A7%E3%83%B3&color=orange)](https://github.com/ExpTechTW/Tsuzuri/releases)
+[![Linux CI](https://img.shields.io/github/actions/workflow/status/ExpTechTW/Tsuzuri/linux.yml?branch=main&label=Linux)](https://github.com/ExpTechTW/Tsuzuri/actions/workflows/linux.yml)
+[![Windows CI](https://img.shields.io/github/actions/workflow/status/ExpTechTW/Tsuzuri/windows.yml?branch=main&label=Windows)](https://github.com/ExpTechTW/Tsuzuri/actions/workflows/windows.yml)
+
+[入力と出力](#何を入力して何が出るか) • [仕組みとアーキテクチャ](docs/how-it-works.md) • [自己ベンチマーク](docs/benchmark.md) • [ダウンロードとビルド](#ダウンロードとビルド) • [問題を報告](https://github.com/ExpTechTW/Tsuzuri/issues)
+
+</div>
+
+---
+
+## はじめに
+
+このプロジェクトは、私（[@whes1015](https://github.com/whes1015)）が純粋に**趣味で面白そうだから気ままに作ってみたおもちゃ**です。
+
+完成度の高い実用的な入力メソッドは検索すればいくらでも見つかるので、ここではあえて紹介しません。**綴（Tsuzuri）**には既存の入力メソッドを置き換えるつもりも、誰かと優劣を競うつもりもありません。あえてちょっと変わった方向——いわば「変わり種枠」として進めている実験です。
+
+> [!NOTE]
+> **本番環境や普段使いのメイン入力メソッドとして使うための製品ではありません。** 同梱モデルは **Tsuzuri v1 preview** であり、実際に使うと違和感のある箇所がまだ多く残っています（**特に中国語の多音字まわり**）。これらの課題は正式版の **Tsuzuri v1** で解消する予定ですが、最近は期末試験に加えて計算資源も不足しているため、もう少し時間がかかります。卒業後にもしかしたら修士論文のネタくらいにはなるかも（？）、という気楽なノリです。
+>
+> ベンチマークは今後も**自分の過去バージョン同士だけで比較**し、他の入力メソッドとは比べません。この変わったアプローチに興味があれば、ぜひダウンロードして遊んでみてください。
+
+## 名前の由来：「綴（つづり）」
+
+名前は日本語の **「綴る（つづる）」**（名詞形は **「綴り（つづり / Tsuzuri）」**）から取りました。「文字を並べて言葉や文章に編み上げる」という意味があります。
+
+繁体字中国語の大千注音・英語・日本語ローマ字のどれを打ってもモードを切り替えず、バラバラのキー入力をそのまま一つの文章へ綴っていく——マスコットのヘアピンとキーボード左上の「**綴**」キーも、この名前が由来です。
+
+## ひと目でわかる全体像
+
+世の中の成熟した入力メソッドの多くは、辞書・統計言語モデル・多段リランキングといった安定した仕組みを土台にしており、言語ごとにモードを分けて信頼性の高い変換を行います。**綴（Tsuzuri）**はあえて別のやり方を取り、生のキー列をそのまま**小型 int8 単一モデル**（8 層 Transformer ＋ Engram 条件付き記憶テーブル、実行時依存ゼロの純 Rust コアで完全ローカル推論）に渡して 3 言語混在テキストを直接生成します。
+
+![綴（Tsuzuri）エンドツーエンド全体像](docs/assets/overview.svg)
+
+## 何を入力して、何が出るか
+
+入力モードは一切切り替えず、US キーボード配列のまま続けて打ち込みます（繁体字中国語は大千注音、英語はそのまま、日本語はローマ字）：
+
+| シーン | キーボード入力 | 出力 |
+| :--- | :--- | :--- |
+| 繁体字中国語（大千注音） | `rup wu0 wu0 fu4cp3cl3` | `今天天氣很好` |
+| 中国語＋英語（切替なし） | `ji3m/4 python vu,3tk6g4` | `我用 python 寫程式` |
+| 日本語（切替なし） | `toukyouniikitai` | `東京に行きたい` |
+| 3 言語を 1 文に混在 | `ji3m/4` `Shift+m` `ac vu,3` `Shift+r` `ust` `Shift+,` `arigatou` | `我用 Mac 寫 Rust，ありがとう` |
+
+## もっと詳しく見る
+
+Engram 記憶テーブルの仕組み、KV キャッシュ再利用で CPU でもリアルタイムに動く理由、そして **Tsuzuri v1 preview** が高難度 120 問でどこまで耐えてどこで盛大に外したのかはこちら：
+
+| ドキュメント | 内容 |
+| :--- | :--- |
+| **[仕組みとアーキテクチャ](docs/how-it-works.md)** *（繁体字中国語＋SVG 図解）* | トークン構造、8 層 Transformer＋Engram 条件付き記憶の図解、KV キャッシュ再利用、クロスプラットフォーム Rust エンジンの流れ |
+| **[自己ベンチマーク（高難度 120 問）](docs/benchmark.md)** *（繁体字中国語＋SVG グラフ）* | 自分同士だけで比べる 8 つの高難度カテゴリ（空白なし混在・3 言語連続切替・多音字・早口言葉・コード記号など）、`v1 preview` の結果と失敗例、ローカル再実行手順 |
+
+## ダウンロードとビルド
+
+[GitHub Releases](https://github.com/ExpTechTW/Tsuzuri/releases) の配布ファイルを使うか、ソースからビルドしてください（モデル重みの取得に [Git LFS](https://git-lfs.com/)、ビルドに **Rust 1.85 以降**が必要です）：
+
+| プラットフォーム | フロントエンド | ビルド手順 |
+| :--- | :--- | :--- |
+| **macOS**（13 以降、Universal） | InputMethodKit＋SwiftUI 設定アプリ | `platform/macos/build.sh && platform/macos/install.sh` |
+| **Linux**（fcitx5 5.0 以降） | fcitx5 アドオン | `cmake -S platform/linux -B build/linux && cmake --build build/linux -j` |
+| **Windows**（10 / 11） | TSF テキストサービス（`x64`/`x86`/`ARM64`） | `cargo build --release -p tsuzuri-ffi && cmake -S platform/windows -B build/windows -A x64` |
+
+> macOS 向けインストーラは現在 Developer ID 署名がされていないため、ブロックされた場合は右クリックから「開く」で実行し、「システム設定 › キーボード › 入力ソース」から **Tsuzuri** を追加してください。
+>
+> **基本操作**：`Enter` で確定、`↓` で候補表示（末尾は常に「原文」）、`←`/`→` で途中編集、`Backspace` で 1 文字（1 音節／1 かな）削除、`Shift`＋記号で全角記号（ターミナルや英文の直後は自動で半角）、`Caps Lock` はデフォルトで英字直接入力。未入力時は `Tab`・`Enter`・`Esc`・矢印キーをそのままアプリへ渡します。
+
+インストールせずにターミナルから試す／120 問の自己ベンチマークを回す：
+
+```sh
+cargo run --release -p tsuzuri-cli -- convert models/tsuzuri-v1.tsz "ji3m/4 python vu,3tk6g4"
+python3 benchmarks/run.py target/release/tsuzuri models/tsuzuri-v1.tsz
+```
+
+## ライセンス
+
+未定（現時点では非商用の趣味・お試し利用のみ）。

@@ -1,0 +1,32 @@
+#!/bin/sh
+# Judges the message of every commit against the commit format (tool/check/commits.sh),
+# before it exists. This is the cheap moment: a pushed message in a public
+# repository can only be repaired by rewriting its history.
+#
+#     git commit --no-verify        # skips this and pre-commit, when you mean it
+set -eu
+here=$(cd "$(dirname "$0")/.." && pwd)
+git_dir=$(git rev-parse --git-dir)
+
+# A merge commit is generated, not written, and history here is linear.
+if [ -e "$git_dir/MERGE_HEAD" ]; then
+  echo 'commit refused: no merge commits here. git merge --abort, then rebase onto it instead.' >&2
+  exit 1
+fi
+
+# Git hands this hook the message before its own cleanup, so drop what the
+# cleanup would: everything below the scissors line of `git commit -v`, then
+# comment lines (core.commentChar is honoured by stripspace).
+tmp=$(mktemp "${TMPDIR:-/tmp}/tsz-msg.XXXXXX")
+trap 'rm -f "$tmp"' EXIT
+sed '/^# -\{24\} >8 -\{24\}$/,$d' "$1" | git stripspace --strip-comments > "$tmp"
+# An empty message: git aborts the commit itself, with its own message.
+[ -s "$tmp" ] || exit 0
+
+if ! "$here/tool/check/commits.sh" --message "$tmp"; then
+  echo >&2
+  echo 'Your message is kept. Edit it and commit again with:' >&2
+  # shellcheck disable=SC2016  # printed for the reader to run, not expanded here
+  echo '    git commit -e -F "$(git rev-parse --git-path COMMIT_EDITMSG)"' >&2
+  exit 1
+fi

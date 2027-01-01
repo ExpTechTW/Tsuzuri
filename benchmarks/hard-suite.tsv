@@ -1,0 +1,121 @@
+id	category	mode	context	keys	expected	note
+H001	緊貼無空白中英混打	convert		183pdf5j03t/6csv	把pdf轉成csv	無空白雙副檔名
+H002	緊貼無空白中英混打	convert		vu,3goep ts	寫go跟ts	go/ts 緊貼注音
+H003	緊貼無空白中英混打	convert		t86ipep dns	查ip跟dns	ip/dns 緊貼注音
+H004	緊貼無空白中英混打	convert		m/4m3ru/ qu04	用m3晶片	m3 撞注音 ㄩˇ
+H005	緊貼無空白中英混打	convert		m/4m41u32u04	用m4筆電	m4 撞注音 ㄩˋ
+H006	緊貼無空白中英混打	convert		a93a453	買a4紙	a4 緊貼中文
+H007	緊貼無空白中英混打	convert		d04uigk4ru4	看ui設計	ui 撞日文與注音
+H008	緊貼無空白中英混打	convert		183pngu8 t/6webp	把png壓成webp	圖片副檔名緊貼
+H009	緊貼無空白中英混打	convert		m/4vime93conf	用vim改conf	短詞緊貼注音
+H010	緊貼無空白中英混打	convert		y94iosg;4ql3app	在ios上跑app	全小寫系統名
+H011	緊貼無空白中英混打	convert		m/4sshxu06vps	用ssh連vps	雙三字母縮寫
+H012	緊貼無空白中英混打	convert		ql3npmep bun	跑npm跟bun	套件工具名緊貼
+H013	緊貼無空白中英混打	convert		d04apicjo6tj06json	看api回傳json	前後雙小寫英文
+H014	緊貼無空白中英混打	convert		183sqlvu,3rup4orm	把sql寫進orm	無空白雙縮寫
+H015	緊貼無空白中英混打	convert		m/4clit86env	用cli查env	cli/env 緊貼
+H016	極限三語交錯	convert		au/6wu0 28 shinnkannsennfm4<S>tokyo504ru04<S>alex	明天搭新幹線去Tokyo站見Alex	三語四次切換
+H017	極限三語交錯	convert		fm4akihabaraa93<S>switchck6ra-menn	去秋葉原買Switch和ラーメン	日漢字＋英＋片假名
+H018	極限三語交錯	convert		5. ai4y94shibuyack coffeevu,3code	週末在渋谷喝coffee寫code	日地名＋雙小寫英
+H019	極限三語交錯	convert		fm4oosakad04livegjp41u04t x8 au04	去大阪看live順便吃拉麵	日地名緊貼注音
+H020	極限三語交錯	convert		y94<S>rustxu3vu,3nihonngo5j4ru,3	在Rust裡寫日本語註解	程式＋日文無空白
+H021	極限三語交錯	convert		183<S>markdown5j03t/6nihonngo<S>p<S>d<S>f	把Markdown轉成日本語PDF	雙英文包夾日文
+H022	極限三語交錯	convert		y94shinnjukua93i<S>padep iyahonn	在新宿買iPad跟イヤホン	新宿＋iPad＋耳機
+H023	極限三語交錯	convert		m/4<S>pythonq86nihonngonyu-su	用Python爬日本語ニュース	英＋日漢字＋片假名
+H024	極限三語交錯	convert		fm4hokkaidout sushick bi-ru	去北海道吃寿司喝ビール	中日反覆穿插三次
+H025	極限三語交錯	convert		y94<S>git<S>hubd9 <S>p<S>rvu. nihonngo<S>r<S>e<S>a<S>d<S>m<S>e	在GitHub開PR修日本語README	三英文＋日文
+H026	極限三語交錯	convert		m/4<S>mac<S>bookd04doramavm,6nihonngo	用MacBook看ドラマ學日本語	英＋片假名＋漢字
+H027	極限三語交錯	convert		fm4kyouto28 basuej;4kafe	去京都搭バス逛カフェ	京都＋公車＋咖啡
+H028	極限三語交錯	convert		y94<S>discordm/4nihonngoxul6<S>rust	在Discord用日本語聊Rust	軟體＋日文＋語言
+H029	極限三語交錯	convert		a93<S>mac minix96ql3nihonngo<S>l<S>l<S>m	買Mac mini來跑日本語LLM	雙英文＋日文
+H030	極限三語交錯	convert		fm4uenod04503ck macchaqo4cake	去上野看展喝抹茶配cake	地名＋日詞＋英文
+H031	台灣多音字與破音字	convert		rmp xu,42k72u4103	龜裂的地板	龜(ㄐㄩㄣ)
+H032	台灣多音字與破音字	convert		u qj4g6c06	一暴十寒	暴(ㄆㄨˋ)
+H033	台灣多音字與破音字	convert		t/ aj4ru,6gk6	瞠目結舌	瞠(ㄔㄥ)
+H034	台灣多音字與破音字	convert		cl4u4j4xl6	好逸惡勞	好(ㄏㄠˋ)惡(ㄨˋ)
+H035	台灣多音字與破音字	convert		ul4g0 ul4gjo3	樂山樂水	樂(ㄧㄠˋ)
+H036	台灣多音字與破音字	convert		wj31j3ji4z83	吐哺握髮	哺(ㄅㄨˇ)
+H037	台灣多音字與破音字	convert		1i6jp6fu;654	博聞強識	識(ㄓˋ)
+H038	台灣多音字與破音字	convert		gji4ru041j4vu0 	數見不鮮	數(ㄕㄨㄛˋ)
+H039	台灣多音字與破音字	convert		t8 fu;6bp6u4	差強人意	差(ㄔㄚ)
+H040	台灣多音字與破音字	convert		w;61u42; tk 	螳臂當車	當(ㄉㄤ)
+H041	台灣多音字與破音字	convert		ai6x/6xu;3dk3	模稜兩可	稜(ㄌㄥˊ)
+H042	台灣多音字與破音字	convert		e; 1u4y4m/4	剛愎自用	愎(ㄅㄧˋ)
+H043	台灣多音字與破音字	convert		0 1j42;4tk 	安步當車	當(ㄉㄤˋ)
+H044	台灣多音字與破音字	convert		u fu. 5 ck6	一丘之貉	貉(ㄏㄜˊ)
+H045	台灣多音字與破音字	convert		gjo4zj6w8 28 u/4	說服他答應	說服(ㄕㄨㄟˋㄈㄨˊ)
+H046	日文魔王關	convert		kishanokishagakishadekishashita	貴社の記者が汽車で帰社した	四同音 kisha
+H047	日文魔王關	convert		hashinohashidehashiwomotsu	橋の端で箸を持つ	三同音 hashi
+H048	日文魔王關	convert		kagakutokagakunochigai	科学と化学の違い	雙同音 kagaku
+H049	日文魔王關	convert		shiritsudaigakutoshiritsutoshokann	私立大学と市立図書館	雙同音 shiritsu
+H050	日文魔王關	convert		niwanihaniwaniwatorigairu	庭には二羽鶏がいる	三同音 niwa
+H051	日文魔王關	convert		sumomomomomomomomonouchi	すもももももももものうち	九連 mo 繞口令
+H052	日文魔王關	convert		uraniwanihaniwaniwanihaniwaniwatorigairu	裏庭には二羽庭には二羽鶏がいる	超長繞口令
+H053	日文魔王關	convert		akamakigamiaomakigamikimakigami	赤巻紙青巻紙黄巻紙	三色巻紙
+H054	日文魔王關	convert		toukyoutokkyokyokakyokukyokuchou	東京特許許可局局長	特許許可局局長
+H055	日文魔王關	convert		puroguraminngutoarugorizumunobennkyou	プログラミングとアルゴリズムの勉強	雙長外來語
+H056	日文魔王關	convert		apurike-shonnnoappude-togakannryoushita	アプリケーションのアップデートが完了した	雙長片假名＋完成
+H057	日文魔王關	convert		toshokannnoshishonijishowokarita	図書館の司書に辞書を借りた	司書 vs 辞書
+H058	日文魔王關	convert		kikainokikaiwonogasanai	機械の機会を逃さない	雙同音 kikai
+H059	日文魔王關	convert		kougyoutoshougyoutonougyou	工業と商業と農業	三連 gyou
+H060	日文魔王關	convert		kurejittoka-dotodebittoka-do	クレジットカードとデビットカード	雙卡片長片假名
+H061	數字型號與聲調碰撞	convert		wu/ mp3up m,4	聽mp3音樂	mp3 撞 ㄩㄣˇ
+H062	數字型號與聲調碰撞	convert		5j03t/6mp4u/3qu04	轉成mp4影片	mp4 撞 ㄩㄣˋ
+H063	數字型號與聲調碰撞	convert		a93ps4g.3183	買ps4手把	ps4 撞 ㄋㄣˋ
+H064	數字型號與聲調碰撞	convert		cj04py3cj06ru/4	換py3環境	py3 撞 ㄗㄣˇ
+H065	數字型號與聲調碰撞	convert		vu,3js3z04xu4	寫js3範例	js3 撞 ㄋㄨˇ
+H066	數字型號與聲調碰撞	convert		183es65j03t/6es5	把es6轉成es5	es6/es5 撞聲調
+H067	數字型號與聲調碰撞	convert		t86i64g;4vu04	查i64上限	i64 雙聲調數字
+H068	數字型號與聲調碰撞	convert		m/4o3-minivu,3t/6g4	用o3-mini寫程式	o3-mini 型號
+H069	數字型號與聲調碰撞	convert		5j; h264ru,3a83fu4	裝h264解碼器	h264 含 2/6/4
+H070	數字型號與聲調碰撞	convert		d9 ipv6xu06vu04	開ipv6連線	ipv6 含聲調 6
+H071	數字型號與聲調碰撞	convert		a933ct03qup3	買3c產品	3c 聲調領頭
+H072	數字型號與聲調碰撞	convert		dl3n1ru032u/4	考n1檢定	n1 撞 ㄙㄅ
+H073	數字型號與聲調碰撞	convert		d04e3503	看e3展	e3 撞聲調 3
+H074	數字型號與聲調碰撞	convert		a93a353	買a3紙	a3 撞聲調 3
+H075	數字型號與聲調碰撞	convert		t86u64g;4vu04	查u64上限	u64 雙聲調數字
+H076	程式碼與網址符號	convert		test<S>2gmail.com	test@gmail.com	Email @ 符號
+H077	程式碼與網址符號	type		user.name<S>=tag<S>2example.org	user.name+tag@example.org	含點加號與 @ Email
+H078	程式碼與網址符號	convert		std<S>;<S>;vector<S>,int<S>.	std::vector<int>	C++ 尖括號與雙冒號
+H079	程式碼與網址符號	type		<S>hash<S>map<S>,<S>string, <S>vec<S>,u8<S>.<S>.	HashMap<String, Vec<u8>>	Rust 巢狀泛型
+H080	程式碼與網址符號	convert		<S>c<S>3	C#	Shift+3 井字號
+H081	程式碼與網址符號	convert		<S>[<S>'key<S>'<S>; <S>'value<S>', <S>'n<S>'<S>; 42<S>]	{"key": "value", "n": 42}	完整 JSON 物件
+H082	程式碼與網址符號	convert		a <S>1= b <S>7<S>7 c <S>.= 0	a != b && c >= 0	邏輯與比較運算子
+H083	程式碼與網址符號	convert		x <S>5 2 == 0 <S>7<S>7 y <S>1= 1	x % 2 == 0 && y != 1	取餘數與邏輯運算
+H084	程式碼與網址符號	type		curl -fs<S>s<S>l https<S>;//example.com/app.sh -o /tmp/a.sh	curl -fsSL https://example.com/app.sh -o /tmp/a.sh	長網址下載指令
+H085	程式碼與網址符號	type		git commit -m <S>'fix<S>; handle <S>,<S>s<S>. key<S>'	git commit -m "fix: handle <S> key"	含引號冒號與角括號
+H086	程式碼與網址符號	type		<S>s<S>e<S>l<S>e<S>c<S>t <S>8 <S>f<S>r<S>o<S>m users <S>w<S>h<S>e<S>r<S>e id = 1;	SELECT * FROM users WHERE id = 1;	SQL 查詢語句
+H087	程式碼與網址符號	type		fn main<S>9<S>0 -<S>. <S>result<S>,<S>9<S>0, <S>error<S>.	fn main() -> Result<(), Error>	Rust 函式簽章
+H088	程式碼與網址符號	type		export <S>p<S>a<S>t<S>h=<S>'<S>4<S>h<S>o<S>m<S>e/.local/bin<S>;<S>4<S>p<S>a<S>t<S>h<S>'	export PATH="$HOME/.local/bin:$PATH"	Shell 環境變數
+H089	程式碼與網址符號	type		chmod <S>=x ./scripts/build.sh	chmod +x ./scripts/build.sh	權限與相對路徑
+H090	程式碼與網址符號	convert		js3	js3	短版本名撞注音
+H091	台灣口語多音與輕聲	convert		o4su3d04s84ek4	欸你看那個	口語 欸(ㄟˋ)
+H092	台灣口語多音與輕聲	convert		g6ai7g6c.4cjo6x96	什麼時候回來	ㄕˊㄇㄛ˙(g6ai7)
+H093	台灣口語多音與輕聲	convert		2/35k7ful6187	等著瞧吧	ㄓㄜ˙(5k7)＋ㄅㄚ˙
+H094	台灣口語多音與輕聲	convert		i42jo4xk71; ji3294u 1o 	喔對了幫我帶一杯	喔(ㄛˋ)開頭日常句
+H095	台灣口語多音與輕聲	convert		w8 sk ji31j45 2l4	他呢我不知道	一聲後 ㄋㄜ(sk )
+H096	台灣口語多音與輕聲	convert		p4ji3a83g;4x96	嗯我馬上來	句首 ㄣˋ(p4)
+H097	台灣口語多音與輕聲	convert		go65 2l4cjo45k4u;4	誰知道會這樣	ㄕㄟˊ(go6)
+H098	台灣口語多音與輕聲	convert		5o4ru04g4cp3s06gji 	這件事很難說	ㄓㄟˋ(5o4)
+H099	台灣口語多音與輕聲	convert		su32o3e03dj94tj ap6	你得趕快出門	ㄉㄟˇ(2o3)
+H100	台灣口語多音與輕聲	convert		h94c96ao65j3g.6sk 	菜還沒煮熟呢	ㄕㄡˊ(g.6)＋ㄋㄜ
+H101	台灣口語多音與輕聲	convert		vul3c96e; gjo45l61u,6tl3	小孩剛睡著別吵	ㄓㄠˊ(5l6)
+H102	台灣口語多音與輕聲	convert		i4m06x96g45k4u;487	喔原來是這樣啊	喔(ㄛˋ)＋輕聲啊
+H103	台灣口語多音與輕聲	convert		su3y94e04a87xu,7	你在幹嘛咧	台灣口語 咧(ㄌㄧㄝ˙)
+H104	台灣口語多音與輕聲	convert		jo6fu/3jp45l3s83jo4	喂請問找哪位	電話 喂(ㄨㄟˊ)
+H105	台灣口語多音與輕聲	convert		c83su3y94gji u h4	蛤你再說一次	台灣口語 蛤(ㄏㄚˇ)
+H106	長句跨段與跨語系左文	type		su3cl3<，>rup wu0 wu0 fu4cp3cl3<；>ji3ap7vu84j3fm4vu,3t/6g4<，>gjp41u04ru03t86zp rm45j03cj04<！>	你好，今天天氣很好；我們下午去寫程式，順便檢查分句轉換！	28 字四子句標點
+H107	長句跨段與跨語系左文	type		kyouhatoukyouekideko-hi-wononndakaratoshokannheittebennkyousuru	今日は東京駅でコーヒーを飲んだから図書館へ行って勉強する	29 字超長日文羅馬字
+H108	長句跨段與跨語系左文	type		5k42j04tl t;6rm4y7ej4u4j06fm061j4ru8 bp4ck61ul 2u03zj6cl4-6fu,35j/ wj6t8 rup4<S>rustep nihonngod04d04dj84eji4-4g6j3y4cjo41j4cjo42j042ul4	這段超長句子故意完全不加任何標點符號而且中途插進Rust跟日本語看看跨過二十五字會不會斷掉	44 字三語無標點長句
+H109	長句跨段與跨語系左文	type		watashihamainichipasokonndepuroguraminnguwobennkyoushiteimasugamadamadamuzukashii	私は毎日パソコンでプログラミングを勉強していますがまだまだ難しい	34 字超長日文句子
+H110	長句跨段與跨語系左文	type		https<S>;//github.com/<S>exp<S>tech<S>t<S>w/<S>tsuzuri/issues/42 5k4wu6c96ao6vu. j06	https://github.com/ExpTechTW/Tsuzuri/issues/42 這題還沒修完	46 字網址後直接接中文
+H111	長句跨段與跨語系左文	convert	hello	ij394su3	我愛你	英文左文＋打反音節
+H112	長句跨段與跨語系左文	convert	ありがとうございます	go6g45k4ek4	誰是這個	日文左文＋別名開頭
+H113	長句跨段與跨語系左文	convert	ありがとうございます	54gl3	至少	日文左文＋54 開頭
+H114	長句跨段與跨語系左文	convert	ありがとうございます	104wu0 	半天	日文左文＋104 開頭
+H115	長句跨段與跨語系左文	convert	error: invalid token 	us3cl3g4ru,4	你好世界	錯誤左文＋打反 us3
+H116	長句跨段與跨語系左文	convert	請寄信到 	admin<S>2exptech.dev	admin@exptech.dev	中文左文接 Email
+H117	長句跨段與跨語系左文	convert	請執行 	cargo test --release	cargo test --release	中文左文接雙連字號
+H118	長句跨段與跨語系左文	convert	使用 	ai7	ai7	中文左文接英文型號 ai7
+H119	長句跨段與跨語系左文	convert	升級到 	p4	p4	中文左文接代號 p4
+H120	長句跨段與跨語系左文	convert	檔案格式 	mp4	mp4	中文左文接副檔名 mp4

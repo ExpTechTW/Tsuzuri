@@ -1,0 +1,56 @@
+# Commit messages: tool/check/commits.sh on every pushed and every pull-request commit, plus the gate's
+# own tests on Linux and macOS, because it has to behave the same under GNU and BSD tools.
+# The private term list is not in this public repository, so that check says it skipped here and passes; the local
+# hooks run it (tool/dev/setup.sh).
+name: commits
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  messages:
+    runs-on: ubuntu-latest
+    steps:
+      # The branch's own commits, not the merge commit GitHub builds for a pull request: every commit judged here
+      # must be one somebody wrote.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+
+      - name: Commit messages
+        env:
+          BEFORE: ${{ github.event.before }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          TIP: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          # What this event adds: the pull request's commits, or the pushed ones. A new branch or a rewritten
+          # history has no usable "before", so every commit reachable from the tip is judged.
+          if [ -n "$BASE" ]; then
+            range="$BASE..$TIP"
+          elif [ -n "${BEFORE//0/}" ] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            range="$BEFORE..$TIP"
+          else
+            range="$TIP"
+          fi
+          echo "range: $range"
+          tool/check/commits.sh "$range"
+
+  self-test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Gate tests
+        run: bash tool/check/test_commits.sh
+
+      - name: Shellcheck
+        if: runner.os == 'Linux'
+        run: shellcheck tool/commit.sh tool/check/commits.sh tool/check/test_commits.sh tool/dev/setup.sh .githooks/*

@@ -1,0 +1,135 @@
+# Windows: engine tests, the TSF text service DLL for x64 / x86 / ARM64 (MSVC), its host tests, and an Inno Setup
+# installer. The packed model is in Git LFS, which CI does not fetch, so the
+# installer carries no model; the parity test skips without TSUZURI_PARITY_FIXTURE.
+name: windows
+
+on:
+  push:
+    paths: ["crates/**", "platform/windows/**", "Cargo.toml", "Cargo.lock", ".github/workflows/windows.yml"]
+  pull_request:
+    paths: ["crates/**", "platform/windows/**", "Cargo.toml", "Cargo.lock", ".github/workflows/windows.yml"]
+  workflow_dispatch:
+
+jobs:
+  engine:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Rust (edition 2024 needs 1.85+)
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+
+      - name: Engine tests
+        run: cargo test --release --workspace
+
+  dll:
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { arch: x64, dir: x64, target: x86_64-pc-windows-msvc, run: true }
+          - { arch: Win32, dir: x86, target: i686-pc-windows-msvc, run: true }
+          - { arch: ARM64, dir: arm64, target: aarch64-pc-windows-msvc, run: false }
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Rust
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+          rustup target add ${{ matrix.target }}
+
+      - name: Engine tests (32-bit)
+        if: matrix.arch == 'Win32'
+        run: cargo test --release --target ${{ matrix.target }} -p tsuzuri-kernels -p tsuzuri-model -p tsuzuri-engine -p tsuzuri-ffi
+
+      - name: Engine static library
+        run: cargo build --release --target ${{ matrix.target }} -p tsuzuri-ffi
+
+      - name: Configure
+        run: >
+          cmake -S platform/windows -B build/windows -A ${{ matrix.arch }}
+          -DTSUZURI_FFI_LIB="${{ github.workspace }}/target/${{ matrix.target }}/release/tsuzuri_ffi.lib"
+
+      - name: Build
+        run: cmake --build build/windows --config Release --parallel
+
+      - name: Host tests
+        if: matrix.run
+        run: ctest --test-dir build/windows -C Release --output-on-failure
+
+      - name: Exports
+        shell: pwsh
+        run: |
+          $dll = "build/windows/Release/Tsuzuri.dll"
+          $readobj = Get-Command llvm-readobj -ErrorAction SilentlyContinue
+          if (-not $readobj -and (Test-Path "C:\Program Files\LLVM\bin\llvm-readobj.exe")) { $readobj = "C:\Program Files\LLVM\bin\llvm-readobj.exe" }
+          if (-not $readobj) { Write-Warning "llvm-readobj not found: exports not checked"; exit 0 }
+          $out = & $readobj --coff-exports $dll | Out-String
+          foreach ($name in "DllGetClassObject", "DllCanUnloadNow", "DllRegisterServer", "DllUnregisterServer") {
+            if ($out -notmatch "Name: $name\b") { Write-Error "missing export $name"; exit 1 }
+          }
+          Write-Host "exports ok"
+
+      - name: Registration round trip
+        if: matrix.run
+        shell: pwsh
+        run: |
+          # registers the text service (HKCR and the TSF profile) and removes it again; runners are administrators
+          $dll = (Resolve-Path "build/windows/Release/Tsuzuri.dll").Path
+          $regsvr = if ("${{ matrix.arch }}" -eq "Win32") { "$env:SystemRoot\SysWOW64\regsvr32.exe" } else { "$env:SystemRoot\System32\regsvr32.exe" }
+          $p = Start-Process $regsvr -ArgumentList "/s", "`"$dll`"" -Wait -PassThru
+          if ($p.ExitCode -ne 0) { Write-Error "DllRegisterServer failed: $($p.ExitCode)"; exit 1 }
+          $clsid = "Registry::HKEY_CLASSES_ROOT\CLSID\{2C18BB7C-B0AB-4F39-9293-0715A81CB5B5}\InprocServer32"
+          if ("${{ matrix.arch }}" -eq "Win32") { $clsid = "Registry::HKEY_CLASSES_ROOT\WOW6432Node\CLSID\{2C18BB7C-B0AB-4F39-9293-0715A81CB5B5}\InprocServer32" }
+          if (-not (Test-Path $clsid)) { Write-Error "CLSID key missing"; exit 1 }
+          $tips = "HKLM:\SOFTWARE\Microsoft\CTF\TIP\{2C18BB7C-B0AB-4F39-9293-0715A81CB5B5}",
+                  "HKLM:\SOFTWARE\WOW6432Node\Microsoft\CTF\TIP\{2C18BB7C-B0AB-4F39-9293-0715A81CB5B5}"
+          if (-not ($tips | Where-Object { Test-Path $_ })) { Write-Error "TSF profile missing"; exit 1 }
+          $p = Start-Process $regsvr -ArgumentList "/u", "/s", "`"$dll`"" -Wait -PassThru
+          if ($p.ExitCode -ne 0) { Write-Error "DllUnregisterServer failed: $($p.ExitCode)"; exit 1 }
+          if (Test-Path $clsid) { Write-Error "CLSID key left behind"; exit 1 }
+          Write-Host "register / unregister ok"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tsuzuri-dll-${{ matrix.dir }}
+          path: build/windows/Release/Tsuzuri.dll
+
+  installer:
+    needs: dll
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: tsuzuri-dll-*
+          path: platform/windows/build/artifacts
+
+      - name: Stage
+        shell: pwsh
+        run: |
+          foreach ($d in "x64", "x86", "arm64") {
+            New-Item -ItemType Directory -Force "platform/windows/build/dist/$d" | Out-Null
+            Copy-Item "platform/windows/build/artifacts/tsuzuri-dll-$d/Tsuzuri.dll" "platform/windows/build/dist/$d/"
+          }
+
+      - name: Inno Setup
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) {
+            choco install innosetup --no-progress -y
+            $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          }
+          & $iscc platform\windows\installer\tsuzuri.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tsuzuri-setup-without-model
+          path: platform/windows/build/TsuzuriSetup-*.exe

@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 468" width="960" height="468" role="img" aria-label="綴（Tsuzuri）v1 preview 地獄級 120 題自我基準分組表現圖">
+  <title>綴（つづり）v1 preview 地獄級測試集（120 題）分組表現</title>
+  <defs>
+    <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1" class="dot" />
+    </pattern>
+  </defs>
+  <style>
+    :root {
+      --bg: #FAFBFD;
+      --card: #FFFFFF;
+      --fg: #171A24;
+      --muted: #5A6275;
+      --border: #E2E6F0;
+      --track: #EEF1F8;
+      --grid: rgba(90, 98, 117, 0.14);
+      --dot: rgba(23, 26, 36, 0.11);
+      --purple: #6D4AFF;
+      --purple-soft: rgba(109, 74, 255, 0.22);
+      --green: #16A36E;
+      --green-bg: rgba(22, 163, 110, 0.11);
+      --blue: #3468E0;
+      --blue-bg: rgba(52, 104, 224, 0.11);
+      --orange: #D97724;
+      --orange-bg: rgba(217, 119, 36, 0.12);
+      --rose: #D63B4C;
+      --rose-bg: rgba(214, 59, 76, 0.11);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #131622;
+        --card: #1C2030;
+        --fg: #F2F4FA;
+        --muted: #9AA3B8;
+        --border: #2E3448;
+        --track: #252B3F;
+        --grid: rgba(154, 163, 184, 0.16);
+        --dot: rgba(242, 244, 250, 0.12);
+        --purple: #967BFF;
+        --purple-soft: rgba(150, 123, 255, 0.28);
+        --green: #34D399;
+        --green-bg: rgba(52, 211, 153, 0.15);
+        --blue: #6095FF;
+        --blue-bg: rgba(96, 149, 255, 0.15);
+        --orange: #F59E42;
+        --orange-bg: rgba(245, 158, 66, 0.16);
+        --rose: #F46B7A;
+        --rose-bg: rgba(244, 107, 122, 0.16);
+      }
+    }
+    text { font-family: 'Plus Jakarta Sans', 'PingFang TC', 'Noto Sans TC', 'Hiragino Sans', system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+    .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace; }
+    .canvas { fill: var(--bg); stroke: var(--border); stroke-width: 1; }
+    .dot { fill: var(--dot); }
+    .card { fill: var(--card); stroke: var(--border); stroke-width: 1.1; }
+    .h1 { font-size: 15.5px; font-weight: 700; fill: var(--fg); }
+    .sub { font-size: 11.5px; fill: var(--muted); }
+    .cat { font-size: 12.5px; font-weight: 600; fill: var(--fg); }
+    .num { font-size: 12.5px; font-weight: 700; fill: var(--fg); }
+    .num-muted { font-size: 11.5px; font-weight: 600; fill: var(--muted); }
+    .axis { font-size: 11px; fill: var(--muted); }
+    .grid { stroke: var(--grid); stroke-width: 1; stroke-dasharray: 3 3; }
+    .track { fill: var(--track); }
+  </style>
+
+  <!-- Canvas -->
+  <rect x="0.5" y="0.5" width="959" height="467" rx="12" class="canvas" />
+  <rect x="1" y="1" width="958" height="466" rx="11.5" fill="url(#dots)" />
+
+  <!-- Header Card with KPI Summary (x=24..936, w=912, h=82) -->
+  <rect x="24" y="20" width="912" height="82" rx="10" class="card" />
+  <text x="42" y="46" class="h1">自我基準 · 地獄級測試集（hard-suite.tsv · 120 題）</text>
+  <text x="42" y="67" class="mono sub">Tsuzuri v1 preview · models/tsuzuri-v1.tsz</text>
+  <text x="42" y="86" class="sub">只跟自己未來版本縱向比較，不跟其他輸入法比較</text>
+
+  <!-- KPI Pills cleanly separated on right (x=576..920) -->
+  <rect x="576" y="34" width="118" height="54" rx="8" fill="var(--purple-soft)" />
+  <text x="635" y="57" text-anchor="middle" style="font-size:16px;font-weight:800;fill:var(--purple)">37.5%</text>
+  <text x="635" y="76" text-anchor="middle" class="axis">完全符合 (45/120)</text>
+
+  <rect x="704" y="34" width="102" height="54" rx="8" fill="var(--green-bg)" />
+  <text x="755" y="57" text-anchor="middle" style="font-size:16px;font-weight:800;fill:var(--green)">83.3%</text>
+  <text x="755" y="76" text-anchor="middle" class="axis">字元一致率</text>
+
+  <rect x="816" y="34" width="104" height="54" rx="8" fill="var(--orange-bg)" />
+  <text x="868" y="57" text-anchor="middle" style="font-size:16px;font-weight:800;fill:var(--orange)">31.2 ms</text>
+  <text x="868" y="76" text-anchor="middle" class="axis">中位單題耗時</text>
+
+  <!-- Chart Container (x=24..936, y=116..446, h=330) -->
+  <rect x="24" y="116" width="912" height="330" rx="10" class="card" />
+
+  <!-- Legend -->
+  <rect x="42" y="134" width="12" height="10" rx="3" fill="var(--purple)" />
+  <text x="60" y="143" class="sub" style="font-weight:600;fill:var(--fg)">整句完全符合率（Exact %）</text>
+  <rect x="234" y="134" width="12" height="10" rx="3" fill="var(--purple-soft)" />
+  <text x="252" y="143" class="sub">字元一致率（Char %）</text>
+  <text x="918" y="143" text-anchor="end" class="axis">每組 15 題 · 右側標示 Exact / Char（命中題數）</text>
+
+  <!-- Gridlines: bar area x=212..712 (width=500 -> 5.0 px per %) -->
+  <g>
+    <line x1="212" y1="158" x2="212" y2="412" class="grid" />
+    <line x1="337" y1="158" x2="337" y2="412" class="grid" />
+    <line x1="462" y1="158" x2="462" y2="412" class="grid" />
+    <line x1="587" y1="158" x2="587" y2="412" class="grid" />
+    <line x1="712" y1="158" x2="712" y2="412" class="grid" />
+    <text x="212" y="430" text-anchor="middle" class="axis">0%</text>
+    <text x="337" y="430" text-anchor="middle" class="axis">25%</text>
+    <text x="462" y="430" text-anchor="middle" class="axis">50%</text>
+    <text x="587" y="430" text-anchor="middle" class="axis">75%</text>
+    <text x="712" y="430" text-anchor="middle" class="axis">100%</text>
+  </g>
+
+  <!-- 8 Rows sorted descending by Exact %, y starts 172, step 30 -->
+  <!-- Row 1: 台灣口語多音與輕聲 53.3% (266.5) / 87.6% (438.0) -->
+  <text x="198" y="186" text-anchor="end" class="cat">台灣口語多音與輕聲</text>
+  <rect x="212" y="172" width="500" height="17" rx="5" class="track" />
+  <rect x="212" y="172" width="438.0" height="17" rx="5" fill="var(--purple-soft)" />
+  <rect x="212" y="172" width="266.5" height="17" rx="5" fill="var(--green)" />
+  <text x="726" y="186" class="mono num">53.3%</text>
+  <text x="778" y="186" class="mono num-muted">/ 87.6% (8/15)</text>
+
+  <!-- Row 2: 日文魔王關 40.0% (200.0) / 85.9% (429.5) -->
+  <text x="198" y="216" text-anchor="end" class="cat">日文魔王關</text>
+  <rect x="212" y="202" width="500" height="17" rx="5" class="track" />
+  <rect x="212" y="202" width="429.5" height="17" rx="5" fill="var(--purple-soft)" />
+  <rect x="212" y="202" width="200.0" height="17" rx="5" fill="var(--purple)" />
+  <text x="726" y="216" class="mono num">40.0%</text>
+  <text x="778" y="216" class="mono num-muted">/ 85.9% (6/15)</text>
+
+  <!-- Row 3: 數字型號與聲調碰撞 40.0% (200.0) / 78.1% (390.5) -->
+  <text x="198" y="246" text-anchor="end" class="cat">數字型號與聲調碰撞</text>
+  <rect x="212" y="232" width="500" height="17" rx="5" class="track" />
+  <rect x="212" y="232" width="390.5" height="17" rx="5" fill="var(--purple-soft)" />
+  <rect x="212" y="232" width="200.0" height="17" rx="5" fill="var(--purple)" />
+  <text x="726" y="246" class="mono num">40.0%</text>
+  <text x="778" y="246" class="mono num-muted">/ 78.1% (6/15)</text>
+
+  <!-- Row 4: 極限三語交錯 40.0% (200.0) / 72.0% (360.0) -->
+  <text x="198" y="276" text-anchor="end" class="cat">極限三語交錯</text>
+  <rect x="212" y="262" width="500" height="17" rx="5" class="track" />
+  <rect x="212" y="262" width="360.0" height="17" rx="5" fill="var(--purple-soft)" />
+  <rect x="212" y="262" width="200.0" height="17" rx="5" fill="var(--purple)" />
+  <text x="726" y="276" class="mono num">40.0%</text>
+  <text x="778" y="276" class="mono num-muted">/ 72.0% (6/15)</text>
+
+  <!-- Row 5: 程式碼與網址符號 33.3% (166.5) / 92.4% (462.0) -->
+  <text x="198" y="306" text-anchor="end" class="cat">程式碼與網址符號</text>
+  <rect x="212" y="292" width="500" height="17" rx="5" class="track" />
+  <rect x="212" y="292" width="462.0" height="17" rx="5" fill="var(--purple-soft)" />
+  <rect x="212" y="292" width="166.5" height="17" rx="5" fill="var(--blue)" />
+  <text x="726" y="306" class="mono num">33.3%</text>
+  <text x="778" y="306" class="mono num-muted">/ 92.4% (5/15)</text>
+
+  <!-- Row 6: 長句跨段與跨語系左文 33.3% (166.5) / 86.2% (431.0) -->
+  <text x="198" y="336" text-anchor="end" class="cat">長句跨段與跨語系左文</text>
+  <rect x="212" y="322" width="500" height="17" rx="5" class="track" />
+  <rect x="212" y="322" width="431.0" height="17" rx="5" fill="var(--purple-soft)" />
+  <rect x="212" y="322" width="166.5" height="17" rx="5" fill="var(--blue)" />
+  <text x="726" y="336" class="mono num">33.3%</text>
+  <text x="778" y="336" class="mono num-muted">/ 86.2% (5/15)</text>
+
+  <!-- Row 7: 緊貼無空白中英混打 33.3% (166.5) / 75.0% (375.0) -->
+  <text x="198" y="366" text-anchor="end" class="cat">緊貼無空白中英混打</text>
+  <rect x="212" y="352" width="500" height="17" rx="5" class="track" />
+  <rect x="212" y="352" width="375.0" height="17" rx="5" fill="var(--purple-soft)" />
+  <rect x="212" y="352" width="166.5" height="17" rx="5" fill="var(--orange)" />
+  <text x="726" y="366" class="mono num">33.3%</text>
+  <text x="778" y="366" class="mono num-muted">/ 75.0% (5/15)</text>
+
+  <!-- Row 8: 台灣多音字與破音字 26.7% (133.5) / 71.0% (355.0) -->
+  <text x="198" y="396" text-anchor="end" class="cat">台灣多音字與破音字</text>
+  <rect x="212" y="382" width="500" height="17" rx="5" class="track" />
+  <rect x="212" y="382" width="355.0" height="17" rx="5" fill="var(--purple-soft)" />
+  <rect x="212" y="382" width="133.5" height="17" rx="5" fill="var(--rose)" />
+  <text x="726" y="396" class="mono num">26.7%</text>
+  <text x="778" y="396" class="mono num-muted">/ 71.0% (4/15)</text>
+</svg>

@@ -1,0 +1,6 @@
+#!/bin/sh
+# Git LFS's own post-merge hook, kept here because core.hooksPath=.githooks replaces
+# .git/hooks, where `git lfs install` puts it. Having the file here also stops a
+# later `git lfs install` from writing a new, untracked one into .githooks.
+command -v git-lfs >/dev/null 2>&1 || { printf >&2 "\n%s\n\n" "This repository is configured for Git LFS but 'git-lfs' was not found on your path. Install it (brew install git-lfs / apt install git-lfs)."; exit 2; }
+git lfs post-merge "$@"

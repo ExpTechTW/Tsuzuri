@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 336" width="960" height="336" role="img" aria-label="綴（Tsuzuri）端對端三語混打總覽">
+  <title>綴（つづり）— 不切模式直出中英日混合文字</title>
+  <defs>
+    <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1" class="dot" />
+    </pattern>
+  </defs>
+  <style>
+    :root {
+      --bg: #FAFBFD;
+      --card: #FFFFFF;
+      --fg: #171A24;
+      --muted: #5A6275;
+      --border: #E2E6F0;
+      --dot: rgba(23, 26, 36, 0.11);
+      --purple: #6D4AFF;
+      --purple-bg: rgba(109, 74, 255, 0.10);
+      --purple-ring: rgba(109, 74, 255, 0.45);
+      --green: #16A36E;
+      --green-bg: rgba(22, 163, 110, 0.11);
+      --green-ring: rgba(22, 163, 110, 0.45);
+      --blue: #3468E0;
+      --blue-bg: rgba(52, 104, 224, 0.11);
+      --orange: #D97724;
+      --orange-bg: rgba(217, 119, 36, 0.12);
+      --chip-bg: #F3F5FA;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #131622;
+        --card: #1C2030;
+        --fg: #F2F4FA;
+        --muted: #9AA3B8;
+        --border: #2E3448;
+        --dot: rgba(242, 244, 250, 0.12);
+        --purple: #967BFF;
+        --purple-bg: rgba(150, 123, 255, 0.16);
+        --purple-ring: rgba(150, 123, 255, 0.55);
+        --green: #34D399;
+        --green-bg: rgba(52, 211, 153, 0.16);
+        --green-ring: rgba(52, 211, 153, 0.52);
+        --blue: #6095FF;
+        --blue-bg: rgba(96, 149, 255, 0.16);
+        --orange: #F59E42;
+        --orange-bg: rgba(245, 158, 66, 0.16);
+        --chip-bg: #252A3D;
+      }
+    }
+    text { font-family: 'Plus Jakarta Sans', 'PingFang TC', 'Noto Sans TC', 'Hiragino Sans', system-ui, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace; }
+    .canvas { fill: var(--bg); stroke: var(--border); stroke-width: 1; }
+    .dot { fill: var(--dot); }
+    .card { fill: var(--card); stroke: var(--border); stroke-width: 1.1; }
+    .card-purple { fill: var(--card); stroke: var(--purple-ring); stroke-width: 1.5; }
+    .card-green { fill: var(--card); stroke: var(--green-ring); stroke-width: 1.5; }
+    .title { font-size: 14px; font-weight: 700; fill: var(--fg); }
+    .sub-title { font-size: 12.5px; font-weight: 700; fill: var(--fg); }
+    .sub { font-size: 12px; fill: var(--muted); }
+    .sub-sm { font-size: 11px; fill: var(--muted); }
+    .label { font-size: 11.5px; font-weight: 700; fill: var(--muted); letter-spacing: 0.03em; }
+    .code { font-size: 12px; font-weight: 600; }
+    .out-text { font-size: 14px; font-weight: 700; fill: var(--fg); }
+    .pill { fill: var(--chip-bg); stroke: var(--border); stroke-width: 1; }
+    .pill-txt { font-size: 11.5px; font-weight: 600; fill: var(--muted); }
+    .edge { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .ico { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+
+  <!-- Canvas Frame (exptech-web DiagramFrame style) -->
+  <rect x="0.5" y="0.5" width="959" height="335" rx="12" class="canvas" />
+  <rect x="1" y="1" width="958" height="334" rx="11.5" fill="url(#dots)" />
+
+  <!-- Top Section Labels -->
+  <text x="24" y="29" class="label">STEP 1 · 原始鍵盤按鍵（零切換）</text>
+  <text x="316" y="29" class="label">STEP 2 · 單一端對端模型</text>
+  <text x="664" y="29" class="label">STEP 3 · 直接編織成句</text>
+
+  <!-- Left Input Cards: ZH / EN / JA (x=24..264, w=240) -->
+  <!-- ZH -->
+  <g>
+    <rect x="24" y="44" width="240" height="66" rx="9" class="card" />
+    <path d="M24.5 53 A8.5 8.5 0 0 1 33 44.5 H255 A8.5 8.5 0 0 1 263.5 53" fill="none" stroke="var(--green)" stroke-width="3" />
+    <rect x="38" y="60" width="28" height="28" rx="7" fill="var(--green-bg)" />
+    <g transform="translate(44 66) scale(0.67)" class="ico" stroke="var(--green)">
+      <rect x="2" y="4" width="20" height="16" rx="2" />
+      <path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10" />
+    </g>
+    <text x="78" y="72" class="title">中文（大千注音）</text>
+    <text x="78" y="93" class="mono code" fill="var(--green)">ji3m/4 vu,3 &lt;，&gt;</text>
+  </g>
+
+  <!-- EN -->
+  <g>
+    <rect x="24" y="122" width="240" height="66" rx="9" class="card" />
+    <path d="M24.5 131 A8.5 8.5 0 0 1 33 122.5 H255 A8.5 8.5 0 0 1 263.5 131" fill="none" stroke="var(--blue)" stroke-width="3" />
+    <rect x="38" y="138" width="28" height="28" rx="7" fill="var(--blue-bg)" />
+    <g transform="translate(44 144) scale(0.67)" class="ico" stroke="var(--blue)">
+      <path d="M4 20 12 4l8 16M7 14h10" />
+    </g>
+    <text x="78" y="150" class="title">英文（直接敲字母）</text>
+    <text x="78" y="171" class="mono code" fill="var(--blue)">&lt;S&gt;mac  &lt;S&gt;rust</text>
+  </g>
+
+  <!-- JA -->
+  <g>
+    <rect x="24" y="200" width="240" height="66" rx="9" class="card" />
+    <path d="M24.5 209 A8.5 8.5 0 0 1 33 200.5 H255 A8.5 8.5 0 0 1 263.5 209" fill="none" stroke="var(--orange)" stroke-width="3" />
+    <rect x="38" y="216" width="28" height="28" rx="7" fill="var(--orange-bg)" />
+    <g transform="translate(44 222) scale(0.67)" class="ico" stroke="var(--orange)">
+      <path d="M5 8l6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6" />
+    </g>
+    <text x="78" y="228" class="title">日文（羅馬字）</text>
+    <text x="78" y="249" class="mono code" fill="var(--orange)">arigatou</text>
+  </g>
+
+  <!-- Connectors Left -> Center -->
+  <path d="M264 77 H284 Q291 77 291 84 V148 Q291 155 298 155 H309" class="edge" stroke="var(--green)" />
+  <path d="M264 155 H309" class="edge" stroke="var(--blue)" />
+  <path d="M264 233 H284 Q291 233 291 226 V162 Q291 155 298 155 H309" class="edge" stroke="var(--orange)" />
+  <polygon points="315,155 306,150.5 306,159.5" fill="var(--purple)" />
+
+  <!-- Center Model Card (x=316..606, w=290) -->
+  <g>
+    <rect x="316" y="44" width="290" height="222" rx="10" class="card-purple" />
+    <rect x="332" y="59" width="30" height="30" rx="7" fill="var(--purple-bg)" />
+    <g transform="translate(338.5 65.5) scale(0.71)" class="ico" stroke="var(--purple)">
+      <rect x="4" y="4" width="16" height="16" rx="2" />
+      <rect x="9" y="9" width="6" height="6" />
+      <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3" />
+    </g>
+    <text x="374" y="73" class="title">Tsuzuri v1 preview（int8）</text>
+    <text x="374" y="89" class="mono sub-sm">models/tsuzuri-v1.tsz</text>
+
+    <!-- Sub-block 1 -->
+    <rect x="332" y="104" width="258" height="46" rx="8" fill="var(--purple-bg)" stroke="var(--purple-ring)" stroke-width="1" />
+    <text x="344" y="123" class="sub-title">8 層稠密 Transformer</text>
+    <text x="344" y="140" class="mono sub-sm">d=512 · 8 heads · KV Cache 重用</text>
+
+    <!-- Sub-block 2 -->
+    <rect x="332" y="160" width="258" height="46" rx="8" fill="var(--blue-bg)" stroke="var(--blue)" stroke-opacity="0.45" stroke-width="1" />
+    <text x="344" y="179" class="sub-title">Engram 條件記憶查表</text>
+    <text x="344" y="196" class="mono sub-sm">1.47M 列 2/3/4-gram · mmap 掛載</text>
+
+    <!-- Bottom pills inside card -->
+    <rect x="332" y="220" width="123" height="28" rx="14" class="pill" />
+    <text x="393.5" y="238" text-anchor="middle" class="pill-txt">約 83 MB 單檔</text>
+    <rect x="467" y="220" width="123" height="28" rx="14" class="pill" />
+    <text x="528.5" y="238" text-anchor="middle" class="pill-txt">純 Rust 零相依</text>
+  </g>
+
+  <!-- Connector Center -> Right -->
+  <path d="M606 155 H657" class="edge" stroke="var(--purple)" />
+  <polygon points="663,155 654,150.5 654,159.5" fill="var(--purple)" />
+  <rect x="613" y="122" width="44" height="22" rx="11" fill="var(--card)" stroke="var(--purple-ring)" stroke-width="1" />
+  <text x="635" y="137" text-anchor="middle" style="font-size:11px;font-weight:700;fill:var(--purple)">本機</text>
+
+  <!-- Right Output Card (x=664..936, w=272) -->
+  <g>
+    <rect x="664" y="54" width="272" height="202" rx="10" class="card-green" />
+    <rect x="680" y="70" width="28" height="28" rx="7" fill="var(--green-bg)" />
+    <g transform="translate(686 76) scale(0.67)" class="ico" stroke="var(--green)">
+      <path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+    </g>
+    <text x="718" y="89" class="title">三語混合輸出</text>
+
+    <!-- Highlighted output box (w=240) -->
+    <rect x="680" y="110" width="240" height="46" rx="8" fill="var(--green-bg)" stroke="var(--green-ring)" stroke-width="1" />
+    <text x="800" y="138" text-anchor="middle" class="out-text">我用 Mac 寫 Rust，ありがとう</text>
+
+    <!-- Hints -->
+    <text x="682" y="180" class="sub">• 自動判斷中／英／日語種邊界</text>
+    <text x="682" y="202" class="sub">• 按 ↓ 展開 Beam 候選與「原字」</text>
+    <text x="682" y="224" class="sub">• 完全離線，不記錄打字內容</text>
+  </g>
+
+  <!-- Bottom summary pills (spanning x=24..936) -->
+  <g transform="translate(24 290)">
+    <rect x="0" y="0" width="208" height="28" rx="14" class="pill" />
+    <text x="104" y="18" text-anchor="middle" class="pill-txt">不外掛傳統外部詞庫</text>
+    <rect x="222" y="0" width="212" height="28" rx="14" class="pill" />
+    <text x="328" y="18" text-anchor="middle" class="pill-txt">不切換中／英／日狀態</text>
+    <rect x="448" y="0" width="214" height="28" rx="14" class="pill" />
+    <text x="555" y="18" text-anchor="middle" class="pill-txt">支援游標左方 32 字前文</text>
+    <rect x="676" y="0" width="236" height="28" rx="14" class="pill" />
+    <text x="794" y="18" text-anchor="middle" class="pill-txt">macOS · Linux · Windows 共用核心</text>
+  </g>
+</svg>

@@ -1,0 +1,33 @@
+// Resources of Tsuzuri.dll: the icon TSF shows in the language bar and the Settings list, and the version.
+// ASCII only, so rc.exe and windres read it the same way.
+#include <winver.h>
+#include "resource.h"
+
+IDI_TSUZURI ICON "tsuzuri.ico"
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION     0, 2, 2, 0
+PRODUCTVERSION  0, 2, 2, 0
+FILEFLAGSMASK   VS_FFI_FILEFLAGSMASK
+FILEFLAGS       0
+FILEOS          VOS_NT_WINDOWS32
+FILETYPE        VFT_DLL
+FILESUBTYPE     VFT2_UNKNOWN
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040404B0"
+        BEGIN
+            VALUE "FileDescription", "Tsuzuri input method (TSF text service)"
+            VALUE "FileVersion", "0.2.2"
+            VALUE "InternalName", "Tsuzuri"
+            VALUE "OriginalFilename", "Tsuzuri.dll"
+            VALUE "ProductName", "Tsuzuri"
+            VALUE "ProductVersion", "0.2.2"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0404, 1200
+    END
+END

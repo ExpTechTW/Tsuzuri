@@ -1,0 +1,9 @@
+[package]
+name = "tsuzuri-kernels"
+description = "Numeric kernels of the Tsuzuri engine: int8 matvec and activation quantisation, portable reference plus per-architecture SIMD"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]

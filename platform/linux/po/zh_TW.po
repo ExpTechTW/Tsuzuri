@@ -1,0 +1,29 @@
+# 繁體中文 strings of the fcitx5 addon (gettext domain fcitx5-tsuzuri); msgids are the English in src/engine.cpp.
+msgid ""
+msgstr ""
+"Project-Id-Version: fcitx5-tsuzuri\n"
+"PO-Revision-Date: 2027-01-02 00:00+0800\n"
+"Last-Translator: ExpTechTW Tsuzuri\n"
+"Language-Team: ExpTechTW Tsuzuri\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Candidates"
+msgstr "候選數"
+
+msgid "Backspace deletes a whole character"
+msgstr "退格刪除整個字（一個注音音節或假名）"
+
+msgid "Full-width punctuation with Shift (，。？：、！「」（）)"
+msgstr "Shift＋標點鍵輸入全形標點（，。？：、！「」（））"
+
+msgid "Use the text before the cursor"
+msgstr "參考游標左邊已經打好的字"
+
+msgid "Characters of context"
+msgstr "參考的字數"
+
+msgid "as typed"
+msgstr "原字"

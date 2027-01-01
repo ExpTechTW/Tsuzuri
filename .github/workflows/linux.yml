@@ -1,0 +1,46 @@
+# Linux: engine tests, the fcitx5 addon, its tests and a .deb.
+# The packed model is in Git LFS, which CI does not fetch (the checkout has only its pointer), so TSUZURI_MODEL
+# points nowhere: the model-dependent tests skip here and the .deb carries no model.
+name: linux
+
+on:
+  push:
+    paths: ["crates/**", "platform/linux/**", "Cargo.toml", "Cargo.lock", ".github/workflows/linux.yml"]
+  pull_request:
+    paths: ["crates/**", "platform/linux/**", "Cargo.toml", "Cargo.lock", ".github/workflows/linux.yml"]
+  workflow_dispatch:
+
+jobs:
+  fcitx5:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential cmake extra-cmake-modules pkg-config gettext file dpkg-dev \
+            fcitx5 libfcitx5core-dev libfcitx5config-dev libfcitx5utils-dev fcitx5-modules-dev
+
+      - name: Rust (edition 2024 needs 1.85+)
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+
+      - name: Engine tests
+        run: cargo test --release
+
+      - name: Addon build and tests
+        run: |
+          cmake -S platform/linux -B build/linux -DTSUZURI_INSTALL_MODEL=OFF -DTSUZURI_MODEL=/nonexistent/model.tsz
+          cmake --build build/linux -j"$(nproc)"
+          ctest --test-dir build/linux --output-on-failure
+
+      - name: Package
+        run: cd build/linux && cpack -G DEB
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fcitx5-tsuzuri-deb-without-model
+          path: build/linux/*.deb

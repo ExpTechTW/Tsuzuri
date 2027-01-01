@@ -1,0 +1,19 @@
+[package]
+name = "tsuzuri-cli"
+description = "Tools around the Tsuzuri engine: pack a PyTorch export into a .tsz model file, check it against PyTorch, convert from the terminal"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "tsuzuri"
+path = "src/main.rs"
+
+# Tools may use crates (the runtime crates may not).
+[dependencies]
+serde_json = "1"
+sha2 = "0.10"
+tsuzuri-kernels = { path = "../tsuzuri-kernels" }
+tsuzuri-model = { path = "../tsuzuri-model" }
+tsuzuri-engine = { path = "../tsuzuri-engine" }

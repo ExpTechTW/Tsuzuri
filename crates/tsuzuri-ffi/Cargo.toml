@@ -1,0 +1,16 @@
+[package]
+name = "tsuzuri-ffi"
+description = "C ABI of the Tsuzuri engine for the platform shells (macOS InputMethodKit first)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["staticlib", "rlib"]
+
+[dependencies]
+tsuzuri-engine = { path = "../tsuzuri-engine" }
+
+[dev-dependencies]
+tsuzuri-model = { path = "../tsuzuri-model" }

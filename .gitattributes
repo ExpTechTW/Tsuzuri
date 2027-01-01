@@ -1,0 +1,2 @@
+# The packaged model weights are stored with Git LFS.
+models/*.tsz filter=lfs diff=lfs merge=lfs -text

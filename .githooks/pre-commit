@@ -1,0 +1,20 @@
+#!/bin/sh
+# Refuses a commit that tool/commit.sh calls a blocker: build output, markdown or
+# weights outside Git LFS staged, a private term in the staged lines, or unpushed commits
+# that fail tool/check/commits.sh. Warnings print and pass.
+#
+# Printing a blocker and letting the commit through is how a check turns into a
+# habit of ignoring it, so this one stops. When you mean it:
+#
+#     git commit --no-verify
+set -eu
+here=$(cd "$(dirname "$0")/.." && pwd)
+
+# Mid-rebase, mid-merge, mid-cherry-pick: HEAD is detached and the state lasts
+# seconds. The commit-msg hook still judges any message written in them.
+git_dir=$(git rev-parse --git-dir)
+for state in rebase-merge rebase-apply MERGE_HEAD CHERRY_PICK_HEAD REVERT_HEAD; do
+  [ ! -e "$git_dir/$state" ] || exit 0
+done
+
+exec "$here/tool/commit.sh" --hook
