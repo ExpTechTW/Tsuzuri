@@ -9,10 +9,11 @@
 [繁體中文](README.md) • [English](README.en.md) • **日本語**
 
 [![Releases](https://img.shields.io/github/v/tag/ExpTechTW/Tsuzuri?sort=date&label=%E3%83%90%E3%83%BC%E3%82%B8%E3%83%A7%E3%83%B3&color=orange)](https://github.com/ExpTechTW/Tsuzuri/releases)
+[![Hugging Face](https://img.shields.io/badge/Hugging%20Face-Tsuzuri--v1--preview-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/YuYu1015/Tsuzuri-v1-preview)
 [![Linux CI](https://img.shields.io/github/actions/workflow/status/ExpTechTW/Tsuzuri/linux.yml?branch=main&label=Linux)](https://github.com/ExpTechTW/Tsuzuri/actions/workflows/linux.yml)
 [![Windows CI](https://img.shields.io/github/actions/workflow/status/ExpTechTW/Tsuzuri/windows.yml?branch=main&label=Windows)](https://github.com/ExpTechTW/Tsuzuri/actions/workflows/windows.yml)
 
-[入力と出力](#何を入力して何が出るか) • [仕組みとアーキテクチャ](docs/how-it-works.md) • [自己ベンチマーク](docs/benchmark.md) • [ダウンロードとビルド](#ダウンロードとビルド) • [問題を報告](https://github.com/ExpTechTW/Tsuzuri/issues)
+[入力と出力](#何を入力して何が出るか) • [仕組みとアーキテクチャ](docs/how-it-works.md) • [自己ベンチマーク](docs/benchmark.md) • [モデル重み](https://huggingface.co/YuYu1015/Tsuzuri-v1-preview) • [ダウンロードとビルド](#ダウンロードとビルド) • [問題を報告](https://github.com/ExpTechTW/Tsuzuri/issues)
 
 </div>
 
@@ -25,7 +26,7 @@
 完成度の高い実用的な入力メソッドは検索すればいくらでも見つかるので、ここではあえて紹介しません。**綴（Tsuzuri）**には既存の入力メソッドを置き換えるつもりも、誰かと優劣を競うつもりもありません。あえてちょっと変わった方向——いわば「変わり種枠」として進めている実験です。
 
 > [!NOTE]
-> **本番環境や普段使いのメイン入力メソッドとして使うための製品ではありません。** 同梱モデルは **Tsuzuri v1 preview** であり、実際に使うと違和感のある箇所がまだ多く残っています（**特に中国語の多音字まわり**）。これらの課題は正式版の **Tsuzuri v1** で解消する予定ですが、最近は期末試験に加えて計算資源も不足しているため、もう少し時間がかかります。卒業後にもしかしたら修士論文のネタくらいにはなるかも（？）、という気楽なノリです。
+> **本番環境や普段使いのメイン入力メソッドとして使うための製品ではありません。** 同梱モデルは **[Tsuzuri v1 preview](https://huggingface.co/YuYu1015/Tsuzuri-v1-preview)** であり、実際に使うと違和感のある箇所がまだ多く残っています（**特に中国語の多音字まわり**）。これらの課題は正式版の **Tsuzuri v1** で解消する予定ですが、最近は期末試験に加えて計算資源も不足しているため、もう少し時間がかかります。卒業後にもしかしたら修士論文のネタくらいにはなるかも（？）、という気楽なノリです。
 >
 > ベンチマークは今後も**自分の過去バージョン同士だけで比較**し、他の入力メソッドとは比べません。この変わったアプローチに興味があれば、ぜひダウンロードして遊んでみてください。
 
@@ -63,7 +64,7 @@ Engram 記憶テーブルの仕組み、KV キャッシュ再利用で CPU で�
 
 ## ダウンロードとビルド
 
-現在 [GitHub Releases](https://github.com/ExpTechTW/Tsuzuri/releases) にビルド済みインストーラはまだ公開していないため、ソースからビルドしてください（モデル重みの取得に [Git LFS](https://git-lfs.com/)、ビルドに **Rust 1.85 以降**が必要です）：
+現在 [GitHub Releases](https://github.com/ExpTechTW/Tsuzuri/releases) にビルド済みインストーラはまだ公開していないため、ソースからビルドしてください（モデル重みの取得に [Git LFS](https://git-lfs.com/) — または [Hugging Face](https://huggingface.co/YuYu1015/Tsuzuri-v1-preview) から直接取得 — と、ビルドに **Rust 1.85 以降**が必要です）：
 
 | プラットフォーム | フロントエンド | ビルド手順 |
 | :--- | :--- | :--- |

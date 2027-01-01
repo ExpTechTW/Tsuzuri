@@ -9,10 +9,11 @@
 [繁體中文](README.md) • **English** • [日本語](README.ja.md)
 
 [![Releases](https://img.shields.io/github/v/tag/ExpTechTW/Tsuzuri?sort=date&label=Release&color=orange)](https://github.com/ExpTechTW/Tsuzuri/releases)
+[![Hugging Face](https://img.shields.io/badge/Hugging%20Face-Tsuzuri--v1--preview-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/YuYu1015/Tsuzuri-v1-preview)
 [![Linux CI](https://img.shields.io/github/actions/workflow/status/ExpTechTW/Tsuzuri/linux.yml?branch=main&label=Linux)](https://github.com/ExpTechTW/Tsuzuri/actions/workflows/linux.yml)
 [![Windows CI](https://img.shields.io/github/actions/workflow/status/ExpTechTW/Tsuzuri/windows.yml?branch=main&label=Windows)](https://github.com/ExpTechTW/Tsuzuri/actions/workflows/windows.yml)
 
-[Input & Output](#what-goes-in-what-comes-out) • [How It Works](docs/how-it-works.md) • [Self Benchmark](docs/benchmark.md) • [Download & Build](#download--build) • [Issues](https://github.com/ExpTechTW/Tsuzuri/issues)
+[Input & Output](#what-goes-in-what-comes-out) • [How It Works](docs/how-it-works.md) • [Self Benchmark](docs/benchmark.md) • [Model Weights](https://huggingface.co/YuYu1015/Tsuzuri-v1-preview) • [Download & Build](#download--build) • [Issues](https://github.com/ExpTechTW/Tsuzuri/issues)
 
 </div>
 
@@ -25,7 +26,7 @@ This is purely a **hobby project built for fun** by me ([@whes1015](https://gith
 There are plenty of mature, battle-tested input methods a quick search away, so I will not bother listing them here. **Tsuzuri (綴)** is not trying to replace anything or compete with anyone — I simply wanted to explore an oddball, off-the-beaten-path direction and treat it as a "novelty track."
 
 > [!NOTE]
-> **This is not a production-ready product or a serious daily driver.** The bundled model is **Tsuzuri v1 preview**, and it still has rough edges that feel awkward in everyday typing (**mostly around Chinese polyphonic characters / multiple readings**). These issues are expected to be resolved in the full **Tsuzuri v1** release, though I am currently busy with final exams and short on compute, so it will take some time — and maybe it can turn into an easy master's thesis after graduation (?).
+> **This is not a production-ready product or a serious daily driver.** The bundled model is **[Tsuzuri v1 preview](https://huggingface.co/YuYu1015/Tsuzuri-v1-preview)**, and it still has rough edges that feel awkward in everyday typing (**mostly around Chinese polyphonic characters / multiple readings**). These issues are expected to be resolved in the full **Tsuzuri v1** release, though I am currently busy with final exams and short on compute, so it will take some time — and maybe it can turn into an easy master's thesis after graduation (?).
 >
 > All benchmarks here are strictly **self-comparisons across Tsuzuri's own versions**, never comparisons against other input methods. If this quirky approach sounds interesting, feel free to download it and play around.
 
@@ -63,7 +64,7 @@ Curious how the Engram lookup table works, how KV Cache prefix reuse keeps CPU t
 
 ## Download & build
 
-Prebuilt packages are not published on [GitHub Releases](https://github.com/ExpTechTW/Tsuzuri/releases) yet; please build from source for now (requires [Git LFS](https://git-lfs.com/) to fetch model weights and **Rust 1.85+**):
+Prebuilt packages are not published on [GitHub Releases](https://github.com/ExpTechTW/Tsuzuri/releases) yet; please build from source for now (requires [Git LFS](https://git-lfs.com/) to fetch model weights — or download them directly from [Hugging Face](https://huggingface.co/YuYu1015/Tsuzuri-v1-preview) — and **Rust 1.85+**):
 
 | Platform | Front end | Quick build |
 | :--- | :--- | :--- |

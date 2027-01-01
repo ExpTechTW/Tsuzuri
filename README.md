@@ -9,10 +9,11 @@
 **繁體中文** • [English](README.en.md) • [日本語](README.ja.md)
 
 [![Releases](https://img.shields.io/github/v/tag/ExpTechTW/Tsuzuri?sort=date&label=%E7%89%88%E6%9C%AC&color=orange)](https://github.com/ExpTechTW/Tsuzuri/releases)
+[![Hugging Face](https://img.shields.io/badge/Hugging%20Face-Tsuzuri--v1--preview-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/YuYu1015/Tsuzuri-v1-preview)
 [![Linux CI](https://img.shields.io/github/actions/workflow/status/ExpTechTW/Tsuzuri/linux.yml?branch=main&label=Linux)](https://github.com/ExpTechTW/Tsuzuri/actions/workflows/linux.yml)
 [![Windows CI](https://img.shields.io/github/actions/workflow/status/ExpTechTW/Tsuzuri/windows.yml?branch=main&label=Windows)](https://github.com/ExpTechTW/Tsuzuri/actions/workflows/windows.yml)
 
-[輸入與輸出](#輸入什麼輸出什麼) • [運作原理](docs/how-it-works.md) • [自我 Benchmark](docs/benchmark.md) • [下載來玩](#下載與建置) • [回報問題](https://github.com/ExpTechTW/Tsuzuri/issues)
+[輸入與輸出](#輸入什麼輸出什麼) • [運作原理](docs/how-it-works.md) • [自我 Benchmark](docs/benchmark.md) • [模型權重](https://huggingface.co/YuYu1015/Tsuzuri-v1-preview) • [下載來玩](#下載與建置) • [回報問題](https://github.com/ExpTechTW/Tsuzuri/issues)
 
 </div>
 
@@ -25,7 +26,7 @@
 市面上成熟又好用的輸入法已經非常多了，隨便搜尋就有一大堆，這邊就不多介紹。**綴（Tsuzuri）**沒有要取代誰，也沒有打算跟誰比高下——只是想走一條比較冷門怪奇的路線，當成是「搞怪組」的實驗方向。
 
 > [!NOTE]
-> **這不是一個適合當成日常主力或正式環境使用的產品。** 目前內附的模型為 **Tsuzuri v1 preview**，實際打起來還有不少會讓人覺得不舒服的地方（**最主要是多音字問題**）。這些問題預計會在正式版 **Tsuzuri v1** 中解決，不過最近正在忙期末考加上算力不足，還需要一點時間；之後畢業了，或許還可以拿來水一篇碩士論文（？）。
+> **這不是一個適合當成日常主力或正式環境使用的產品。** 目前內附的模型為 **[Tsuzuri v1 preview](https://huggingface.co/YuYu1015/Tsuzuri-v1-preview)**，實際打起來還有不少會讓人覺得不舒服的地方（**最主要是多音字問題**）。這些問題預計會在正式版 **Tsuzuri v1** 中解決，不過最近正在忙期末考加上算力不足，還需要一點時間；之後畢業了，或許還可以拿來水一篇碩士論文（？）。
 >
 > 所有 benchmark 都只會**自己跟自己比**，不會跟其他輸入法比較。如果你也覺得這種做法有意思，歡迎下載來玩玩看。
 
@@ -63,7 +64,7 @@
 
 ## 下載與建置
 
-目前尚未發佈預編譯安裝檔（待後續整理至 [GitHub Releases](https://github.com/ExpTechTW/Tsuzuri/releases)），請先從原始碼建置（需先安裝 [Git LFS](https://git-lfs.com/) 拉取模型權重與 **Rust 1.85+**）：
+目前尚未發佈預編譯安裝檔（待後續整理至 [GitHub Releases](https://github.com/ExpTechTW/Tsuzuri/releases)），請先從原始碼建置（需先安裝 [Git LFS](https://git-lfs.com/) 下載模型權重，或直接從 [Hugging Face](https://huggingface.co/YuYu1015/Tsuzuri-v1-preview) 取得，並安裝 **Rust 1.85+**）：
 
 | 平台 | 前端 | 快速建置指令 |
 | :--- | :--- | :--- |
