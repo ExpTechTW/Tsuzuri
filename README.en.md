@@ -86,6 +86,16 @@ cargo run --release -p tsuzuri-cli -- convert models/tsuzuri-v1.tsz "ji3m/4 pyth
 python3 benchmarks/run.py target/release/tsuzuri models/tsuzuri-v1.tsz
 ```
 
+## Future outlook (planned ideas)
+
+The items below are **planned directions and not implemented yet**:
+
+- **Full `Tsuzuri v1`**: Prioritize smoothing out the rough edges in `v1 preview` — mainly Chinese polyphonic characters, missing programming symbols, and spaceless mixed typing.
+- **App-aware scene Engram packs**: Because **Tsuzuri** keeps its 8-layer dense Transformer backbone separate from its `mmap`-backed Engram conditional-memory table, a natural next step is to read the currently focused application (such as **VS Code**, a terminal, **Discord**, or a browser) and dynamically overlay or switch lightweight **Residual Engram** memory packs on top of the shared base model — still with zero mode switching:
+  - **Coding & terminals (VS Code, terminals, etc.)**: Overlay a pack tuned for code identifiers, shell commands, package names, and technical mixed input, while keeping the shared base intact so Chinese comments and commit messages do not regress.
+  - **Messaging & chat (Discord, chat apps, etc.)**: Overlay a pack geared toward everyday colloquial phrasing, light tones, and casual conversation.
+  - **Local personal memory (stretch goal)**: Reuse the same overlay slot for a small, strictly local personal vocabulary table (names, jargon, nicknames) that never leaves your machine.
+
 ## License
 
 TBD (non-commercial hobby use only for now).

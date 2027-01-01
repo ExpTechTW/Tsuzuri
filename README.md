@@ -86,6 +86,16 @@ cargo run --release -p tsuzuri-cli -- convert models/tsuzuri-v1.tsz "ji3m/4 pyth
 python3 benchmarks/run.py target/release/tsuzuri models/tsuzuri-v1.tsz
 ```
 
+## 未來展望（實驗構想）
+
+以下皆為規劃中的方向，**目前尚未實作**：
+
+- **正式版 `Tsuzuri v1`**：優先把目前 `v1 preview` 最容易打到不舒服的多音字、常見符號與無空白混打問題修順。
+- **依焦點程式自動切換／疊加 Engram 場景記憶包**：因為 **綴（Tsuzuri）** 把「8 層語意主幹」與「`mmap` 條件記憶查表（Engram）」拆開存放，未來希望讓各平台前端直接讀取當前焦點應用程式（例如 **VS Code**、終端機、**Discord**、瀏覽器等），在不更換主幹、不切換輸入模式的前提下，依場景即時掛載或疊加輕量級的 **Residual Engram** 記憶包：
+  - **寫程式／終端機（VS Code、Terminal 等）**：疊加偏向程式碼、指令、套件名與技術中英混打的記憶包，同時保留通用底層能力，寫中文註解或 commit 訊息也不會退化。
+  - **通訊聊天（Discord、Line 等）**：疊加偏向台灣日常口語、輕聲與流行語的記憶包。
+  - **本機個人記憶包（延伸構想）**：沿用同一套疊加介面，留一層只存在本機的個人小記憶表，記住自己常用的專有名詞、人名與習慣詞彙，完全離線不離開你的電腦。
+
 ## 授權
 
 待定（目前僅供非商業用途試玩）。
