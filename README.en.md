@@ -10,6 +10,7 @@
 
 [![Releases](https://img.shields.io/github/v/tag/ExpTechTW/Tsuzuri?sort=date&label=Release&color=orange)](https://github.com/ExpTechTW/Tsuzuri/releases)
 [![Hugging Face](https://img.shields.io/badge/Hugging%20Face-Tsuzuri--v1--preview-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/YuYu1015/Tsuzuri-v1-preview)
+[![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-blue)](LICENSE)
 [![Linux CI](https://img.shields.io/github/actions/workflow/status/ExpTechTW/Tsuzuri/linux.yml?branch=main&label=Linux)](https://github.com/ExpTechTW/Tsuzuri/actions/workflows/linux.yml)
 [![Windows CI](https://img.shields.io/github/actions/workflow/status/ExpTechTW/Tsuzuri/windows.yml?branch=main&label=Windows)](https://github.com/ExpTechTW/Tsuzuri/actions/workflows/windows.yml)
 
@@ -98,4 +99,10 @@ The items below are **planned directions and not implemented yet**:
 
 ## License
 
-TBD (non-commercial hobby use only for now).
+| Scope | License |
+| :--- | :--- |
+| **Source code** (engine, platform front ends, CLI, benchmarks, and docs) | **[GNU AGPL-3.0](LICENSE)** |
+| **Model weights** (`models/tsuzuri-v1.tsz` and weights published on [Hugging Face](https://huggingface.co/YuYu1015/Tsuzuri-v1-preview)) | **[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)** |
+| **Mascot artwork** (`.github/assets/mascot.jpg` and character illustration in banners/previews) | **All Rights Reserved** |
+
+> Everyday personal use — including installing Tsuzuri to type on your own work machine — is completely fine. Incorporating the model weights into commercial products or paid services requires separate permission.

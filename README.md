@@ -10,6 +10,7 @@
 
 [![Releases](https://img.shields.io/github/v/tag/ExpTechTW/Tsuzuri?sort=date&label=%E7%89%88%E6%9C%AC&color=orange)](https://github.com/ExpTechTW/Tsuzuri/releases)
 [![Hugging Face](https://img.shields.io/badge/Hugging%20Face-Tsuzuri--v1--preview-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/YuYu1015/Tsuzuri-v1-preview)
+[![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-blue)](LICENSE)
 [![Linux CI](https://img.shields.io/github/actions/workflow/status/ExpTechTW/Tsuzuri/linux.yml?branch=main&label=Linux)](https://github.com/ExpTechTW/Tsuzuri/actions/workflows/linux.yml)
 [![Windows CI](https://img.shields.io/github/actions/workflow/status/ExpTechTW/Tsuzuri/windows.yml?branch=main&label=Windows)](https://github.com/ExpTechTW/Tsuzuri/actions/workflows/windows.yml)
 
@@ -98,4 +99,10 @@ python3 benchmarks/run.py target/release/tsuzuri models/tsuzuri-v1.tsz
 
 ## 授權
 
-待定（目前僅供非商業用途試玩）。
+| 範圍 | 授權條款 |
+| :--- | :--- |
+| **原始碼**（引擎、三平台前端、CLI、Benchmark 與文件） | **[GNU AGPL-3.0](LICENSE)** |
+| **模型權重**（`models/tsuzuri-v1.tsz` 及 [Hugging Face](https://huggingface.co/YuYu1015/Tsuzuri-v1-preview) 發佈之權重） | **[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)**（姓名標示－非商業性－相同方式分享 4.0） |
+| **吉祥物角色插畫**（`.github/assets/mascot.jpg` 與 Banner／預覽圖中之角色圖樣） | **保留一切權利（All Rights Reserved）** |
+
+> 個人在日常或工作電腦上免費下載安裝使用沒有問題；若需將模型權重納入商業產品或收費服務，請另行聯繫取得授權。

@@ -10,6 +10,7 @@
 
 [![Releases](https://img.shields.io/github/v/tag/ExpTechTW/Tsuzuri?sort=date&label=%E3%83%90%E3%83%BC%E3%82%B8%E3%83%A7%E3%83%B3&color=orange)](https://github.com/ExpTechTW/Tsuzuri/releases)
 [![Hugging Face](https://img.shields.io/badge/Hugging%20Face-Tsuzuri--v1--preview-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/YuYu1015/Tsuzuri-v1-preview)
+[![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-blue)](LICENSE)
 [![Linux CI](https://img.shields.io/github/actions/workflow/status/ExpTechTW/Tsuzuri/linux.yml?branch=main&label=Linux)](https://github.com/ExpTechTW/Tsuzuri/actions/workflows/linux.yml)
 [![Windows CI](https://img.shields.io/github/actions/workflow/status/ExpTechTW/Tsuzuri/windows.yml?branch=main&label=Windows)](https://github.com/ExpTechTW/Tsuzuri/actions/workflows/windows.yml)
 
@@ -98,4 +99,10 @@ python3 benchmarks/run.py target/release/tsuzuri models/tsuzuri-v1.tsz
 
 ## ライセンス
 
-未定（現時点では非商用の趣味・お試し利用のみ）。
+| 対象 | ライセンス |
+| :--- | :--- |
+| **ソースコード**（エンジン、各プラットフォームフロントエンド、CLI、ベンチマーク、ドキュメント） | **[GNU AGPL-3.0](LICENSE)** |
+| **モデル重み**（`models/tsuzuri-v1.tsz` および [Hugging Face](https://huggingface.co/YuYu1015/Tsuzuri-v1-preview) 公開モデル） | **[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)** |
+| **マスコットイラスト**（`.github/assets/mascot.jpg` およびバナー・プレビュー内のキャラクター図版） | **All Rights Reserved** |
+
+> 個人での日常利用（仕事用 PC にインストールして普段の文字入力に使う場合を含む）は問題ありません。モデル重みを商用製品や有料サービスに組み込む場合は、別途許諾が必要です。
