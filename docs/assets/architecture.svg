@@ -158,7 +158,7 @@
   </g>
   <text x="554" y="208" class="title">1. Suffix N-gram 多頭雜湊</text>
   <text x="554" y="226" class="mono sub">orders = [2, 3, 4] × 4 heads = 12 張子表</text>
-  <text x="554" y="243" class="sub">取目前位置往回 2/3/4 個 token，XOR 質數取模定位列號</text>
+  <text x="554" y="243" class="sub">取往回 2/3/4 個 token，奇數乘、XOR 並以質數表長取模</text>
 
   <path d="M710 254 V270" class="edge" stroke="var(--blue)" />
   <polygon points="710,276 705.5,267 714.5,267" fill="var(--blue)" />
@@ -183,14 +183,14 @@
   <g transform="translate(520 394) scale(0.67)" class="ico" stroke="var(--orange)">
     <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
   </g>
-  <text x="554" y="394" class="title">3. 語境門控 ＋ 因果深度捲積</text>
+  <text x="554" y="394" class="title">3. 語境門控 ＋ 因果深度卷積</text>
   <text x="554" y="413" class="mono sub">kernel = 4 · 依 Layer 0 隱藏狀態調節記憶權重</text>
 
   <!-- Note inside Engram box (2 crisp lines, generous padding) -->
   <rect x="500" y="450" width="420" height="72" rx="8" fill="var(--card)" stroke="var(--border)" />
   <text x="516" y="472" class="sub" style="font-weight:700;fill:var(--fg)">為什麼加這張表？</text>
-  <text x="516" y="491" class="sub">小骨幹算力專心處理語意與語種切換，把大量詞彙與讀音</text>
-  <text x="516" y="508" class="sub">記憶卸載到 O(1) 隨機查表，兼顧體積與速度。</text>
+  <text x="516" y="491" class="sub">小主幹算力專心處理語意與語種切換，把大量詞彙與讀音</text>
+  <text x="516" y="508" class="sub">記憶分擔到 O(1) 隨機查表，兼顧體積與速度。</text>
 
   <!-- Arrow from Engram Step 3 back to Residual + (routed cleanly through gutter x=464, zero text crossed!) -->
   <path d="M500 402 H470 Q464 402 464 396 V358 Q464 352 458 352 H255" class="edge" stroke="var(--blue)" />

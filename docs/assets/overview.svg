@@ -66,7 +66,7 @@
     .ico { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   </style>
 
-  <!-- Canvas Frame (exptech-web DiagramFrame style) -->
+  <!-- Canvas Frame -->
   <rect x="0.5" y="0.5" width="959" height="335" rx="12" class="canvas" />
   <rect x="1" y="1" width="958" height="334" rx="11.5" fill="url(#dots)" />
 
@@ -86,7 +86,7 @@
       <path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10" />
     </g>
     <text x="78" y="72" class="title">中文（大千注音）</text>
-    <text x="78" y="93" class="mono code" fill="var(--green)">ji3m/4 vu,3 &lt;，&gt;</text>
+    <text x="78" y="93" class="mono code" fill="var(--green)">ji3m/4  vu,3t/6g4  Shift+,</text>
   </g>
 
   <!-- EN -->
@@ -98,7 +98,7 @@
       <path d="M4 20 12 4l8 16M7 14h10" />
     </g>
     <text x="78" y="150" class="title">英文（直接敲字母）</text>
-    <text x="78" y="171" class="mono code" fill="var(--blue)">&lt;S&gt;mac  &lt;S&gt;rust</text>
+    <text x="78" y="171" class="mono code" fill="var(--blue)">Shift+M ac</text>
   </g>
 
   <!-- JA -->
@@ -145,7 +145,7 @@
     <rect x="332" y="220" width="123" height="28" rx="14" class="pill" />
     <text x="393.5" y="238" text-anchor="middle" class="pill-txt">79.4 MiB 單檔</text>
     <rect x="467" y="220" width="123" height="28" rx="14" class="pill" />
-    <text x="528.5" y="238" text-anchor="middle" class="pill-txt">純 Rust 零相依</text>
+    <text x="528.5" y="238" text-anchor="middle" class="pill-txt">執行期零相依</text>
   </g>
 
   <!-- Connector Center -> Right -->
@@ -165,7 +165,7 @@
 
     <!-- Highlighted output box (w=240) -->
     <rect x="680" y="110" width="240" height="46" rx="8" fill="var(--green-bg)" stroke="var(--green-ring)" stroke-width="1" />
-    <text x="800" y="138" text-anchor="middle" class="out-text">我用 Mac 寫 Rust，ありがとう</text>
+    <text x="800" y="138" text-anchor="middle" class="out-text">我用 Mac 寫程式，ありがとう</text>
 
     <!-- Hints -->
     <text x="682" y="180" class="sub">• 自動判斷中／英／日語種邊界</text>

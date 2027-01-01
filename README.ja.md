@@ -33,7 +33,7 @@
 
 名前は日本語の **「綴る（つづる）」**（名詞形は **「綴り（つづり / Tsuzuri）」**）から取りました。「文字を並べて言葉や文章に編み上げる」という意味があります。
 
-繁体字中国語の大千注音・英語・日本語ローマ字のどれを打ってもモードを切り替えず、バラバラのキー入力をそのまま一つの文章へ綴っていく——マスコットのヘアピンとキーボード左上の「**綴**」キーも、この名前が由来です。
+繁体字中国語の大千注音・英語・日本語ローマ字のどれを打ってもモードを切り替えず、バラバラのキー入力をそのまま一つの文章へ綴っていく——キーボード左上の「**綴**」キーも、この名前が由来です。
 
 ## ひと目でわかる全体像
 
@@ -50,7 +50,7 @@
 | 繁体字中国語（大千注音） | `rup wu0 wu0 fu4cp3cl3` | `今天天氣很好` |
 | 中国語＋英語（切替なし） | `ji3m/4 python vu,3t/6g4` | `我用 python 寫程式` |
 | 日本語（切替なし） | `toukyouniikitai` | `東京に行きたい` |
-| 3 言語を 1 文に混在 | `ji3m/4` `Space` `Shift+m` `ac` `Space` `vu,3` `Space` `Shift+r` `ust` `Shift+,` `arigatou` | `我用 Mac 寫 Rust，ありがとう` |
+| 3 言語を 1 文に混在 | `ji3m/4` `Space` `Shift+m` `ac` `Space` `vu,3t/6g4` `Shift+,` `arigatou` | `我用 Mac 寫程式，ありがとう` |
 
 ## もっと詳しく見る
 
@@ -58,24 +58,24 @@ Engram 記憶テーブルの仕組み、KV キャッシュ再利用で CPU で�
 
 | ドキュメント | 内容 |
 | :--- | :--- |
-| **[仕組みとアーキテクチャ](docs/how-it-works.md)** *（繁体字中国語＋SVG 図解）* | トークン構造、8 層 Transformer＋Engram 条件付き記憶の図解、KV キャッシュ再利用、クロスプラットフォーム Rust エンジンの流れ |
+| **[仕組みとアーキテクチャ](docs/how-it-works.md)** *（繁体字中国語＋SVG 図解）* | トークン構造、8 層 Transformer＋Engram 条件付き記憶の図解、KV キャッシュ再利用、実行時依存ゼロのクロスプラットフォーム Rust エンジンの流れ |
 | **[自己ベンチマーク（高難度 120 問）](docs/benchmark.md)** *（繁体字中国語＋SVG グラフ）* | 自分同士だけで比べる 8 つの高難度カテゴリ（空白なし混在・3 言語連続切替・多音字・早口言葉・コード記号など）、`v1 preview` の結果と失敗例、ローカル再実行手順 |
 
 ## ダウンロードとビルド
 
-[GitHub Releases](https://github.com/ExpTechTW/Tsuzuri/releases) の配布ファイルを使うか、ソースからビルドしてください（モデル重みの取得に [Git LFS](https://git-lfs.com/)、ビルドに **Rust 1.85 以降**が必要です）：
+現在 [GitHub Releases](https://github.com/ExpTechTW/Tsuzuri/releases) にビルド済みインストーラはまだ公開していないため、ソースからビルドしてください（モデル重みの取得に [Git LFS](https://git-lfs.com/)、ビルドに **Rust 1.85 以降**が必要です）：
 
 | プラットフォーム | フロントエンド | ビルド手順 |
 | :--- | :--- | :--- |
 | **macOS**（13 以降、Universal） | InputMethodKit＋SwiftUI 設定アプリ | `platform/macos/build.sh && platform/macos/install.sh` |
-| **Linux**（fcitx5 5.0 以降） | fcitx5 アドオン | `cmake -S platform/linux -B build/linux && cmake --build build/linux -j` |
-| **Windows**（10 / 11） | TSF テキストサービス（`x64`/`x86`/`ARM64`） | `cargo build --release -p tsuzuri-ffi && cmake -S platform/windows -B build/windows -A x64 && cmake --build build/windows --config Release` |
+| **Linux**（fcitx5 5.0 以降） | fcitx5 アドオン | `cmake -S platform/linux -B build/linux && cmake --build build/linux -j && sudo cmake --install build/linux` |
+| **Windows**（10 / 11、64-bit） | TSF テキストサービス（`x64`/`ARM64`、32-bit アプリ向け `x86` DLL 同梱） | `cargo build --release -p tsuzuri-ffi && cmake -S platform/windows -B build/windows -A x64 && cmake --build build/windows --config Release` |
 
-> macOS 向けインストーラは現在 Developer ID 署名がされていないため、ブロックされた場合は右クリックから「開く」で実行し、「システム設定 › キーボード › 入力ソース」から **Tsuzuri** を追加してください。
+> **ビルド・導入の補足**：macOS はデフォルトで Universal ビルドを行うため、事前に `rustup target add aarch64-apple-darwin x86_64-apple-darwin` を実行するか、ネイティブ単体ビルド（`ARCHS=$(uname -m) platform/macos/build.sh`）を使用してください。未署名の macOS パッケージが Gatekeeper に止められた場合は右クリックから「開く」（macOS 15 以降は「システム設定 › プライバシーとセキュリティ」で許可）を実行し、「システム設定 › キーボード › 入力ソース」から **Tsuzuri** を追加してください。Linux は `fcitx5` 開発パッケージと `gettext`（`msgfmt`）が必要です。Windows で `Tsuzuri.dll` を手動ビルドした場合は `regsvr32` で登録し、`models/tsuzuri-v1.tsz` を `model.tsz` として配置してください。
 >
-> **基本操作**：`Enter` で確定、`↓` で候補表示（末尾は常に「原文」）、`Backspace` で 1 文字（1 音節／1 かな）削除、`Shift`＋記号で全角記号（英文の直後は自動で半角；ターミナル自動半角は **macOS／Windows** 対応、Linux fcitx5 は英文直後のみ半角）、`Caps Lock` はデフォルトで英字直接入力。`←`/`→` による途中移動・編集および途中候補は現在 **macOS 限定**（Windows／Linux では入力中の矢印キーで確定）です。未入力時は `Tab`・`Enter`・`Esc`・矢印キーをそのままアプリへ渡します。
+> **基本操作**：`Enter` で確定、`↓` で候補表示（文全体の候補末尾は常に「原文」）、`Backspace` で 1 文字（1 音節／1 かな）削除、`Shift`＋記号で全角記号（英文の直後は自動で半角；ターミナル自動半角は **macOS／Windows** 対応、Linux fcitx5 は英文直後のみ半角）、`Caps Lock` はデフォルトで英字直接入力（macOS は設定で切替可）。`←`/`→` による途中移動・編集および途中候補は現在 **macOS 限定**（Windows／Linux では入力中の `←`/`→`/`↑` で確定）です。未入力時は `Tab`・`Enter`・`Esc`・矢印キーをそのままアプリへ渡します。
 
-インストールせずにターミナルから試す／120 問の自己ベンチマークを回す：
+インストールせずにターミナルから試す／120 問の自己ベンチマークを回す（Windows は 2 行目を `target\release\tsuzuri.exe` に変更）：
 
 ```sh
 cargo run --release -p tsuzuri-cli -- convert models/tsuzuri-v1.tsz "ji3m/4 python vu,3t/6g4"

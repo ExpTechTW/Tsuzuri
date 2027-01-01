@@ -129,7 +129,7 @@
 
   <!-- Stage 2 -->
   <rect x="316" y="152" width="360" height="72" rx="8" class="card" />
-  <text x="330" y="174" class="title">2. 讀音前處理與左文脈整理</text>
+  <text x="330" y="174" class="title">2. 讀音前處理與左文整理</text>
   <text x="330" y="193" class="sub">補齊常見口語讀音與打反音節，保留音節下限</text>
   <text x="330" y="211" class="sub">去掉左文尾端空白；外文干擾時自動無前文重試</text>
 
@@ -165,11 +165,11 @@
   <rect x="732" y="42" width="208" height="106" rx="9" class="card-green" />
   <text x="746" y="66" class="title-green">即時底線預覽</text>
   <text x="746" y="88" class="sub">每敲一鍵即時更新組字</text>
-  <text x="746" y="108" class="sub">macOS 支援游標左移插入</text>
-  <text x="746" y="128" class="sub">與選字鎖定前綴</text>
+  <text x="746" y="108" class="sub">三平台支援選字鎖定前綴</text>
+  <text x="746" y="128" class="sub">macOS 支援游標左移插入</text>
 
   <rect x="732" y="168" width="208" height="134" rx="9" class="card-orange" />
-  <text x="746" y="192" class="title-orange">長句邊界自動上屏</text>
+  <text x="746" y="192" class="title-orange">長句邊界自動送出</text>
   <text x="746" y="214" class="sub">單句上限 25 字：</text>
   <text x="746" y="235" class="sub">• 達 20 字邊界先送出</text>
   <text x="746" y="256" class="sub">• 溢位時退回最後單位</text>

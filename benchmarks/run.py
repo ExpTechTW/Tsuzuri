@@ -4,17 +4,30 @@
 Usage:
   python3 benchmarks/run.py target/release/tsuzuri models/tsuzuri-v1.tsz
   python3 benchmarks/run.py target/release/tsuzuri models/tsuzuri-v1.tsz --json out_v1.json
-  python3 benchmarks/run.py --compare out_v1.json out_v2.json
+  python3 benchmarks/run.py --compare benchmarks/v1.json out_v2.json
 """
 
 import argparse
 import collections
 import json
 import pathlib
+import re
 import statistics
 import subprocess
 import sys
 import time
+import unicodedata
+
+LFS_PREFIX = b"version https://git-lfs.github.com/spec/v1"
+MS_RE = re.compile(r",\s*([0-9]+(?:\.[0-9]+)?)\s*ms\)\s*$")
+
+
+def display_width(s: str) -> int:
+    return sum(2 if unicodedata.east_asian_width(c) in ("W", "F") else 1 for c in s)
+
+
+def pad_left(s: str, width: int) -> str:
+    return s + " " * max(0, width - display_width(s))
 
 
 def edit_distance(a: str, b: str) -> int:
@@ -34,14 +47,43 @@ def edit_distance(a: str, b: str) -> int:
     return prev[-1]
 
 
-def char_match_rate(expected: str, actual: str) -> float:
-    if not expected:
-        return 1.0 if not actual else 0.0
-    dist = edit_distance(expected, actual)
-    return max(0.0, 1.0 - dist / len(expected))
+def score_against_expected(expected_field: str, actual: str) -> tuple[bool, int, int, float]:
+    """Support '||'-separated equivalent legal answers; pick the best match."""
+    variants = [v for v in expected_field.split("||") if v != ""]
+    if not variants:
+        variants = [""]
+    best = None
+    for exp in variants:
+        exact = actual == exp
+        dist = edit_distance(exp, actual)
+        clamped = min(dist, len(exp))
+        cmr = 1.0 if not exp and not actual else (0.0 if not exp else max(0.0, 1.0 - clamped / len(exp)))
+        cand = (exact, -cmr, clamped, len(exp))
+        if best is None or (cand[0] and not best[0]) or (cand[0] == best[0] and cand[1] < best[1]):
+            best = (exact, clamped, len(exp), cmr)
+    assert best is not None
+    return best
 
 
-def load_suite(path: pathlib.Path):
+def check_inputs(binary: pathlib.Path, model: pathlib.Path) -> None:
+    if not binary.is_file():
+        sys.exit(
+            f"error: tsuzuri binary not found at {binary}\n"
+            f"hint: build it first with: cargo build --release -p tsuzuri-cli"
+        )
+    if not model.is_file():
+        sys.exit(f"error: model file not found at {model}")
+    head = model.read_bytes()[:64]
+    if head.startswith(LFS_PREFIX):
+        sys.exit(
+            f"error: {model} is a Git LFS pointer file, not the actual model weights.\n"
+            f"hint: run `git lfs install && git lfs pull` to download the weights first."
+        )
+    if not head.startswith(b"TSZM"):
+        sys.exit(f"error: {model} is not a valid Tsuzuri model file (missing TSZM header).")
+
+
+def load_suite(path: pathlib.Path) -> list[dict]:
     rows = []
     with path.open(encoding="utf-8") as f:
         header = f.readline().rstrip("\n").split("\t")
@@ -56,80 +98,139 @@ def load_suite(path: pathlib.Path):
     return rows
 
 
-def run_mode(binary: pathlib.Path, model: pathlib.Path, mode: str, items: list[dict]) -> list[tuple[str, float]]:
+def _shares_prefix_start(prev_item: dict, item: dict) -> bool:
+    pctx, ctx = prev_item["context"], item["context"]
+    if pctx and ctx:
+        return pctx[0] == ctx[0]
+    if not pctx and not ctx:
+        pk, k = prev_item["keys"], item["keys"]
+        return bool(pk and k and pk[0] == k[0])
+    return False
+
+
+def run_mode(binary: pathlib.Path, model: pathlib.Path, mode: str, items: list[dict], timeout: int = 300) -> list[tuple[str, float]]:
     if not items:
         return []
-    stdin_lines = []
+    stdin_lines: list[str] = []
+    keep_mask: list[bool] = []
+    prev_item: dict | None = None
     for it in items:
-        ctx = it["context"]
-        keys = it["keys"]
+        # Isolate cold-prefix convert timing when adjacent rows share a leading prefix token.
+        if mode == "convert" and prev_item is not None and _shares_prefix_start(prev_item, it):
+            sep = "-" if (it["context"] or it["keys"])[:1] != "-" else "="
+            stdin_lines.append(sep)
+            keep_mask.append(False)
+        ctx, keys = it["context"], it["keys"]
         stdin_lines.append(f"{ctx}\t{keys}" if ctx else keys)
-    p = subprocess.run(
-        [str(binary), mode, str(model)],
-        input="\n".join(stdin_lines) + "\n",
-        capture_output=True,
-        text=True,
-        check=True,
-    )
+        keep_mask.append(True)
+        prev_item = it
+
+    try:
+        p = subprocess.run(
+            [str(binary), mode, str(model)],
+            input="\n".join(stdin_lines) + "\n",
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            timeout=timeout,
+            check=True,
+        )
+    except subprocess.TimeoutExpired as e:
+        sys.exit(f"error: `{binary} {mode} {model}` timed out after {timeout}s")
+    except subprocess.CalledProcessError as e:
+        err = (e.stderr or "").strip()
+        sys.exit(f"error: `{binary} {mode} {model}` failed (exit {e.returncode})" + (f":\n{err}" if err else ""))
+
     out_lines = p.stdout.splitlines()
-    assert len(out_lines) == len(items), f"line count mismatch: {len(out_lines)} != {len(items)}"
-    results = []
-    for line in out_lines:
+    if len(out_lines) != len(stdin_lines):
+        sys.exit(f"error: output line count mismatch ({len(out_lines)} != {len(stdin_lines)})")
+
+    results: list[tuple[str, float]] = []
+    for line, keep in zip(out_lines, keep_mask):
+        if not keep:
+            continue
+        if "\t" not in line:
+            sys.exit(f"error: unexpected CLI output line (missing tab): {line!r}")
         text, meta = line.rsplit("\t", 1)
-        ms = 0.0
-        if " ms)" in meta:
-            try:
-                ms = float(meta.rsplit(",", 1)[-1].replace("ms)", "").strip())
-            except ValueError:
-                ms = 0.0
-        results.append((text, ms))
+        m = MS_RE.search(meta)
+        if not m:
+            sys.exit(f"error: could not parse elapsed ms from CLI metadata: {meta!r}")
+        results.append((text, float(m.group(1))))
     return results
 
 
-def evaluate(binary: pathlib.Path, model: pathlib.Path, suite_path: pathlib.Path) -> dict:
+def evaluate(binary: pathlib.Path, model: pathlib.Path, suite_path: pathlib.Path, timeout: int = 300) -> dict:
+    check_inputs(binary, model)
     rows = load_suite(suite_path)
-    by_mode = collections.defaultdict(list)
+    by_mode: dict[str, list[tuple[int, dict]]] = collections.defaultdict(list)
     for idx, r in enumerate(rows):
         by_mode[r["mode"]].append((idx, r))
 
     outputs: dict[int, tuple[str, float]] = {}
     t0 = time.monotonic()
     for mode, indexed in by_mode.items():
-        res = run_mode(binary, model, mode, [r for _, r in indexed])
+        res = run_mode(binary, model, mode, [r for _, r in indexed], timeout=timeout)
         for (idx, _), val in zip(indexed, res):
             outputs[idx] = val
     elapsed = time.monotonic() - t0
 
-    info_proc = subprocess.run([str(binary), "info", str(model)], capture_output=True, text=True, check=True)
+    try:
+        info_proc = subprocess.run(
+            [str(binary), "info", str(model)],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            timeout=30,
+            check=True,
+        )
+    except subprocess.CalledProcessError as e:
+        err = (e.stderr or "").strip()
+        sys.exit(f"error: `{binary} info {model}` failed (exit {e.returncode})" + (f":\n{err}" if err else ""))
     model_info = json.loads(info_proc.stdout)
 
-    cat_stats = collections.OrderedDict()
+    cat_stats: collections.OrderedDict[str, dict] = collections.OrderedDict()
     details = []
-    all_ms = []
+    conv_ms: list[float] = []
+    type_ms: list[float] = []
+    cmr_list: list[float] = []
     total_exact = 0
     total_chars = 0
     total_dist = 0
 
     for idx, r in enumerate(rows):
         actual, ms = outputs[idx]
-        expected = r["expected"]
-        exact = actual == expected
-        dist = edit_distance(expected, actual)
-        cmr = char_match_rate(expected, actual)
-        all_ms.append(ms)
+        expected_field = r["expected"]
+        exact, clamped_dist, exp_len, cmr = score_against_expected(expected_field, actual)
+        if r["mode"] == "convert":
+            conv_ms.append(ms)
+        else:
+            type_ms.append(ms)
+        cmr_list.append(cmr)
         total_exact += int(exact)
-        total_chars += len(expected)
-        total_dist += dist
+        total_chars += exp_len
+        total_dist += clamped_dist
 
         cat = r["category"]
         if cat not in cat_stats:
-            cat_stats[cat] = {"count": 0, "exact": 0, "chars": 0, "dist": 0, "ms": []}
+            cat_stats[cat] = {
+                "count": 0,
+                "exact": 0,
+                "chars": 0,
+                "dist": 0,
+                "cmr": [],
+                "conv_ms": [],
+                "type_ms": [],
+            }
         cs = cat_stats[cat]
         cs["count"] += 1
         cs["exact"] += int(exact)
-        cs["chars"] += len(expected)
-        cs["dist"] += dist
-        cs["ms"].append(ms)
+        cs["chars"] += exp_len
+        cs["dist"] += clamped_dist
+        cs["cmr"].append(cmr)
+        if r["mode"] == "convert":
+            cs["conv_ms"].append(ms)
+        else:
+            cs["type_ms"].append(ms)
 
         details.append({
             "id": r["id"],
@@ -137,7 +238,7 @@ def evaluate(binary: pathlib.Path, model: pathlib.Path, suite_path: pathlib.Path
             "mode": r["mode"],
             "context": r["context"],
             "keys": r["keys"],
-            "expected": expected,
+            "expected": expected_field,
             "actual": actual,
             "exact": exact,
             "char_match": round(cmr * 100, 1),
@@ -149,13 +250,18 @@ def evaluate(binary: pathlib.Path, model: pathlib.Path, suite_path: pathlib.Path
     for cat, cs in cat_stats.items():
         exact_pct = 100.0 * cs["exact"] / cs["count"]
         char_pct = 100.0 * max(0.0, 1.0 - cs["dist"] / cs["chars"]) if cs["chars"] else 100.0
+        macro_char_pct = 100.0 * sum(cs["cmr"]) / len(cs["cmr"]) if cs["cmr"] else 100.0
         summary_cats.append({
             "category": cat,
             "count": cs["count"],
             "exact": cs["exact"],
             "exact_pct": round(exact_pct, 1),
             "char_pct": round(char_pct, 1),
-            "median_ms": round(statistics.median(cs["ms"]), 1),
+            "macro_char_pct": round(macro_char_pct, 1),
+            "convert_count": len(cs["conv_ms"]),
+            "convert_median_ms": round(statistics.median(cs["conv_ms"]), 1) if cs["conv_ms"] else None,
+            "type_count": len(cs["type_ms"]),
+            "type_median_ms": round(statistics.median(cs["type_ms"]), 1) if cs["type_ms"] else None,
         })
 
     overall = {
@@ -163,7 +269,15 @@ def evaluate(binary: pathlib.Path, model: pathlib.Path, suite_path: pathlib.Path
         "exact": total_exact,
         "exact_pct": round(100.0 * total_exact / len(rows), 1),
         "char_pct": round(100.0 * max(0.0, 1.0 - total_dist / total_chars), 1),
-        "median_ms": round(statistics.median(all_ms), 1),
+        "macro_char_pct": round(100.0 * sum(cmr_list) / len(cmr_list), 1),
+        "convert_count": len(conv_ms),
+        "convert_median_ms": round(statistics.median(conv_ms), 1) if conv_ms else None,
+        "convert_min_ms": round(min(conv_ms), 1) if conv_ms else None,
+        "convert_max_ms": round(max(conv_ms), 1) if conv_ms else None,
+        "type_count": len(type_ms),
+        "type_median_ms": round(statistics.median(type_ms), 1) if type_ms else None,
+        "type_min_ms": round(min(type_ms), 1) if type_ms else None,
+        "type_max_ms": round(max(type_ms), 1) if type_ms else None,
         "elapsed_s": round(elapsed, 2),
     }
 
@@ -186,31 +300,84 @@ def evaluate(binary: pathlib.Path, model: pathlib.Path, suite_path: pathlib.Path
 def print_report(data: dict) -> None:
     ov = data["overall"]
     print(f"Model: {data['model']} | Suite: {data['suite']} ({ov['total']} cases, {ov['elapsed_s']} s)")
-    print(f"Overall: exact {ov['exact']}/{ov['total']} ({ov['exact_pct']:.1f}%) | char match {ov['char_pct']:.1f}% | median {ov['median_ms']:.1f} ms")
+    print(
+        f"Overall: exact {ov['exact']}/{ov['total']} ({ov['exact_pct']:.1f}%) | "
+        f"char micro {ov['char_pct']:.1f}% (macro {ov['macro_char_pct']:.1f}%)"
+    )
+    lat_parts = []
+    if ov.get("convert_count"):
+        lat_parts.append(
+            f"convert ({ov['convert_count']}): median {ov['convert_median_ms']:.1f} ms "
+            f"[{ov['convert_min_ms']:.1f}-{ov['convert_max_ms']:.1f}]"
+        )
+    if ov.get("type_count"):
+        lat_parts.append(
+            f"type ({ov['type_count']}, cumulative): median {ov['type_median_ms']:.1f} ms "
+            f"[{ov['type_min_ms']:.1f}-{ov['type_max_ms']:.1f}]"
+        )
+    if lat_parts:
+        print("Latency: " + " | ".join(lat_parts))
     print()
-    print(f"{'Category':<18} {'Exact':>10} {'Exact %':>8} {'Char %':>8} {'Median ms':>10}")
-    print("-" * 58)
+    col_w = max(24, max(display_width(c["category"]) for c in data["categories"]) + 2)
+    hdr = f"{pad_left('Category', col_w)} {'Exact':>7} {'Exact %':>8} {'Char %':>8} {'Conv ms':>9} {'Type ms':>9}"
+    print(hdr)
+    print("-" * len(hdr))
     for c in data["categories"]:
         ex = f"{c['exact']}/{c['count']}"
-        print(f"{c['category']:<18} {ex:>10} {c['exact_pct']:7.1f}% {c['char_pct']:7.1f}% {c['median_ms']:9.1f}")
+        cm = f"{c['convert_median_ms']:.1f}" if c.get("convert_median_ms") is not None else "-"
+        tm = f"{c['type_median_ms']:.1f}" if c.get("type_median_ms") is not None else "-"
+        print(f"{pad_left(c['category'], col_w)} {ex:>7} {c['exact_pct']:7.1f}% {c['char_pct']:7.1f}% {cm:>9} {tm:>9}")
 
 
 def compare_reports(base_path: pathlib.Path, cand_path: pathlib.Path) -> None:
     base = json.loads(base_path.read_text(encoding="utf-8"))
     cand = json.loads(cand_path.read_text(encoding="utf-8"))
+    if base.get("suite") != cand.get("suite"):
+        print(f"warning: suite names differ ({base.get('suite')} vs {cand.get('suite')})", file=sys.stderr)
+    b_ids = [r["id"] for r in base.get("details", [])]
+    c_ids = [r["id"] for r in cand.get("details", [])]
+    if b_ids != c_ids:
+        print(f"warning: case ID sets differ ({len(b_ids)} vs {len(c_ids)})", file=sys.stderr)
+
     bo, co = base["overall"], cand["overall"]
+    b_ex_pct = 100.0 * bo["exact"] / bo["total"]
+    c_ex_pct = 100.0 * co["exact"] / co["total"]
     print(f"Self-comparison: {base['model']} -> {cand['model']}")
-    print(f"Overall exact: {bo['exact_pct']:.1f}% -> {co['exact_pct']:.1f}% ({co['exact_pct'] - bo['exact_pct']:+.1f} pp)")
+    print(f"Overall exact: {bo['exact']}/{bo['total']} ({b_ex_pct:.1f}%) -> {co['exact']}/{co['total']} ({c_ex_pct:.1f}%) ({c_ex_pct - b_ex_pct:+.1f} pp)")
     print(f"Overall char : {bo['char_pct']:.1f}% -> {co['char_pct']:.1f}% ({co['char_pct'] - bo['char_pct']:+.1f} pp)")
+    if bo.get("convert_median_ms") is not None and co.get("convert_median_ms") is not None:
+        print(f"Convert med  : {bo['convert_median_ms']:.1f} ms -> {co['convert_median_ms']:.1f} ms ({co['convert_median_ms'] - bo['convert_median_ms']:+.1f} ms)")
+    if bo.get("type_median_ms") is not None and co.get("type_median_ms") is not None:
+        print(f"Type med     : {bo['type_median_ms']:.1f} ms -> {co['type_median_ms']:.1f} ms ({co['type_median_ms'] - bo['type_median_ms']:+.1f} ms)")
     print()
+
     bmap = {c["category"]: c for c in base["categories"]}
-    print(f"{'Category':<18} {'Base Exact':>11} {'New Exact':>11} {'Delta':>8} {'Base Char':>10} {'New Char':>10} {'Delta':>8}")
-    print("-" * 82)
-    for c in cand["categories"]:
-        b = bmap.get(c["category"], {"exact_pct": 0.0, "char_pct": 0.0})
-        de = c["exact_pct"] - b["exact_pct"]
-        dc = c["char_pct"] - b["char_pct"]
-        print(f"{c['category']:<18} {b['exact_pct']:10.1f}% {c['exact_pct']:10.1f}% {de:+7.1f} {b['char_pct']:9.1f}% {c['char_pct']:9.1f}% {dc:+7.1f}")
+    cmap = {c["category"]: c for c in cand["categories"]}
+    all_cats = list(dict.fromkeys([c["category"] for c in cand["categories"]] + [c["category"] for c in base["categories"]]))
+    col_w = max(24, max(display_width(cat) for cat in all_cats) + 2)
+    hdr = f"{pad_left('Category', col_w)} {'Base Ex':>8} {'New Ex':>8} {'Delta':>7} {'Base Ch':>8} {'New Ch':>8} {'Delta':>7}"
+    print(hdr)
+    print("-" * len(hdr))
+    for cat in all_cats:
+        b = bmap.get(cat)
+        c = cmap.get(cat)
+        be = (100.0 * b["exact"] / b["count"]) if b else 0.0
+        ce = (100.0 * c["exact"] / c["count"]) if c else 0.0
+        bc = b["char_pct"] if b else 0.0
+        cc = c["char_pct"] if c else 0.0
+        print(f"{pad_left(cat, col_w)} {be:7.1f}% {ce:7.1f}% {ce - be:+6.1f} {bc:7.1f}% {cc:7.1f}% {cc - bc:+6.1f}")
+
+    # Per-case flips
+    bdet = {r["id"]: r for r in base.get("details", [])}
+    cdet = {r["id"]: r for r in cand.get("details", [])}
+    gained = [cid for cid in cdet if cid in bdet and not bdet[cid]["exact"] and cdet[cid]["exact"]]
+    regressed = [cid for cid in cdet if cid in bdet and bdet[cid]["exact"] and not cdet[cid]["exact"]]
+    print()
+    print(f"Case flips: +{len(gained)} gained, -{len(regressed)} regressed")
+    if gained:
+        print("  FAIL -> PASS:", ", ".join(gained))
+    if regressed:
+        print("  PASS -> FAIL:", ", ".join(regressed))
 
 
 def main() -> int:
@@ -218,6 +385,7 @@ def main() -> int:
     ap.add_argument("binary", nargs="?", help="Path to tsuzuri CLI binary")
     ap.add_argument("model", nargs="?", help="Path to .tsz model file")
     ap.add_argument("--suite", default=str(pathlib.Path(__file__).with_name("hard-suite.tsv")), help="Path to TSV suite")
+    ap.add_argument("--timeout", type=int, default=300, help="Per-mode CLI timeout in seconds (default: 300)")
     ap.add_argument("--json", dest="json_out", help="Write full JSON snapshot to path")
     ap.add_argument("--compare", nargs=2, metavar=("BASE_JSON", "NEW_JSON"), help="Compare two saved JSON snapshots")
     args = ap.parse_args()
@@ -229,7 +397,7 @@ def main() -> int:
     if not args.binary or not args.model:
         ap.error("provide <binary> <model>, or use --compare <base.json> <new.json>")
 
-    data = evaluate(pathlib.Path(args.binary), pathlib.Path(args.model), pathlib.Path(args.suite))
+    data = evaluate(pathlib.Path(args.binary), pathlib.Path(args.model), pathlib.Path(args.suite), timeout=args.timeout)
     print_report(data)
     if args.json_out:
         pathlib.Path(args.json_out).write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
