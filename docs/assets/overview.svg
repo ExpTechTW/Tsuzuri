@@ -13,16 +13,16 @@
       --muted: #5A6275;
       --border: #E2E6F0;
       --dot: rgba(23, 26, 36, 0.11);
-      --purple: #6D4AFF;
-      --purple-bg: rgba(109, 74, 255, 0.10);
-      --purple-ring: rgba(109, 74, 255, 0.45);
-      --green: #16A36E;
-      --green-bg: rgba(22, 163, 110, 0.11);
-      --green-ring: rgba(22, 163, 110, 0.45);
-      --blue: #3468E0;
-      --blue-bg: rgba(52, 104, 224, 0.11);
-      --orange: #D97724;
-      --orange-bg: rgba(217, 119, 36, 0.12);
+      --purple: #5B38E8;
+      --purple-bg: rgba(91, 56, 232, 0.09);
+      --purple-ring: rgba(91, 56, 232, 0.45);
+      --green: #0F7B52;
+      --green-bg: rgba(15, 123, 82, 0.09);
+      --green-ring: rgba(15, 123, 82, 0.45);
+      --blue: #2454C8;
+      --blue-bg: rgba(36, 84, 200, 0.09);
+      --orange: #B45309;
+      --orange-bg: rgba(180, 83, 9, 0.09);
       --chip-bg: #F3F5FA;
     }
     @media (prefers-color-scheme: dark) {
@@ -75,48 +75,49 @@
   <text x="316" y="29" class="label">STEP 2 · 單一端對端模型</text>
   <text x="664" y="29" class="label">STEP 3 · 直接編織成句</text>
 
-  <!-- Left Input Cards: ZH / EN / JA (x=24..264, w=240) -->
+  <!-- Left Input Cards: ZH / EN / JA (x=24..276, w=252) -->
   <!-- ZH -->
   <g>
-    <rect x="24" y="44" width="240" height="66" rx="9" class="card" />
-    <path d="M24.5 53 A8.5 8.5 0 0 1 33 44.5 H255 A8.5 8.5 0 0 1 263.5 53" fill="none" stroke="var(--green)" stroke-width="3" />
-    <rect x="38" y="60" width="28" height="28" rx="7" fill="var(--green-bg)" />
-    <g transform="translate(44 66) scale(0.67)" class="ico" stroke="var(--green)">
+    <rect x="24" y="44" width="252" height="66" rx="9" class="card" />
+    <path d="M24.5 53 A8.5 8.5 0 0 1 33 44.5 H267 A8.5 8.5 0 0 1 275.5 53" fill="none" stroke="var(--green)" stroke-width="3" />
+    <rect x="36" y="60" width="28" height="28" rx="7" fill="var(--green-bg)" />
+    <g transform="translate(42 66) scale(0.67)" class="ico" stroke="var(--green)">
       <rect x="2" y="4" width="20" height="16" rx="2" />
       <path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10" />
     </g>
-    <text x="78" y="72" class="title">中文（大千注音）</text>
-    <text x="78" y="93" class="mono code" fill="var(--green)">ji3m/4  vu,3t/6g4  Shift+,</text>
+    <text x="72" y="72" class="title">中文（大千注音）</text>
+    <text x="72" y="93" class="mono code" style="font-size:11.5px" fill="var(--green)">ji3m/4<tspan dx="6">vu,3t/6g4</tspan><tspan dx="6">Shift+,</tspan></text>
   </g>
 
   <!-- EN -->
   <g>
-    <rect x="24" y="122" width="240" height="66" rx="9" class="card" />
-    <path d="M24.5 131 A8.5 8.5 0 0 1 33 122.5 H255 A8.5 8.5 0 0 1 263.5 131" fill="none" stroke="var(--blue)" stroke-width="3" />
-    <rect x="38" y="138" width="28" height="28" rx="7" fill="var(--blue-bg)" />
-    <g transform="translate(44 144) scale(0.67)" class="ico" stroke="var(--blue)">
+    <rect x="24" y="122" width="252" height="66" rx="9" class="card" />
+    <path d="M24.5 131 A8.5 8.5 0 0 1 33 122.5 H267 A8.5 8.5 0 0 1 275.5 131" fill="none" stroke="var(--blue)" stroke-width="3" />
+    <rect x="36" y="138" width="28" height="28" rx="7" fill="var(--blue-bg)" />
+    <g transform="translate(42 144) scale(0.67)" class="ico" stroke="var(--blue)">
       <path d="M4 20 12 4l8 16M7 14h10" />
     </g>
-    <text x="78" y="150" class="title">英文（直接敲字母）</text>
-    <text x="78" y="171" class="mono code" fill="var(--blue)">Shift+M ac</text>
+    <text x="72" y="150" class="title">英文（直接敲字母）</text>
+    <text x="72" y="171" class="mono code" style="font-size:11.5px" fill="var(--blue)">Shift+M ac</text>
   </g>
 
   <!-- JA -->
   <g>
-    <rect x="24" y="200" width="240" height="66" rx="9" class="card" />
-    <path d="M24.5 209 A8.5 8.5 0 0 1 33 200.5 H255 A8.5 8.5 0 0 1 263.5 209" fill="none" stroke="var(--orange)" stroke-width="3" />
-    <rect x="38" y="216" width="28" height="28" rx="7" fill="var(--orange-bg)" />
-    <g transform="translate(44 222) scale(0.67)" class="ico" stroke="var(--orange)">
+    <rect x="24" y="200" width="252" height="66" rx="9" class="card" />
+    <path d="M24.5 209 A8.5 8.5 0 0 1 33 200.5 H267 A8.5 8.5 0 0 1 275.5 209" fill="none" stroke="var(--orange)" stroke-width="3" />
+    <rect x="36" y="216" width="28" height="28" rx="7" fill="var(--orange-bg)" />
+    <g transform="translate(42 222) scale(0.67)" class="ico" stroke="var(--orange)">
       <path d="M5 8l6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6" />
     </g>
-    <text x="78" y="228" class="title">日文（羅馬字）</text>
-    <text x="78" y="249" class="mono code" fill="var(--orange)">arigatou</text>
+    <text x="72" y="228" class="title">日文（羅馬字）</text>
+    <text x="72" y="249" class="mono code" style="font-size:11.5px" fill="var(--orange)">arigatou</text>
   </g>
 
-  <!-- Connectors Left -> Center -->
-  <path d="M264 77 H284 Q291 77 291 84 V148 Q291 155 298 155 H309" class="edge" stroke="var(--green)" />
-  <path d="M264 155 H309" class="edge" stroke="var(--blue)" />
-  <path d="M264 233 H284 Q291 233 291 226 V162 Q291 155 298 155 H309" class="edge" stroke="var(--orange)" />
+  <!-- Connectors Left -> Center (converge cleanly into purple stem) -->
+  <path d="M276 77 H290 Q296 77 296 83 V149 Q296 155 302 155" class="edge" stroke="var(--green)" />
+  <path d="M276 155 H296" class="edge" stroke="var(--blue)" />
+  <path d="M276 233 H290 Q296 233 296 227 V161 Q296 155 302 155" class="edge" stroke="var(--orange)" />
+  <path d="M296 155 H309" class="edge" stroke="var(--purple)" />
   <polygon points="315,155 306,150.5 306,159.5" fill="var(--purple)" />
 
   <!-- Center Model Card (x=316..606, w=290) -->
@@ -168,7 +169,7 @@
     <text x="800" y="138" text-anchor="middle" class="out-text">我用 Mac 寫程式，ありがとう</text>
 
     <!-- Hints -->
-    <text x="682" y="180" class="sub">• 自動判斷中／英／日語種邊界</text>
+    <text x="682" y="180" class="sub">• 自動判斷中／英／日語言邊界</text>
     <text x="682" y="202" class="sub">• 按 ↓ 展開 Beam 候選與「原字」</text>
     <text x="682" y="224" class="sub">• 完全離線，不記錄打字內容</text>
   </g>

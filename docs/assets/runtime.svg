@@ -13,23 +13,18 @@
       --muted: #5A6275;
       --border: #E2E6F0;
       --dot: rgba(23, 26, 36, 0.11);
-      --purple: #6D4AFF;
-      --purple-bg: rgba(109, 74, 255, 0.10);
-      --purple-ring: rgba(109, 74, 255, 0.45);
-      --green: #16A36E;
-      --green-bg: rgba(22, 163, 110, 0.11);
-      --green-ring: rgba(22, 163, 110, 0.45);
-      --blue: #3468E0;
-      --blue-bg: rgba(52, 104, 224, 0.10);
-      --blue-ring: rgba(52, 104, 224, 0.45);
-      --orange: #D97724;
-      --orange-bg: rgba(217, 119, 36, 0.11);
-      --orange-ring: rgba(217, 119, 36, 0.48);
-      --rose: #D63B4C;
-      --rose-bg: rgba(214, 59, 76, 0.10);
-      --rose-ring: rgba(214, 59, 76, 0.45);
-      --grp-p: rgba(109, 74, 255, 0.04);
-      --grp-b: rgba(52, 104, 224, 0.04);
+      --purple: #5B38E8;
+      --purple-ring: rgba(91, 56, 232, 0.45);
+      --green: #0F7B52;
+      --green-ring: rgba(15, 123, 82, 0.45);
+      --blue: #2454C8;
+      --blue-ring: rgba(36, 84, 200, 0.45);
+      --orange: #B45309;
+      --orange-ring: rgba(180, 83, 9, 0.45);
+      --rose: #BE2A3B;
+      --rose-ring: rgba(190, 42, 59, 0.45);
+      --grp-p: rgba(91, 56, 232, 0.04);
+      --grp-b: rgba(36, 84, 200, 0.04);
     }
     @media (prefers-color-scheme: dark) {
       :root {
@@ -40,19 +35,14 @@
         --border: #2E3448;
         --dot: rgba(242, 244, 250, 0.12);
         --purple: #967BFF;
-        --purple-bg: rgba(150, 123, 255, 0.16);
         --purple-ring: rgba(150, 123, 255, 0.55);
         --green: #34D399;
-        --green-bg: rgba(52, 211, 153, 0.16);
         --green-ring: rgba(52, 211, 153, 0.52);
         --blue: #6095FF;
-        --blue-bg: rgba(96, 149, 255, 0.16);
         --blue-ring: rgba(96, 149, 255, 0.55);
         --orange: #F59E42;
-        --orange-bg: rgba(245, 158, 66, 0.16);
         --orange-ring: rgba(245, 158, 66, 0.55);
         --rose: #F46B7A;
-        --rose-bg: rgba(244, 107, 122, 0.16);
         --rose-ring: rgba(244, 107, 122, 0.52);
         --grp-p: rgba(150, 123, 255, 0.06);
         --grp-b: rgba(96, 149, 255, 0.06);
@@ -81,84 +71,83 @@
   <rect x="0.5" y="0.5" width="959" height="447" rx="12" class="canvas" />
   <rect x="1" y="1" width="958" height="446" rx="11.5" fill="url(#dots)" />
 
-  <!-- LEFT GROUP: Platform Front Ends (x=20..220, w=200) -->
-  <rect x="20" y="22" width="200" height="404" rx="10" fill="var(--grp-b)" stroke="var(--blue-ring)" stroke-width="1.2" />
-  <text x="34" y="44" class="label" fill="var(--blue)">各平台前端（UI 與事件）</text>
+  <!-- LEFT GROUP: Platform Front Ends (x=18..206, w=188) -->
+  <rect x="18" y="22" width="188" height="404" rx="10" fill="var(--grp-b)" stroke="var(--blue-ring)" stroke-width="1.2" />
+  <text x="30" y="44" class="label" fill="var(--blue)">各平台前端（UI 與事件）</text>
 
-  <rect x="34" y="58" width="172" height="96" rx="8" class="card" />
-  <text x="46" y="79" class="title">macOS</text>
-  <text x="46" y="98" class="mono sub">InputMethodKit</text>
-  <text x="46" y="117" class="sub">SwiftUI 獨立設定 App</text>
-  <text x="46" y="136" class="sub">支援無候選窗 inline</text>
+  <rect x="30" y="58" width="164" height="96" rx="8" class="card" />
+  <text x="42" y="79" class="title">macOS</text>
+  <text x="42" y="98" class="mono sub">InputMethodKit</text>
+  <text x="42" y="117" class="sub">SwiftUI 獨立設定 App</text>
+  <text x="42" y="136" class="sub">支援無候選窗 inline</text>
 
-  <rect x="34" y="168" width="172" height="96" rx="8" class="card" />
-  <text x="46" y="189" class="title">Linux</text>
-  <text x="46" y="208" class="mono sub">fcitx5 addon (C++20)</text>
-  <text x="46" y="227" class="sub">共用按鍵與組字狀態</text>
-  <text x="46" y="246" class="sub">完整離線單元測試</text>
+  <rect x="30" y="168" width="164" height="96" rx="8" class="card" />
+  <text x="42" y="189" class="title">Linux</text>
+  <text x="42" y="208" class="mono sub">fcitx5 addon (C++20)</text>
+  <text x="42" y="227" class="sub">共用按鍵與組字狀態</text>
+  <text x="42" y="246" class="sub">完整離線單元測試</text>
 
-  <rect x="34" y="278" width="172" height="96" rx="8" class="card" />
-  <text x="46" y="299" class="title">Windows</text>
-  <text x="46" y="318" class="mono sub">TSF text service</text>
-  <text x="46" y="337" class="sub">x64 / x86 / ARM64</text>
-  <text x="46" y="356" class="sub">Direct2D 候選視窗</text>
+  <rect x="30" y="278" width="164" height="96" rx="8" class="card" />
+  <text x="42" y="299" class="title">Windows</text>
+  <text x="42" y="318" class="mono sub">TSF text service</text>
+  <text x="42" y="337" class="sub">x64 / x86 / ARM64</text>
+  <text x="42" y="356" class="sub">Direct2D 候選視窗</text>
 
-  <text x="120" y="405" text-anchor="middle" class="sub">未組字時導覽鍵交給 App</text>
+  <text x="112" y="405" text-anchor="middle" class="sub">未組字時導覽鍵交給 App</text>
 
-  <!-- C ABI Bridge Pill (x=220..298) -->
-  <path d="M220 224 H292" class="edge" stroke="var(--purple)" />
-  <polygon points="298,224 289,219.5 289,228.5" fill="var(--purple)" />
-  <rect x="228" y="176" width="58" height="96" rx="8" class="chip" stroke="var(--purple-ring)" />
-  <text x="257" y="206" text-anchor="middle" class="mono" style="font-size:11.5px;font-weight:700;fill:var(--purple)">C ABI</text>
-  <text x="257" y="225" text-anchor="middle" class="mono" style="font-size:10px;fill:var(--muted)">tsuzuri</text>
-  <text x="257" y="240" text-anchor="middle" class="mono" style="font-size:10px;fill:var(--muted)">-ffi</text>
-  <text x="257" y="258" text-anchor="middle" style="font-size:10px;font-weight:700;fill:var(--green)">0 alloc</text>
+  <!-- C ABI Bridge Pill (x=214..298, w=84: readable >=11px single-line tsuzuri-ffi!) -->
+  <path d="M206 224 H305" class="edge" stroke="var(--purple)" />
+  <polygon points="311,224 302,219.5 302,228.5" fill="var(--purple)" />
+  <rect x="214" y="180" width="84" height="88" rx="8" class="chip" stroke="var(--purple-ring)" />
+  <text x="256" y="206" text-anchor="middle" class="mono" style="font-size:12px;font-weight:700;fill:var(--purple)">C ABI</text>
+  <text x="256" y="228" text-anchor="middle" class="mono" style="font-size:11px;font-weight:600;fill:var(--muted)">tsuzuri-ffi</text>
+  <text x="256" y="250" text-anchor="middle" style="font-size:11px;font-weight:700;fill:var(--green)">0 alloc</text>
 
-  <!-- CENTER GROUP: Rust Core Engine (x=300..692, w=392) -->
-  <rect x="300" y="22" width="392" height="404" rx="10" fill="var(--grp-p)" stroke="var(--purple-ring)" stroke-width="1.2" />
-  <text x="316" y="44" class="label" fill="var(--purple)">Rust 核心引擎（執行期零外部相依）</text>
+  <!-- CENTER GROUP: Rust Core Engine (x=312..694, w=382) -->
+  <rect x="312" y="22" width="382" height="404" rx="10" fill="var(--grp-p)" stroke="var(--purple-ring)" stroke-width="1.2" />
+  <text x="326" y="44" class="label" fill="var(--purple)">Rust 核心引擎（執行期零外部相依）</text>
 
-  <!-- Stage 1 (x=316..676, w=360) -->
-  <rect x="316" y="58" width="360" height="72" rx="8" class="card" />
-  <text x="330" y="80" class="title">1. 標點分句與子句快取（memo）</text>
-  <text x="330" y="99" class="sub">遇到全形標點自動切句，前句輸出接棒當左文</text>
-  <text x="330" y="117" class="sub">已閉合子句命中快取不重算，每鍵只算最後一句</text>
+  <!-- Stage 1 (x=326..680, w=354) -->
+  <rect x="326" y="58" width="354" height="72" rx="8" class="card" />
+  <text x="340" y="80" class="title">1. 標點分句與子句快取（memo）</text>
+  <text x="340" y="99" class="sub">全形標點或英文 ! ? : 自動切句，前句接棒當左文</text>
+  <text x="340" y="117" class="sub">已閉合子句命中快取不重算，每鍵只算最後一句</text>
 
-  <path d="M496 130 V144" class="edge" stroke="var(--purple)" />
-  <polygon points="496,150 491.5,141 500.5,141" fill="var(--purple)" />
+  <path d="M503 130 V144" class="edge" stroke="var(--purple)" />
+  <polygon points="503,150 498.5,141 507.5,141" fill="var(--purple)" />
 
   <!-- Stage 2 -->
-  <rect x="316" y="152" width="360" height="72" rx="8" class="card" />
-  <text x="330" y="174" class="title">2. 讀音前處理與左文整理</text>
-  <text x="330" y="193" class="sub">補齊常見口語讀音與打反音節，保留音節下限</text>
-  <text x="330" y="211" class="sub">去掉左文尾端空白；外文干擾時自動無前文重試</text>
+  <rect x="326" y="152" width="354" height="72" rx="8" class="card" />
+  <text x="340" y="174" class="title">2. 讀音前處理與左文整理</text>
+  <text x="340" y="193" class="sub">補齊常見口語讀音與打反音節，保留音節下限</text>
+  <text x="340" y="211" class="sub">去掉左文尾端空白；外文干擾時自動無前文重試</text>
 
-  <path d="M496 224 V238" class="edge" stroke="var(--purple)" />
-  <polygon points="496,244 491.5,235 500.5,235" fill="var(--purple)" />
+  <path d="M503 224 V238" class="edge" stroke="var(--purple)" />
+  <polygon points="503,244 498.5,235 507.5,235" fill="var(--purple)" />
 
   <!-- Stage 3 -->
-  <rect x="316" y="246" width="360" height="72" rx="8" class="card-purple" />
-  <text x="330" y="268" class="title">3. tsuzuri-model ＋ tsuzuri-kernels</text>
-  <text x="330" y="287" class="sub">int8 權重 mmap 掛載，KV Cache 前綴增量推論</text>
-  <text x="330" y="305" class="sub">預先配置固定緩衝區，打字熱迴圈全程零動態配置</text>
+  <rect x="326" y="246" width="354" height="72" rx="8" class="card-purple" />
+  <text x="340" y="268" class="title">3. tsuzuri-model ＋ tsuzuri-kernels</text>
+  <text x="340" y="287" class="sub">int8 權重 mmap 掛載，KV Cache 前綴增量推論</text>
+  <text x="340" y="305" class="sub">預先配置固定緩衝區，打字熱迴圈全程零動態配置</text>
 
-  <path d="M496 318 V332" class="edge" stroke="var(--purple)" />
-  <polygon points="496,338 491.5,329 500.5,329" fill="var(--purple)" />
+  <path d="M503 318 V332" class="edge" stroke="var(--purple)" />
+  <polygon points="503,338 498.5,329 507.5,329" fill="var(--purple)" />
 
   <!-- Stage 4 -->
-  <rect x="316" y="340" width="360" height="72" rx="8" class="card" />
-  <text x="330" y="362" class="title">4. Beam 候選、過濾與逐字退格</text>
-  <text x="330" y="381" class="sub">按 ↓ 展開整句／單字候選，清掉贅字並留「原字」</text>
-  <text x="330" y="399" class="mono sub">unit_start()：一次退掉一個注音或假名</text>
+  <rect x="326" y="340" width="354" height="72" rx="8" class="card" />
+  <text x="340" y="362" class="title">4. Beam 候選、過濾與逐字退格</text>
+  <text x="340" y="381" class="sub">按 ↓ 展開整句／單字候選，清掉贅字並留「原字」</text>
+  <text x="340" y="399" class="mono sub">unit_start()：一次退掉一個注音或假名</text>
 
-  <!-- Connectors Center -> Right (clean gutter x=676..732) -->
-  <path d="M676 94 H724" class="edge" stroke="var(--green)" />
+  <!-- Connectors Center -> Right (clean gutter x=680..732, orange routed cleanly to center y=235!) -->
+  <path d="M680 94 H724" class="edge" stroke="var(--green)" />
   <polygon points="730,94 721,89.5 721,98.5" fill="var(--green)" />
 
-  <path d="M676 282 H724" class="edge" stroke="var(--orange)" />
-  <polygon points="730,282 721,277.5 721,286.5" fill="var(--orange)" />
+  <path d="M680 282 H704 Q710 282 710 276 V241 Q710 235 716 235 H724" class="edge" stroke="var(--orange)" />
+  <polygon points="730,235 721,230.5 721,239.5" fill="var(--orange)" />
 
-  <path d="M676 376 H724" class="edge" stroke="var(--rose)" />
+  <path d="M680 376 H724" class="edge" stroke="var(--rose)" />
   <polygon points="730,376 721,371.5 721,380.5" fill="var(--rose)" />
 
   <!-- RIGHT COLUMN: Outcomes / Hints (x=732..940, w=208) -->

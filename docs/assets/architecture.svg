@@ -13,18 +13,18 @@
       --muted: #5A6275;
       --border: #E2E6F0;
       --dot: rgba(23, 26, 36, 0.11);
-      --purple: #6D4AFF;
-      --purple-bg: rgba(109, 74, 255, 0.10);
-      --purple-ring: rgba(109, 74, 255, 0.45);
-      --green: #16A36E;
-      --green-bg: rgba(22, 163, 110, 0.11);
-      --green-ring: rgba(22, 163, 110, 0.45);
-      --blue: #3468E0;
-      --blue-bg: rgba(52, 104, 224, 0.10);
-      --blue-ring: rgba(52, 104, 224, 0.45);
-      --orange: #D97724;
-      --orange-bg: rgba(217, 119, 36, 0.11);
-      --orange-ring: rgba(217, 119, 36, 0.48);
+      --purple: #5B38E8;
+      --purple-bg: rgba(91, 56, 232, 0.09);
+      --purple-ring: rgba(91, 56, 232, 0.45);
+      --green: #0F7B52;
+      --green-bg: rgba(15, 123, 82, 0.09);
+      --green-ring: rgba(15, 123, 82, 0.45);
+      --blue: #2454C8;
+      --blue-bg: rgba(36, 84, 200, 0.09);
+      --blue-ring: rgba(36, 84, 200, 0.45);
+      --orange: #B45309;
+      --orange-bg: rgba(180, 83, 9, 0.09);
+      --orange-ring: rgba(180, 83, 9, 0.45);
       --grp-b: rgba(52, 104, 224, 0.045);
       --grp-p: rgba(109, 74, 255, 0.04);
     }
@@ -128,7 +128,7 @@
   <!-- Residual Addition Node (label placed cleanly to the LEFT so right arrow never crosses it!) -->
   <circle cx="234" cy="352" r="14" fill="var(--purple-bg)" stroke="var(--purple)" stroke-width="2" />
   <text x="234" y="357.5" text-anchor="middle" style="font-size:18px;font-weight:700;fill:var(--purple)">+</text>
-  <text x="210" y="356" text-anchor="end" class="sub" style="font-weight:700;fill:var(--purple)">殘差流注入（第 2 層前）</text>
+  <text x="210" y="356" text-anchor="end" class="sub" style="font-weight:700;fill:var(--purple)">殘差流注入（Layer 1 前）</text>
 
   <path d="M234 366 V384" class="edge" stroke="var(--purple)" />
   <polygon points="234,390 229.5,381 238.5,381" fill="var(--purple)" />
@@ -183,13 +183,13 @@
   <g transform="translate(520 394) scale(0.67)" class="ico" stroke="var(--orange)">
     <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
   </g>
-  <text x="554" y="394" class="title">3. 語境門控 ＋ 因果深度卷積</text>
+  <text x="554" y="394" class="title">3. 語境閘控 ＋ 因果深度卷積</text>
   <text x="554" y="413" class="mono sub">kernel = 4 · 依 Layer 0 隱藏狀態調節記憶權重</text>
 
   <!-- Note inside Engram box (2 crisp lines, generous padding) -->
   <rect x="500" y="450" width="420" height="72" rx="8" fill="var(--card)" stroke="var(--border)" />
   <text x="516" y="472" class="sub" style="font-weight:700;fill:var(--fg)">為什麼加這張表？</text>
-  <text x="516" y="491" class="sub">小主幹算力專心處理語意與語種切換，把大量詞彙與讀音</text>
+  <text x="516" y="491" class="sub">小主幹算力專心處理語意與語言切換，把大量詞彙與讀音</text>
   <text x="516" y="508" class="sub">記憶分擔到 O(1) 隨機查表，兼顧體積與速度。</text>
 
   <!-- Arrow from Engram Step 3 back to Residual + (routed cleanly through gutter x=464, zero text crossed!) -->

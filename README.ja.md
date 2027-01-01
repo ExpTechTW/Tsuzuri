@@ -38,7 +38,7 @@
 
 ## ひと目でわかる全体像
 
-世の中の成熟した入力メソッドの多くは、辞書・統計言語モデル・多段リランキングといった安定した仕組みを土台にしており、言語ごとにモードを分けて信頼性の高い変換を行います。**綴（Tsuzuri）**はあえて別のやり方を取り、生のキー列をそのまま**小型 int8 単一モデル**（8 層 Transformer ＋ Engram 条件付き記憶テーブル、実行時依存ゼロの純 Rust コアで完全ローカル推論）に渡して 3 言語混在テキストを直接生成します。
+世の中の成熟した入力メソッドの多くは、辞書・統計言語モデル・多段リランキングといった安定した仕組みを土台にしており、言語ごとにモードを分けて信頼性の高い変換を行います。**綴（Tsuzuri）**はあえて別のやり方を取り、生のキー列をそのまま**小型 int8 単一モデル**（8 層 Dense Transformer ＋ Engram 条件付き記憶テーブル、実行時依存ゼロの純 Rust コアで完全ローカル推論）に渡して 3 言語混在テキストを直接生成します。
 
 ![綴（Tsuzuri）エンドツーエンド全体像](docs/assets/overview.svg)
 
@@ -51,7 +51,7 @@
 | 繁体字中国語（大千注音） | `rup wu0 wu0 fu4cp3cl3` | `今天天氣很好` |
 | 中国語＋英語（切替なし） | `ji3m/4 python vu,3t/6g4` | `我用 python 寫程式` |
 | 日本語（切替なし） | `toukyouniikitai` | `東京に行きたい` |
-| 3 言語を 1 文に混在 | `ji3m/4` `Space` `Shift+m` `ac` `Space` `vu,3t/6g4` `Shift+,` `arigatou` | `我用 Mac 寫程式，ありがとう` |
+| 3 言語を 1 文に混在 | `ji3m/4` `Space` `Shift+M` `ac` `Space` `vu,3t/6g4` `Shift+,` `arigatou` | `我用 Mac 寫程式，ありがとう` |
 
 ## もっと詳しく見る
 
@@ -70,9 +70,12 @@ Engram 記憶テーブルの仕組み、KV キャッシュ再利用で CPU で�
 | :--- | :--- | :--- |
 | **macOS**（13 以降、Universal） | InputMethodKit＋SwiftUI 設定アプリ | `platform/macos/build.sh && platform/macos/install.sh` |
 | **Linux**（fcitx5 5.0 以降） | fcitx5 アドオン | `cmake -S platform/linux -B build/linux && cmake --build build/linux -j && sudo cmake --install build/linux` |
-| **Windows**（10 / 11、64-bit） | TSF テキストサービス（`x64`/`ARM64`、32-bit アプリ向け `x86` DLL 同梱） | `cargo build --release -p tsuzuri-ffi && cmake -S platform/windows -B build/windows -A x64 && cmake --build build/windows --config Release` |
+| **Windows**（10 / 11、64-bit） | TSF テキストサービス（`x64`／Win11 `ARM64`；32-bit アプリ向け `x86` DLL 対応） | `cargo build --release -p tsuzuri-ffi && cmake -S platform/windows -B build/windows -A x64 && cmake --build build/windows --config Release` |
 
-> **ビルド・導入の補足**：macOS はデフォルトで Universal ビルドを行うため、事前に `rustup target add aarch64-apple-darwin x86_64-apple-darwin` を実行するか、ネイティブ単体ビルド（`ARCHS=$(uname -m) platform/macos/build.sh`）を使用してください。未署名の macOS パッケージが Gatekeeper に止められた場合は右クリックから「開く」（macOS 15 以降は「システム設定 › プライバシーとセキュリティ」で許可）を実行し、「システム設定 › キーボード › 入力ソース」から **Tsuzuri** を追加してください。Linux は `fcitx5` 開発パッケージと `gettext`（`msgfmt`）が必要です。Windows で `Tsuzuri.dll` を手動ビルドした場合は `regsvr32` で登録し、`models/tsuzuri-v1.tsz` を `model.tsz` として配置してください。
+> **ビルド・導入の補足**：
+> - **macOS**：Xcode Command Line Tools が必要です。デフォルトで Universal ビルドを行うため、事前に `rustup target add aarch64-apple-darwin x86_64-apple-darwin` を実行するか、`ARCHS=$(uname -m) platform/macos/build.sh` でネイティブ単体ビルドを行ってください（上書き再インストール時は `platform/macos/install.sh --replace`）。別マシンから持ち込んだ未署名 `.pkg` が Gatekeeper に止められた場合は右クリック「開く」（macOS 15 以降は「システム設定 › プライバシーとセキュリティ」で許可）を実行し、「システム設定 › キーボード › 入力ソース › 中国語（繁体字）」から **Tsuzuri** を追加してください。
+> - **Linux**：`cmake`（3.16+）、C++20 コンパイラ、`extra-cmake-modules`、`fcitx5` 開発パッケージ、`gettext`（`msgfmt`）が必要です。導入後は `fcitx5` を再起動し、fcitx5 設定ツールから **Tsuzuri** を追加してください。
+> - **Windows**：`cmake`（3.20+）と Visual Studio（MSVC C++ ツールセット）が必要です。上記コマンドは `x64` 単体ビルドです（ARM64 Windows では `-A ARM64` または `--target x86_64-pc-windows-msvc` を指定し、32-bit アプリ向けには別途 `i686-pc-windows-msvc` と `-A Win32` でビルドして `SysWOW64\regsvr32` で登録）。`build\windows\Release\Tsuzuri.dll` をビルド後、**管理者権限**で `regsvr32`（または `platform\windows\installer\register.bat`）を実行し、`models\tsuzuri-v1.tsz` を `model.tsz` として `Tsuzuri.dll` と同階層／親ディレクトリまたは `%ProgramFiles%\Tsuzuri\` に配置してください（UWP アプリからは `Program Files` 等の読み取り可能なパスが必要）。その後「設定 › 時刻と言語 › 言語と地域 › 中国語（繁体字、台湾）› 言語のオプション › キーボード」から有効化します。
 >
 > **基本操作**：`Enter` で確定、`↓` で候補表示（文全体の候補末尾は常に「原文」）、`Backspace` で 1 文字（1 音節／1 かな）削除、`Shift`＋記号で全角記号（英文の直後は自動で半角；ターミナル自動半角は **macOS／Windows** 対応、Linux fcitx5 は英文直後のみ半角）、`Caps Lock` はデフォルトで英字直接入力（macOS は設定で切替可）。`←`/`→` による途中移動・編集および途中候補は現在 **macOS 限定**（Windows／Linux では入力中の `←`/`→`/`↑` で確定）です。未入力時は `Tab`・`Enter`・`Esc`・矢印キーをそのままアプリへ渡します。
 

@@ -51,7 +51,7 @@ Stay in one mode the entire time and type naturally on a US layout (Dachen Zhuyi
 | Traditional Chinese (Dachen Zhuyin) | `rup wu0 wu0 fu4cp3cl3` | `今天天氣很好` |
 | Mixed Chinese & English (no switch) | `ji3m/4 python vu,3t/6g4` | `我用 python 寫程式` |
 | Japanese (no switch) | `toukyouniikitai` | `東京に行きたい` |
-| All three in one sentence | `ji3m/4` `Space` `Shift+m` `ac` `Space` `vu,3t/6g4` `Shift+,` `arigatou` | `我用 Mac 寫程式，ありがとう` |
+| All three in one sentence | `ji3m/4` `Space` `Shift+M` `ac` `Space` `vu,3t/6g4` `Shift+,` `arigatou` | `我用 Mac 寫程式，ありがとう` |
 
 ## Dive deeper
 
@@ -59,7 +59,7 @@ Curious how the Engram lookup table works, how KV Cache prefix reuse keeps CPU t
 
 | Doc | What is inside |
 | :--- | :--- |
-| **[How It Works & Architecture](docs/how-it-works.md)** *(zh-TW + SVG diagrams)* | Token layout, 8-layer Transformer + Engram conditional-memory diagrams, KV Cache reuse, and the cross-platform zero-dependency Rust engine |
+| **[How It Works & Architecture](docs/how-it-works.md)** *(zh-TW + SVG diagrams)* | Token layout, 8-layer Transformer + Engram conditional-memory diagrams, KV Cache reuse, and the cross-platform zero-runtime-dependency Rust engine |
 | **[Self-Comparison Benchmark (120 hard cases)](docs/benchmark.md)** *(zh-TW + SVG chart)* | 8 brutal self-comparison categories (spaceless mixed input, trilingual switching, polyphonic words, Japanese tongue twisters, code & symbols), `v1 preview` chart, candid failure log, and local runner |
 
 ## Download & build
@@ -70,9 +70,12 @@ Prebuilt packages are not published on [GitHub Releases](https://github.com/ExpT
 | :--- | :--- | :--- |
 | **macOS** (13+, Universal) | InputMethodKit + SwiftUI settings app | `platform/macos/build.sh && platform/macos/install.sh` |
 | **Linux** (fcitx5 5.0+) | fcitx5 addon | `cmake -S platform/linux -B build/linux && cmake --build build/linux -j && sudo cmake --install build/linux` |
-| **Windows** (10 / 11, 64-bit) | TSF text service (`x64`/`ARM64`, plus `x86` DLL for 32-bit apps) | `cargo build --release -p tsuzuri-ffi && cmake -S platform/windows -B build/windows -A x64 && cmake --build build/windows --config Release` |
+| **Windows** (10 / 11, 64-bit) | TSF text service (`x64` / Win11 `ARM64`; plus `x86` DLL for 32-bit apps) | `cargo build --release -p tsuzuri-ffi && cmake -S platform/windows -B build/windows -A x64 && cmake --build build/windows --config Release` |
 
-> **Build & install notes**: macOS builds a Universal binary by default (run `rustup target add aarch64-apple-darwin x86_64-apple-darwin` first, or use `ARCHS=$(uname -m) platform/macos/build.sh` for native-only). Unsigned macOS builds may be blocked by Gatekeeper — right-click **Open** (or allow under **System Settings › Privacy & Security** on macOS 15+), then add **Tsuzuri** under **System Settings › Keyboard › Input Sources**. Linux requires `fcitx5` dev headers and `gettext` (`msgfmt`). On Windows, after building `Tsuzuri.dll`, register it with `regsvr32` and copy `models/tsuzuri-v1.tsz` as `model.tsz`.
+> **Build & install notes**:
+> - **macOS**: Requires Xcode Command Line Tools. Builds a Universal binary by default (run `rustup target add aarch64-apple-darwin x86_64-apple-darwin` first, or use `ARCHS=$(uname -m) platform/macos/build.sh` for native-only; pass `--replace` to `platform/macos/install.sh` when reinstalling). Unsigned `.pkg` files transferred from another Mac may be blocked by Gatekeeper — right-click **Open** (or allow under **System Settings › Privacy & Security** on macOS 15+), then add **Tsuzuri** under **System Settings › Keyboard › Input Sources › Chinese, Traditional**.
+> - **Linux**: Requires `cmake` (3.16+), a C++20 compiler, `extra-cmake-modules`, `fcitx5` dev headers, and `gettext` (`msgfmt`). Restart `fcitx5` after installing and add **Tsuzuri** in the fcitx5 configuration tool.
+> - **Windows**: Requires `cmake` (3.20+) and Visual Studio (MSVC C++ toolset). The command above builds `x64` only (on ARM64 Windows use `-A ARM64` or pass `--target x86_64-pc-windows-msvc`; 32-bit apps additionally require `i686-pc-windows-msvc`, `-A Win32`, and `SysWOW64\regsvr32`). After building `build\windows\Release\Tsuzuri.dll`, register it with **elevated** `regsvr32` (or run `platform\windows\installer\register.bat`), copy `models\tsuzuri-v1.tsz` as `model.tsz` next to `Tsuzuri.dll`, its parent directory, or `%ProgramFiles%\Tsuzuri\` (UWP/AppContainer apps require a readable system path such as `Program Files`), and enable the keyboard under **Settings › Time & language › Language & region › Chinese (Traditional, Taiwan) › Language options › Keyboards**.
 >
 > **Basic keys**: `Enter` commits, `↓` opens candidates (the last slot of whole-sentence candidates is always "as typed"), `Backspace` deletes a whole character (syllable/kana), `Shift` + punctuation types full-width (automatically half-width after English; automatic half-width in terminals is supported on **macOS & Windows**, while Linux fcitx5 only switches after English), and `Caps Lock` types raw English by default (configurable on macOS). Moving the cursor inside a composition with `←`/`→` (and mid-composition candidates) is currently **macOS-only** (on Windows and Linux, `←`/`→`/`↑` commit while composing). When not composing, `Tab`, `Enter`, `Esc`, and arrow keys pass straight to the app.
 

@@ -52,14 +52,16 @@ def score_against_expected(expected_field: str, actual: str) -> tuple[bool, int,
     variants = [v for v in expected_field.split("||") if v != ""]
     if not variants:
         variants = [""]
+    best_rank = None
     best = None
     for exp in variants:
         exact = actual == exp
         dist = edit_distance(exp, actual)
         clamped = min(dist, len(exp))
         cmr = 1.0 if not exp and not actual else (0.0 if not exp else max(0.0, 1.0 - clamped / len(exp)))
-        cand = (exact, -cmr, clamped, len(exp))
-        if best is None or (cand[0] and not best[0]) or (cand[0] == best[0] and cand[1] < best[1]):
+        rank = (not exact, -cmr, clamped, len(exp))
+        if best_rank is None or rank < best_rank:
+            best_rank = rank
             best = (exact, clamped, len(exp), cmr)
     assert best is not None
     return best
@@ -98,32 +100,25 @@ def load_suite(path: pathlib.Path) -> list[dict]:
     return rows
 
 
-def _shares_prefix_start(prev_item: dict, item: dict) -> bool:
-    pctx, ctx = prev_item["context"], item["context"]
-    if pctx and ctx:
-        return pctx[0] == ctx[0]
-    if not pctx and not ctx:
-        pk, k = prev_item["keys"], item["keys"]
-        return bool(pk and k and pk[0] == k[0])
-    return False
-
-
 def run_mode(binary: pathlib.Path, model: pathlib.Path, mode: str, items: list[dict], timeout: int = 300) -> list[tuple[str, float]]:
     if not items:
         return []
     stdin_lines: list[str] = []
     keep_mask: list[bool] = []
-    prev_item: dict | None = None
-    for it in items:
-        # Isolate cold-prefix convert timing when adjacent rows share a leading prefix token.
-        if mode == "convert" and prev_item is not None and _shares_prefix_start(prev_item, it):
-            sep = "-" if (it["context"] or it["keys"])[:1] != "-" else "="
+    for i, it in enumerate(items):
+        # Flush KV-cache prefix between every two cases so timing is strictly cold-start
+        # regardless of key rewrites, leaked() fallbacks, or shared empty-context tokens.
+        if i > 0:
+            ctx = it["context"]
+            if ctx:
+                sep = "-\t-" if ctx[0] != "-" else "=\t-"
+            else:
+                sep = "Z\t-"
             stdin_lines.append(sep)
             keep_mask.append(False)
         ctx, keys = it["context"], it["keys"]
         stdin_lines.append(f"{ctx}\t{keys}" if ctx else keys)
         keep_mask.append(True)
-        prev_item = it
 
     try:
         p = subprocess.run(
@@ -162,6 +157,8 @@ def run_mode(binary: pathlib.Path, model: pathlib.Path, mode: str, items: list[d
 def evaluate(binary: pathlib.Path, model: pathlib.Path, suite_path: pathlib.Path, timeout: int = 300) -> dict:
     check_inputs(binary, model)
     rows = load_suite(suite_path)
+    if not rows:
+        sys.exit(f"error: benchmark suite is empty: {suite_path}")
     by_mode: dict[str, list[tuple[int, dict]]] = collections.defaultdict(list)
     for idx, r in enumerate(rows):
         by_mode[r["mode"]].append((idx, r))
@@ -267,9 +264,9 @@ def evaluate(binary: pathlib.Path, model: pathlib.Path, suite_path: pathlib.Path
     overall = {
         "total": len(rows),
         "exact": total_exact,
-        "exact_pct": round(100.0 * total_exact / len(rows), 1),
-        "char_pct": round(100.0 * max(0.0, 1.0 - total_dist / total_chars), 1),
-        "macro_char_pct": round(100.0 * sum(cmr_list) / len(cmr_list), 1),
+        "exact_pct": round(100.0 * total_exact / len(rows), 1) if rows else 0.0,
+        "char_pct": round(100.0 * max(0.0, 1.0 - total_dist / total_chars), 1) if total_chars else 100.0,
+        "macro_char_pct": round(100.0 * sum(cmr_list) / len(cmr_list), 1) if cmr_list else 100.0,
         "convert_count": len(conv_ms),
         "convert_median_ms": round(statistics.median(conv_ms), 1) if conv_ms else None,
         "convert_min_ms": round(min(conv_ms), 1) if conv_ms else None,
@@ -340,8 +337,8 @@ def compare_reports(base_path: pathlib.Path, cand_path: pathlib.Path) -> None:
         print(f"warning: case ID sets differ ({len(b_ids)} vs {len(c_ids)})", file=sys.stderr)
 
     bo, co = base["overall"], cand["overall"]
-    b_ex_pct = 100.0 * bo["exact"] / bo["total"]
-    c_ex_pct = 100.0 * co["exact"] / co["total"]
+    b_ex_pct = (100.0 * bo["exact"] / bo["total"]) if bo.get("total") else 0.0
+    c_ex_pct = (100.0 * co["exact"] / co["total"]) if co.get("total") else 0.0
     print(f"Self-comparison: {base['model']} -> {cand['model']}")
     print(f"Overall exact: {bo['exact']}/{bo['total']} ({b_ex_pct:.1f}%) -> {co['exact']}/{co['total']} ({c_ex_pct:.1f}%) ({c_ex_pct - b_ex_pct:+.1f} pp)")
     print(f"Overall char : {bo['char_pct']:.1f}% -> {co['char_pct']:.1f}% ({co['char_pct'] - bo['char_pct']:+.1f} pp)")
@@ -391,6 +388,8 @@ def main() -> int:
     args = ap.parse_args()
 
     if args.compare:
+        if args.binary or args.model or args.json_out:
+            ap.error("--compare cannot be combined with <binary>, <model>, or --json; run evaluation first, then compare two JSON files")
         compare_reports(pathlib.Path(args.compare[0]), pathlib.Path(args.compare[1]))
         return 0
 

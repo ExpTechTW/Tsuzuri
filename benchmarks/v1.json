@@ -10,19 +10,19 @@
   },
   "overall": {
     "total": 120,
-    "exact": 48,
-    "exact_pct": 40.0,
-    "char_pct": 83.6,
-    "macro_char_pct": 77.8,
+    "exact": 47,
+    "exact_pct": 39.2,
+    "char_pct": 84.3,
+    "macro_char_pct": 78.8,
     "convert_count": 107,
-    "convert_median_ms": 33.2,
-    "convert_min_ms": 8.7,
-    "convert_max_ms": 119.6,
+    "convert_median_ms": 35.5,
+    "convert_min_ms": 10.3,
+    "convert_max_ms": 180.4,
     "type_count": 13,
-    "type_median_ms": 867.6,
-    "type_min_ms": 546.6,
-    "type_max_ms": 2343.4,
-    "elapsed_s": 18.99
+    "type_median_ms": 804.4,
+    "type_min_ms": 497.7,
+    "type_max_ms": 2426.1,
+    "elapsed_s": 19.56
   },
   "categories": [
     {
@@ -33,7 +33,7 @@
       "char_pct": 75.0,
       "macro_char_pct": 71.6,
       "convert_count": 15,
-      "convert_median_ms": 24.2,
+      "convert_median_ms": 24.6,
       "type_count": 0,
       "type_median_ms": null
     },
@@ -45,7 +45,7 @@
       "char_pct": 72.0,
       "macro_char_pct": 68.5,
       "convert_count": 15,
-      "convert_median_ms": 67.2,
+      "convert_median_ms": 73.3,
       "type_count": 0,
       "type_median_ms": null
     },
@@ -57,7 +57,7 @@
       "char_pct": 69.4,
       "macro_char_pct": 68.7,
       "convert_count": 15,
-      "convert_median_ms": 22.9,
+      "convert_median_ms": 29.2,
       "type_count": 0,
       "type_median_ms": null
     },
@@ -66,10 +66,10 @@
       "count": 15,
       "exact": 6,
       "exact_pct": 40.0,
-      "char_pct": 83.2,
-      "macro_char_pct": 81.7,
+      "char_pct": 87.8,
+      "macro_char_pct": 87.2,
       "convert_count": 15,
-      "convert_median_ms": 58.0,
+      "convert_median_ms": 72.5,
       "type_count": 0,
       "type_median_ms": null
     },
@@ -78,10 +78,10 @@
       "count": 15,
       "exact": 6,
       "exact_pct": 40.0,
-      "char_pct": 74.5,
-      "macro_char_pct": 73.4,
+      "char_pct": 77.6,
+      "macro_char_pct": 76.7,
       "convert_count": 15,
-      "convert_median_ms": 23.7,
+      "convert_median_ms": 32.9,
       "type_count": 0,
       "type_median_ms": null
     },
@@ -93,19 +93,19 @@
       "char_pct": 93.4,
       "macro_char_pct": 90.0,
       "convert_count": 7,
-      "convert_median_ms": 58.7,
+      "convert_median_ms": 65.1,
       "type_count": 8,
-      "type_median_ms": 782.7
+      "type_median_ms": 708.1
     },
     {
       "category": "台灣口語多音與輕聲",
       "count": 15,
-      "exact": 9,
-      "exact_pct": 60.0,
-      "char_pct": 89.7,
-      "macro_char_pct": 89.4,
+      "exact": 8,
+      "exact_pct": 53.3,
+      "char_pct": 88.5,
+      "macro_char_pct": 88.3,
       "convert_count": 15,
-      "convert_median_ms": 33.2,
+      "convert_median_ms": 33.4,
       "type_count": 0,
       "type_median_ms": null
     },
@@ -117,9 +117,9 @@
       "char_pct": 88.7,
       "macro_char_pct": 79.5,
       "convert_count": 10,
-      "convert_median_ms": 25.9,
+      "convert_median_ms": 22.8,
       "type_count": 5,
-      "type_median_ms": 1660.7
+      "type_median_ms": 1256.1
     }
   ],
   "details": [
@@ -133,7 +133,7 @@
       "actual": "183pdf轉成csv",
       "exact": false,
       "char_match": 66.7,
-      "ms": 38.4,
+      "ms": 39.6,
       "note": "無空白雙副檔名"
     },
     {
@@ -146,7 +146,7 @@
       "actual": "寫goep ts",
       "exact": false,
       "char_match": 50.0,
-      "ms": 18.1,
+      "ms": 20.5,
       "note": "go/ts 緊貼注音"
     },
     {
@@ -159,7 +159,7 @@
       "actual": "茶ipep dns",
       "exact": false,
       "char_match": 42.9,
-      "ms": 16.8,
+      "ms": 29.1,
       "note": "ip/dns 緊貼注音"
     },
     {
@@ -185,7 +185,7 @@
       "actual": "用域筆電",
       "exact": false,
       "char_match": 60.0,
-      "ms": 15.8,
+      "ms": 16.0,
       "note": "m4 撞注音 ㄩˋ"
     },
     {
@@ -198,7 +198,7 @@
       "actual": "買a4隻",
       "exact": false,
       "char_match": 75.0,
-      "ms": 11.2,
+      "ms": 11.8,
       "note": "a4 緊貼中文"
     },
     {
@@ -211,7 +211,7 @@
       "actual": "崁唷設計",
       "exact": false,
       "char_match": 40.0,
-      "ms": 16.1,
+      "ms": 15.3,
       "note": "ui 撞日文與注音"
     },
     {
@@ -224,7 +224,7 @@
       "actual": "183png壓成webp",
       "exact": false,
       "char_match": 70.0,
-      "ms": 36.0,
+      "ms": 27.9,
       "note": "圖片副檔名緊貼"
     },
     {
@@ -237,7 +237,7 @@
       "actual": "用vime93conf",
       "exact": false,
       "char_match": 66.7,
-      "ms": 24.2,
+      "ms": 24.7,
       "note": "短詞緊貼注音"
     },
     {
@@ -250,7 +250,7 @@
       "actual": "在ios上跑app",
       "exact": true,
       "char_match": 100.0,
-      "ms": 23.0,
+      "ms": 24.1,
       "note": "全小寫系統名"
     },
     {
@@ -263,7 +263,7 @@
       "actual": "用ssh連vps",
       "exact": true,
       "char_match": 100.0,
-      "ms": 28.1,
+      "ms": 21.1,
       "note": "雙三字母縮寫"
     },
     {
@@ -276,7 +276,7 @@
       "actual": "跑npm跟bun",
       "exact": true,
       "char_match": 100.0,
-      "ms": 22.1,
+      "ms": 20.4,
       "note": "套件工具名緊貼"
     },
     {
@@ -289,7 +289,7 @@
       "actual": "看api回傳json",
       "exact": true,
       "char_match": 100.0,
-      "ms": 37.4,
+      "ms": 29.8,
       "note": "前後雙小寫英文"
     },
     {
@@ -302,7 +302,7 @@
       "actual": "把sql寫進orm",
       "exact": true,
       "char_match": 100.0,
-      "ms": 26.9,
+      "ms": 28.3,
       "note": "無空白雙縮寫"
     },
     {
@@ -315,7 +315,7 @@
       "actual": "用clit86env",
       "exact": false,
       "char_match": 62.5,
-      "ms": 30.5,
+      "ms": 33.8,
       "note": "cli/env 緊貼"
     },
     {
@@ -328,7 +328,7 @@
       "actual": "明天搭新幹線去Tokyo戰艦Alex",
       "exact": false,
       "char_match": 88.9,
-      "ms": 67.2,
+      "ms": 76.9,
       "note": "三語四次切換"
     },
     {
@@ -341,7 +341,7 @@
       "actual": "趣makihabara買Switch和ラーメン",
       "exact": false,
       "char_match": 31.2,
-      "ms": 71.7,
+      "ms": 73.3,
       "note": "日漢字＋英＋片假名"
     },
     {
@@ -354,7 +354,7 @@
       "actual": "週末在shibuyack coffee寫code",
       "exact": false,
       "char_match": 41.2,
-      "ms": 71.0,
+      "ms": 74.9,
       "note": "日地名＋雙小寫英"
     },
     {
@@ -367,7 +367,7 @@
       "actual": "去oosaka看live順便吃拉麵",
       "exact": false,
       "char_match": 53.8,
-      "ms": 59.6,
+      "ms": 64.5,
       "note": "日地名緊貼注音"
     },
     {
@@ -380,7 +380,7 @@
       "actual": "在Rust裡寫nihonngo註解",
       "exact": false,
       "char_match": 33.3,
-      "ms": 57.4,
+      "ms": 61.6,
       "note": "程式＋日文無空白"
     },
     {
@@ -393,7 +393,7 @@
       "actual": "把Markdown轉成日本語PDF",
       "exact": true,
       "char_match": 100.0,
-      "ms": 58.2,
+      "ms": 66.7,
       "note": "雙英文包夾日文"
     },
     {
@@ -406,7 +406,7 @@
       "actual": "在新宿a93iPad跟イヤホン",
       "exact": false,
       "char_match": 76.9,
-      "ms": 56.4,
+      "ms": 180.4,
       "note": "新宿＋iPad＋耳機"
     },
     {
@@ -419,7 +419,7 @@
       "actual": "用Python爬日本語ニュース",
       "exact": true,
       "char_match": 100.0,
-      "ms": 56.9,
+      "ms": 64.9,
       "note": "英＋日漢字＋片假名"
     },
     {
@@ -432,7 +432,7 @@
       "actual": "去北海道t sushick ビール",
       "exact": false,
       "char_match": 9.1,
-      "ms": 64.8,
+      "ms": 67.3,
       "note": "中日反覆穿插三次"
     },
     {
@@ -445,7 +445,7 @@
       "actual": "在GitHub開PR修日本語README",
       "exact": true,
       "char_match": 100.0,
-      "ms": 86.2,
+      "ms": 99.7,
       "note": "三英文＋日文"
     },
     {
@@ -458,7 +458,7 @@
       "actual": "用MacBook看ドラマ學日本語",
       "exact": true,
       "char_match": 100.0,
-      "ms": 71.5,
+      "ms": 77.3,
       "note": "英＋片假名＋漢字"
     },
     {
@@ -471,7 +471,7 @@
       "actual": "去京都28 バス逛カフェ",
       "exact": false,
       "char_match": 70.0,
-      "ms": 52.7,
+      "ms": 58.6,
       "note": "京都＋公車＋咖啡"
     },
     {
@@ -484,7 +484,7 @@
       "actual": "在Discord用日本語聊Rust",
       "exact": true,
       "char_match": 100.0,
-      "ms": 69.8,
+      "ms": 70.3,
       "note": "軟體＋日文＋語言"
     },
     {
@@ -497,7 +497,7 @@
       "actual": "買Mac mini來跑日本語LLM",
       "exact": true,
       "char_match": 100.0,
-      "ms": 68.3,
+      "ms": 75.2,
       "note": "雙英文＋日文"
     },
     {
@@ -510,7 +510,7 @@
       "actual": "去ueno看展喝maccha配cake",
       "exact": false,
       "char_match": 23.1,
-      "ms": 70.4,
+      "ms": 76.6,
       "note": "地名＋日詞＋英文"
     },
     {
@@ -523,7 +523,7 @@
       "actual": "龜裂的地板",
       "exact": true,
       "char_match": 100.0,
-      "ms": 33.4,
+      "ms": 34.7,
       "note": "龜(ㄐㄩㄣ)"
     },
     {
@@ -536,7 +536,7 @@
       "actual": "一鋪十含",
       "exact": false,
       "char_match": 50.0,
-      "ms": 19.8,
+      "ms": 29.2,
       "note": "暴(ㄆㄨˋ)"
     },
     {
@@ -549,7 +549,7 @@
       "actual": "撐目結舌",
       "exact": false,
       "char_match": 75.0,
-      "ms": 23.7,
+      "ms": 31.8,
       "note": "瞠(ㄔㄥ) [v1 詞表未收錄 瞠]"
     },
     {
@@ -562,7 +562,7 @@
       "actual": "好易勿勞",
       "exact": false,
       "char_match": 50.0,
-      "ms": 18.9,
+      "ms": 25.8,
       "note": "好(ㄏㄠˋ)惡(ㄨˋ)"
     },
     {
@@ -575,7 +575,7 @@
       "actual": "藥山藥水",
       "exact": false,
       "char_match": 50.0,
-      "ms": 26.1,
+      "ms": 25.4,
       "note": "樂(ㄧㄠˋ)"
     },
     {
@@ -588,7 +588,7 @@
       "actual": "吐哺握法",
       "exact": false,
       "char_match": 75.0,
-      "ms": 21.3,
+      "ms": 29.4,
       "note": "哺(ㄅㄨˇ)"
     },
     {
@@ -601,7 +601,7 @@
       "actual": "博文強制",
       "exact": false,
       "char_match": 50.0,
-      "ms": 23.2,
+      "ms": 24.5,
       "note": "識(ㄓˋ)"
     },
     {
@@ -614,7 +614,7 @@
       "actual": "數見不鮮",
       "exact": true,
       "char_match": 100.0,
-      "ms": 25.5,
+      "ms": 33.5,
       "note": "數(ㄕㄨㄛˋ)"
     },
     {
@@ -627,7 +627,7 @@
       "actual": "差強人意",
       "exact": true,
       "char_match": 100.0,
-      "ms": 21.2,
+      "ms": 23.7,
       "note": "差(ㄔㄚ)"
     },
     {
@@ -640,7 +640,7 @@
       "actual": "鮑虎平和",
       "exact": false,
       "char_match": 25.0,
-      "ms": 23.9,
+      "ms": 30.5,
       "note": "馮(ㄆㄧㄥˊ)"
     },
     {
@@ -653,7 +653,7 @@
       "actual": "模稜兩可",
       "exact": true,
       "char_match": 100.0,
-      "ms": 22.9,
+      "ms": 26.3,
       "note": "稜(ㄌㄥˊ)"
     },
     {
@@ -666,7 +666,7 @@
       "actual": "剛必自用",
       "exact": false,
       "char_match": 75.0,
-      "ms": 21.5,
+      "ms": 29.6,
       "note": "愎(ㄅㄧˋ) [v1 詞表未收錄 愎]"
     },
     {
@@ -679,7 +679,7 @@
       "actual": "安不當車",
       "exact": false,
       "char_match": 75.0,
-      "ms": 20.8,
+      "ms": 23.3,
       "note": "當(ㄉㄤˋ)"
     },
     {
@@ -692,7 +692,7 @@
       "actual": "伊秋之和",
       "exact": false,
       "char_match": 25.0,
-      "ms": 20.0,
+      "ms": 28.7,
       "note": "貉(ㄏㄜˊ) [v1 詞表未收錄 貉]"
     },
     {
@@ -705,8 +705,8 @@
       "actual": "睡服他答應",
       "exact": false,
       "char_match": 80.0,
-      "ms": 29.0,
-      "note": "說服(ㄕㄨㄟˋㄈㄨˊ)"
+      "ms": 37.6,
+      "note": "說服(習慣音 ㄕㄨㄟˋㄈㄨˊ)"
     },
     {
       "id": "H046",
@@ -718,7 +718,7 @@
       "actual": "貴社の貴社が貴社で貴社した",
       "exact": false,
       "char_match": 61.5,
-      "ms": 58.0,
+      "ms": 71.0,
       "note": "四同音 kisha"
     },
     {
@@ -731,7 +731,7 @@
       "actual": "橋の端で端を持つ",
       "exact": false,
       "char_match": 87.5,
-      "ms": 43.2,
+      "ms": 54.0,
       "note": "三同音 hashi"
     },
     {
@@ -744,7 +744,7 @@
       "actual": "科学と科学の違い",
       "exact": false,
       "char_match": 87.5,
-      "ms": 44.4,
+      "ms": 57.8,
       "note": "雙同音對稱 kagaku"
     },
     {
@@ -757,7 +757,7 @@
       "actual": "私立大学と私立図書館",
       "exact": false,
       "char_match": 90.0,
-      "ms": 63.0,
+      "ms": 72.5,
       "note": "雙同音 shiritsu"
     },
     {
@@ -766,11 +766,11 @@
       "mode": "convert",
       "context": "",
       "keys": "niwanihaniwaniwatorigairu",
-      "expected": "庭には二羽鶏がいる||庭には2羽鶏がいる||庭には二羽にわとりがいる||庭には二羽ニワトリがいる",
+      "expected": "庭には二羽鶏がいる||庭には2羽鶏がいる||庭には二羽にわとりがいる||庭には2羽にわとりがいる||庭には二羽ニワトリがいる||庭には2羽ニワトリがいる",
       "actual": "庭には庭庭鳥がいる",
       "exact": false,
-      "char_match": 50.0,
-      "ms": 45.5,
+      "char_match": 66.7,
+      "ms": 62.8,
       "note": "三同音 niwa"
     },
     {
@@ -779,11 +779,11 @@
       "mode": "convert",
       "context": "",
       "keys": "sumomomomomomomomonouchi",
-      "expected": "すもももももももものうち||李も桃も桃のうち",
+      "expected": "すもももももももものうち||すももも桃も桃のうち||李も桃も桃のうち",
       "actual": "すももももももものうち",
       "exact": false,
-      "char_match": 25.0,
-      "ms": 50.8,
+      "char_match": 91.7,
+      "ms": 53.3,
       "note": "八連 mo 繞口令"
     },
     {
@@ -796,7 +796,7 @@
       "actual": "裏庭には庭庭には庭庭鳥がいる",
       "exact": false,
       "char_match": 66.7,
-      "ms": 75.7,
+      "ms": 78.7,
       "note": "超長繞口令"
     },
     {
@@ -809,7 +809,7 @@
       "actual": "赤巻き髪青巻き髪木巻き髪",
       "exact": false,
       "char_match": 66.7,
-      "ms": 63.0,
+      "ms": 77.5,
       "note": "三色巻紙"
     },
     {
@@ -822,7 +822,7 @@
       "actual": "東京特許許可局局長",
       "exact": true,
       "char_match": 100.0,
-      "ms": 57.3,
+      "ms": 77.8,
       "note": "特許許可局局長"
     },
     {
@@ -835,7 +835,7 @@
       "actual": "プログラミングとアルゴリズムの勉強",
       "exact": true,
       "char_match": 100.0,
-      "ms": 78.4,
+      "ms": 118.8,
       "note": "雙長外來語"
     },
     {
@@ -848,7 +848,7 @@
       "actual": "アプリケーションのアップデートが完了した",
       "exact": true,
       "char_match": 100.0,
-      "ms": 86.0,
+      "ms": 129.4,
       "note": "雙長片假名＋完成"
     },
     {
@@ -861,7 +861,7 @@
       "actual": "図書館の司書に辞書を借りた",
       "exact": true,
       "char_match": 100.0,
-      "ms": 60.4,
+      "ms": 78.7,
       "note": "司書 vs 辞書"
     },
     {
@@ -874,7 +874,7 @@
       "actual": "機械の機械を逃さない",
       "exact": false,
       "char_match": 90.0,
-      "ms": 49.3,
+      "ms": 61.5,
       "note": "雙同音 kikai"
     },
     {
@@ -887,7 +887,7 @@
       "actual": "工業と商業と農業",
       "exact": true,
       "char_match": 100.0,
-      "ms": 45.5,
+      "ms": 54.7,
       "note": "三連 gyou"
     },
     {
@@ -900,7 +900,7 @@
       "actual": "クレジットカードとデビットカード",
       "exact": true,
       "char_match": 100.0,
-      "ms": 60.0,
+      "ms": 114.7,
       "note": "雙卡片長片假名"
     },
     {
@@ -913,7 +913,7 @@
       "actual": "聽允音樂",
       "exact": false,
       "char_match": 50.0,
-      "ms": 23.7,
+      "ms": 31.6,
       "note": "mp3 撞 ㄩㄣˇ"
     },
     {
@@ -926,7 +926,7 @@
       "actual": "轉成運影片",
       "exact": false,
       "char_match": 57.1,
-      "ms": 30.1,
+      "ms": 38.5,
       "note": "mp4 撞 ㄩㄣˋ"
     },
     {
@@ -939,7 +939,7 @@
       "actual": "買ps4手把",
       "exact": true,
       "char_match": 100.0,
-      "ms": 24.7,
+      "ms": 32.9,
       "note": "ps4 撞 ㄣㄋˋ"
     },
     {
@@ -952,7 +952,7 @@
       "actual": "換py3環境",
       "exact": true,
       "char_match": 100.0,
-      "ms": 25.2,
+      "ms": 109.1,
       "note": "py3 撞 ㄣㄗˇ"
     },
     {
@@ -965,7 +965,7 @@
       "actual": "寫努範例",
       "exact": false,
       "char_match": 50.0,
-      "ms": 20.2,
+      "ms": 28.0,
       "note": "js3 撞 ㄨㄋˇ"
     },
     {
@@ -978,8 +978,8 @@
       "actual": "183es6轉乘es5",
       "exact": false,
       "char_match": 55.6,
-      "ms": 33.3,
-      "note": "es6/es5 撞聲調"
+      "ms": 42.1,
+      "note": "es6/es5 撞注音鍵（6 聲調、5 ㄓ）"
     },
     {
       "id": "H067",
@@ -991,7 +991,7 @@
       "actual": "茶哦4上限",
       "exact": false,
       "char_match": 50.0,
-      "ms": 21.3,
+      "ms": 34.9,
       "note": "i64 雙聲調數字"
     },
     {
@@ -1004,7 +1004,7 @@
       "actual": "用o3-mini寫程式",
       "exact": true,
       "char_match": 100.0,
-      "ms": 36.1,
+      "ms": 51.8,
       "note": "o3-mini 型號"
     },
     {
@@ -1017,7 +1017,7 @@
       "actual": "裝h264解碼器",
       "exact": true,
       "char_match": 100.0,
-      "ms": 30.9,
+      "ms": 39.5,
       "note": "h264 含 2/6/4"
     },
     {
@@ -1030,7 +1030,7 @@
       "actual": "開ipv6連線",
       "exact": true,
       "char_match": 100.0,
-      "ms": 26.6,
+      "ms": 36.8,
       "note": "ipv6 含聲調 6"
     },
     {
@@ -1043,7 +1043,7 @@
       "actual": "買3c產品",
       "exact": true,
       "char_match": 100.0,
-      "ms": 20.4,
+      "ms": 26.5,
       "note": "3c 聲調領頭"
     },
     {
@@ -1056,7 +1056,7 @@
       "actual": "烤n1檢定",
       "exact": false,
       "char_match": 80.0,
-      "ms": 21.4,
+      "ms": 28.1,
       "note": "n1 撞 ㄙㄅ"
     },
     {
@@ -1069,7 +1069,7 @@
       "actual": "看e展",
       "exact": false,
       "char_match": 75.0,
-      "ms": 13.5,
+      "ms": 17.8,
       "note": "e3 撞聲調 3"
     },
     {
@@ -1077,12 +1077,12 @@
       "category": "數字型號與聲調碰撞",
       "mode": "convert",
       "context": "",
-      "keys": "5j03m4au/ 2;3",
+      "keys": "5j03m4aup 2;3",
       "expected": "轉m4a音檔",
-      "actual": "轉喻英黨",
+      "actual": "轉喻a音檔",
       "exact": false,
-      "char_match": 16.7,
-      "ms": 20.0,
+      "char_match": 66.7,
+      "ms": 30.2,
       "note": "m4a 撞 ㄩˋ"
     },
     {
@@ -1095,7 +1095,7 @@
       "actual": "查疑4上限",
       "exact": false,
       "char_match": 66.7,
-      "ms": 23.0,
+      "ms": 28.2,
       "note": "u64 雙聲調數字"
     },
     {
@@ -1108,7 +1108,7 @@
       "actual": "test2gmail.com",
       "exact": false,
       "char_match": 92.9,
-      "ms": 40.7,
+      "ms": 51.2,
       "note": "Email @ [v1 詞表未收錄 @]"
     },
     {
@@ -1121,7 +1121,7 @@
       "actual": "user.name+tag2example.org",
       "exact": false,
       "char_match": 96.0,
-      "ms": 580.5,
+      "ms": 534.3,
       "note": "含點加號與 @ [v1 詞表未收錄 @]"
     },
     {
@@ -1134,7 +1134,7 @@
       "actual": "std::vector)int..",
       "exact": false,
       "char_match": 81.2,
-      "ms": 58.7,
+      "ms": 65.3,
       "note": "C++ 尖括號 [v1 詞表未收錄 < >]"
     },
     {
@@ -1147,7 +1147,7 @@
       "actual": "HashMap,String, Vecx,u8..",
       "exact": false,
       "char_match": 79.2,
-      "ms": 546.6,
+      "ms": 497.7,
       "note": "Rust 巢狀泛型 [v1 詞表未收錄 < >]"
     },
     {
@@ -1160,7 +1160,7 @@
       "actual": "CN",
       "exact": false,
       "char_match": 50.0,
-      "ms": 9.1,
+      "ms": 18.8,
       "note": "Shift+3 井字號 [v1 詞表未收錄 #]"
     },
     {
@@ -1173,7 +1173,7 @@
       "actual": "![key\": \"value\", \"n\": 42]",
       "exact": false,
       "char_match": 88.0,
-      "ms": 119.6,
+      "ms": 180.4,
       "note": "完整 JSON 物件 [v1 詞表未收錄 { }]"
     },
     {
@@ -1186,7 +1186,7 @@
       "actual": "a != b && c o.= 0",
       "exact": false,
       "char_match": 87.5,
-      "ms": 60.7,
+      "ms": 57.0,
       "note": "邏輯與比較運算子 [v1 詞表未收錄 >]"
     },
     {
@@ -1199,7 +1199,7 @@
       "actual": "x % 2 == 0 && y != 1",
       "exact": true,
       "char_match": 100.0,
-      "ms": 68.3,
+      "ms": 65.1,
       "note": "取餘數與邏輯運算"
     },
     {
@@ -1212,7 +1212,7 @@
       "actual": "curl -fsSL https://example.com/app.sh -o /tmp/a.sh",
       "exact": true,
       "char_match": 100.0,
-      "ms": 1437.7,
+      "ms": 1087.6,
       "note": "50 字長網址下載指令"
     },
     {
@@ -1225,8 +1225,8 @@
       "actual": "git commit -m \"fix: handle C,S. key\"",
       "exact": false,
       "char_match": 91.4,
-      "ms": 792.7,
-      "note": "含引號冒號與角括號 [v1 詞表未收錄 < >]"
+      "ms": 558.8,
+      "note": "含引號冒號與尖括號 [v1 詞表未收錄 < >]"
     },
     {
       "id": "H086",
@@ -1238,8 +1238,8 @@
       "actual": "SELECT * FROM users WHERE id = 1;",
       "exact": true,
       "char_match": 100.0,
-      "ms": 867.6,
-      "note": "SQL 查詢語句"
+      "ms": 669.4,
+      "note": "SQL 查詢語法"
     },
     {
       "id": "H087",
@@ -1251,7 +1251,7 @@
       "actual": "fn main() -. Resultx,(), Error..",
       "exact": false,
       "char_match": 83.3,
-      "ms": 648.0,
+      "ms": 759.4,
       "note": "Rust 函式簽章 [v1 詞表未收錄 < >]"
     },
     {
@@ -1264,7 +1264,7 @@
       "actual": "export PATH=\"$HOME/.local/bin:$PATH\"",
       "exact": true,
       "char_match": 100.0,
-      "ms": 815.1,
+      "ms": 889.8,
       "note": "Shell 環境變數"
     },
     {
@@ -1277,7 +1277,7 @@
       "actual": "chmod +x ./scripts/build.sh",
       "exact": true,
       "char_match": 100.0,
-      "ms": 772.6,
+      "ms": 746.8,
       "note": "權限與相對路徑"
     },
     {
@@ -1290,7 +1290,7 @@
       "actual": "foo_bar(x, y)",
       "exact": true,
       "char_match": 100.0,
-      "ms": 43.9,
+      "ms": 129.1,
       "note": "底線與函式呼叫括號"
     },
     {
@@ -1303,7 +1303,7 @@
       "actual": "お你看那個",
       "exact": false,
       "char_match": 80.0,
-      "ms": 26.0,
+      "ms": 27.6,
       "note": "口語 欸(ㄟˋ)"
     },
     {
@@ -1316,7 +1316,7 @@
       "actual": "十麼時候回來",
       "exact": false,
       "char_match": 83.3,
-      "ms": 34.9,
+      "ms": 41.7,
       "note": "ㄕˊㄇㄛ˙(g6ai7)"
     },
     {
@@ -1329,7 +1329,7 @@
       "actual": "等著瞧吧",
       "exact": true,
       "char_match": 100.0,
-      "ms": 26.1,
+      "ms": 23.3,
       "note": "ㄓㄜ˙(5k7)＋ㄅㄚ˙"
     },
     {
@@ -1342,8 +1342,8 @@
       "actual": "這件事沒插啦",
       "exact": false,
       "char_match": 83.3,
-      "ms": 33.2,
-      "note": "台灣口語「沒差啦」(非 alias 表)"
+      "ms": 37.3,
+      "note": "台灣口語「沒差啦」（未進別名表）"
     },
     {
       "id": "H095",
@@ -1355,7 +1355,7 @@
       "actual": "他呢我不知道",
       "exact": true,
       "char_match": 100.0,
-      "ms": 34.9,
+      "ms": 31.8,
       "note": "一聲後 ㄋㄜ(sk )"
     },
     {
@@ -1368,7 +1368,7 @@
       "actual": "嗯我馬上來",
       "exact": true,
       "char_match": 100.0,
-      "ms": 25.7,
+      "ms": 27.5,
       "note": "句首 ㄣˋ(p4)"
     },
     {
@@ -1381,7 +1381,7 @@
       "actual": "誰知道會這樣",
       "exact": true,
       "char_match": 100.0,
-      "ms": 33.2,
+      "ms": 37.3,
       "note": "ㄕㄟˊ(go6)"
     },
     {
@@ -1394,7 +1394,7 @@
       "actual": "這件事很難說",
       "exact": true,
       "char_match": 100.0,
-      "ms": 36.6,
+      "ms": 35.5,
       "note": "ㄓㄟˋ(5o4)"
     },
     {
@@ -1407,7 +1407,7 @@
       "actual": "你得趕快出門",
       "exact": true,
       "char_match": 100.0,
-      "ms": 33.7,
+      "ms": 39.2,
       "note": "ㄉㄟˇ(2o3)"
     },
     {
@@ -1420,7 +1420,7 @@
       "actual": "菜還沒煮熟呢",
       "exact": true,
       "char_match": 100.0,
-      "ms": 33.3,
+      "ms": 38.1,
       "note": "ㄕㄡˊ(g.6)＋ㄋㄜ"
     },
     {
@@ -1433,7 +1433,7 @@
       "actual": "小孩剛睡著別吵",
       "exact": true,
       "char_match": 100.0,
-      "ms": 41.4,
+      "ms": 48.6,
       "note": "ㄓㄠˊ(5l6)"
     },
     {
@@ -1446,7 +1446,7 @@
       "actual": "i4原來是這樣啊",
       "exact": false,
       "char_match": 71.4,
-      "ms": 36.4,
+      "ms": 33.4,
       "note": "喔/哦(ㄛˋ)＋輕聲啊"
     },
     {
@@ -1459,7 +1459,7 @@
       "actual": "你在幹嘛xu,",
       "exact": false,
       "char_match": 40.0,
-      "ms": 29.7,
+      "ms": 28.4,
       "note": "台灣口語 咧(ㄌㄧㄝ˙)"
     },
     {
@@ -1472,7 +1472,7 @@
       "actual": "惟請問找哪位",
       "exact": false,
       "char_match": 83.3,
-      "ms": 29.8,
+      "ms": 30.2,
       "note": "電話 喂(ㄨㄟˊ)"
     },
     {
@@ -1481,12 +1481,12 @@
       "mode": "convert",
       "context": "",
       "keys": "c83su3y94gji u h4",
-      "expected": "蛤你再說一次||哈你再說一次",
+      "expected": "蛤你再說一次",
       "actual": "哈你再說一次",
-      "exact": true,
-      "char_match": 100.0,
-      "ms": 26.3,
-      "note": "台灣口語 蛤/哈(ㄏㄚˇ)"
+      "exact": false,
+      "char_match": 83.3,
+      "ms": 28.3,
+      "note": "台灣口語 蛤(ㄏㄚˇ)"
     },
     {
       "id": "H106",
@@ -1498,7 +1498,7 @@
       "actual": "你好，今天天氣很好；我們下午去寫城市，順便檢查分句轉換！",
       "exact": false,
       "char_match": 92.9,
-      "ms": 959.2,
+      "ms": 804.4,
       "note": "28 字四子句標點"
     },
     {
@@ -1511,7 +1511,7 @@
       "actual": "今日は東京駅でコーヒーを飲んだからと所感へ行って勉強する",
       "exact": false,
       "char_match": 89.3,
-      "ms": 1055.2,
+      "ms": 1256.1,
       "note": "28 字超長日文羅馬字"
     },
     {
@@ -1524,7 +1524,7 @@
       "actual": "這段超長句子故意完全不加任何標點符號而且中途插進Rustep nihonngo看看跨過二十五字會不會斷掉",
       "exact": false,
       "char_match": 75.6,
-      "ms": 2343.4,
+      "ms": 2426.1,
       "note": "45 字三語無標點長句"
     },
     {
@@ -1537,7 +1537,7 @@
       "actual": "わたしは毎日パソコンでプログラミン具を勉強していますがまだまだ難しい",
       "exact": false,
       "char_match": 97.1,
-      "ms": 1660.7,
+      "ms": 1191.3,
       "note": "32 字超長日文句子"
     },
     {
@@ -1550,7 +1550,7 @@
       "actual": "https://github.com/ExpTechTW/Tsuzuri/issue能2 這題還沒修完",
       "exact": false,
       "char_match": 94.3,
-      "ms": 2320.7,
+      "ms": 2214.3,
       "note": "53 字（46 字網址接中文）"
     },
     {
@@ -1563,7 +1563,7 @@
       "actual": "我愛你",
       "exact": true,
       "char_match": 100.0,
-      "ms": 19.3,
+      "ms": 20.1,
       "note": "英文左文＋打反音節"
     },
     {
@@ -1576,7 +1576,7 @@
       "actual": "g為是這個",
       "exact": false,
       "char_match": 50.0,
-      "ms": 37.4,
+      "ms": 32.1,
       "note": "日文左文＋別名開頭"
     },
     {
@@ -1589,7 +1589,7 @@
       "actual": "至少",
       "exact": true,
       "char_match": 100.0,
-      "ms": 21.7,
+      "ms": 20.1,
       "note": "日文左文＋54 開頭"
     },
     {
@@ -1602,7 +1602,7 @@
       "actual": "104天",
       "exact": false,
       "char_match": 0.0,
-      "ms": 30.1,
+      "ms": 25.5,
       "note": "日文左文＋104 開頭"
     },
     {
@@ -1615,7 +1615,7 @@
       "actual": "你好世界",
       "exact": true,
       "char_match": 100.0,
-      "ms": 41.4,
+      "ms": 40.7,
       "note": "錯誤左文＋打反 us3"
     },
     {
@@ -1623,12 +1623,12 @@
       "category": "長句跨段與跨語系左文",
       "mode": "convert",
       "context": "請寄信到 ",
-      "keys": "admin<S>2exptech.dev",
-      "expected": "admin@exptech.dev",
-      "actual": "adminWexptech.dev",
+      "keys": "admin<S>2example.com",
+      "expected": "admin@example.com",
+      "actual": "adminWexample.com",
       "exact": false,
       "char_match": 94.1,
-      "ms": 57.7,
+      "ms": 50.0,
       "note": "中文左文接 Email [v1 詞表未收錄 @]"
     },
     {
@@ -1641,7 +1641,7 @@
       "actual": "cargo test --release",
       "exact": true,
       "char_match": 100.0,
-      "ms": 58.9,
+      "ms": 54.8,
       "note": "中文左文接雙連字號"
     },
     {
@@ -1654,7 +1654,7 @@
       "actual": "ai7",
       "exact": true,
       "char_match": 100.0,
-      "ms": 12.1,
+      "ms": 11.7,
       "note": "中文左文接英文型號 ai7"
     },
     {
@@ -1667,7 +1667,7 @@
       "actual": "p4",
       "exact": true,
       "char_match": 100.0,
-      "ms": 8.7,
+      "ms": 10.3,
       "note": "中文左文接代號 p4"
     },
     {
@@ -1680,7 +1680,7 @@
       "actual": "運",
       "exact": false,
       "char_match": 0.0,
-      "ms": 13.6,
+      "ms": 10.7,
       "note": "中文左文接副檔名 mp4"
     }
   ]
